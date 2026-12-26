@@ -1,0 +1,107 @@
+# YG 的博客
+
+基于 **Hexo 7 + Butterfly 5** 的个人博客，推送到 GitHub 后由 **GitHub Actions** 自动构建并部署到 **GitHub Pages**。
+
+## 已包含的功能
+
+- 首页、归档、分类、标签、关于页与 404 页面
+- 顶部导航本地全文搜索、文章字数与阅读时长、目录、代码高亮、复制按钮
+- 浅色 / 深色模式、响应式布局、文章相关推荐
+- 原创头图、文章封面、头像与默认封面
+- 图标、字体和脚本全部本地托管，不依赖公共 CDN
+- 开箱即用的 GitHub Pages 部署工作流
+
+![首页预览](docs/preview-home.png)
+
+![文章列表预览](docs/preview-posts.png)
+
+## 本地运行
+
+需要 Node.js 18 或更高版本。
+
+```bash
+npm install
+npm run clean
+npm run server
+```
+
+然后访问 <http://localhost:4000>。
+
+重新生成静态文件：
+
+```bash
+npm run clean
+npm run build
+```
+
+生成的页面位于 `public/`。
+
+项目内的 `.npmrc` 已把依赖源设置为 `https://registry.npmmirror.com`，国内网络安装更稳定；如果在海外网络遇到问题，可以把它改回 `https://registry.npmjs.org/`。
+
+## 部署到 GitHub Pages
+
+1. 在 GitHub 新建仓库。想使用 `https://用户名.github.io` 就命名为 `用户名.github.io`；普通仓库名也可以。
+2. 把项目推送到 `main` 分支。
+3. 进入仓库的 **Settings → Pages**，把 **Build and deployment → Source** 选择为 **GitHub Actions**。
+4. 等待 **Actions** 中的 `Deploy Hexo Blog to GitHub Pages` 完成。
+
+部署时 `scripts/github-pages.js` 会根据仓库名自动设置 `url` 和 `root`：
+
+- `用户名.github.io` → `https://用户名.github.io/`
+- 其他仓库 → `https://用户名.github.io/仓库名/`
+
+不需要手动修改 `_config.yml` 里的地址。
+
+如果之后绑定了自己的域名，在仓库的 **Settings → Secrets and variables → Actions → Variables** 中新建 `BLOG_URL`，填入完整网址（如 `https://example.com`），然后重新运行部署工作流即可。
+
+## 写文章
+
+```bash
+npm run new -- "文章标题"
+```
+
+文章会生成在 `source/_posts/`，编辑其中的 Markdown 正文即可。封面图放到 `source/img/`，在文章开头填写：
+
+```yaml
+---
+title: 文章标题
+date: 2026-12-26 10:00:00
+categories:
+  - 技术笔记
+tags:
+  - Hexo
+description: 文章摘要，会显示在首页和搜索结果里。
+cover: /img/cover-hexo.png
+---
+```
+
+更多 Front Matter 写法可以参考 [Hexo 文档](https://hexo.io/zh-cn/docs/front-matter)。
+
+## 目录说明
+
+```text
+.
+├─ .github/workflows/pages.yml   # GitHub Pages 自动部署
+├─ scripts/github-pages.js       # 根据仓库名计算站点地址
+├─ source/
+│  ├─ _posts/                    # 文章
+│  ├─ about/                     # 关于页
+│  ├─ categories/                # 分类页
+│  ├─ tags/                      # 标签页
+│  └─ img/                       # 站点图片
+├─ themes/butterfly/             # Butterfly 主题源码
+├─ _config.yml                   # Hexo 主配置
+├─ _config.butterfly.yml         # 主题配置
+├─ .npmrc                        # npm 依赖源
+└─ package.json
+```
+
+## 自定义
+
+- **站名、作者、描述**：编辑 `_config.yml`
+- **菜单、头像、公告、配色**：编辑 `_config.butterfly.yml`
+- **图片**：替换 `source/img/` 中同名文件即可
+- **第三方资源**：由 `hexo-butterfly-extjs` 提供并在构建时输出到 `pluginsSrc/`，不需要额外操作
+- **主题源码**：位于 `themes/butterfly/`，直接保存在项目中，提交时一并带上；不要在里面重新初始化 Git 仓库
+
+> 提交前确认 `themes/butterfly/.git` 不存在，否则主题会被 Git 当作嵌套仓库，部署时缺少主题文件。
