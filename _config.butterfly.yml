@@ -55,23 +55,23 @@ social:
 favicon: /img/favicon.png
 
 avatar:
-  img: /img/avatar.png
+  img: /img/avatar.webp
   effect: false
 
 # Disable all banner images
 disable_top_img: false
 
 # If the banner of page not setting, it will show the default_top_img
-default_top_img: /img/banner.png
+default_top_img: /img/banner.webp
 
 # The banner image of index page
-index_img: /img/banner.png
+index_img: /img/banner.webp
 
 # The banner image of archive page
-archive_img: /img/banner.png
+archive_img: /img/banner.webp
 
 # Note: tag page, not tags page
-tag_img: /img/banner.png
+tag_img: /img/banner.webp
 
 # The banner image of tag page, you can set the banner image for each tag
 # Format:
@@ -79,7 +79,7 @@ tag_img: /img/banner.png
 tag_per_img:
 
 # Note: category page, not categories page
-category_img: /img/banner.png
+category_img: /img/banner.webp
 
 # The banner image of category page, you can set the banner image for each category
 # Format:
@@ -112,7 +112,7 @@ error_img:
 error_404:
   enable: true
   subtitle: '这里没有你要找的页面'
-  background: /img/banner.png
+  background: /img/banner.webp
 
 post_meta:
   # Home Page
@@ -439,9 +439,9 @@ wordcount:
 
 # Busuanzi count for PV / UV in site
 busuanzi:
-  site_uv: true
-  site_pv: true
-  page_pv: true
+  site_uv: false
+  site_pv: false
+  page_pv: false
 
 # --------------------------------------
 # Math

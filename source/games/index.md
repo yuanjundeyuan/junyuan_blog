@@ -2,7 +2,7 @@
 title: 游戏
 date: 2026-12-26 09:55:00
 description: 这里放着君愿制作的游戏，点击就能直接玩。
-top_img: /img/banner.png
+top_img: /img/banner.webp
 aside: false
 comments: false
 ---

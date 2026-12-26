@@ -37,7 +37,7 @@ header#page-header(class=`${headerClassName + isFixedClass}` style=bg_img)
         if theme.subtitle.enable
           - var loadSubJs = true
           #site-subtitle
-            span#subtitle
+            span#subtitle= (!theme.subtitle.effect && theme.subtitle.sub && theme.subtitle.sub.length) ? theme.subtitle.sub[0] : ''
         if theme.social
           #site_social_icons
             !=partial('includes/header/social', {}, {cache: true})
