@@ -2,6 +2,7 @@ mixin indexPostUI()
   - const indexLayout = theme.index_layout
   - const masonryLayoutClass = [6, 7].includes(indexLayout) ? 'masonry' : ''
   #recent-posts.recent-posts.nc(class=masonryLayoutClass)
+    h2.home-section-title 文章区
     .recent-post-items
       each article, index in page.posts.data
         .recent-post-item
@@ -117,3 +118,16 @@ mixin indexPostUI()
             .recent-post-item.ads-wrap!= theme.ad.index
 
     include ../pagination.pug
+
+    if !page.current || page.current === 1
+      section.home-games-section
+        h2.home-section-title 游戏区
+        a.home-game-card(href=url_for('/games/liars-bar/') target="_blank" rel="noopener" aria-label="打开游戏：骗子酒馆")
+          .home-game-cover
+            img(src=url_for('/img/game-liars-bar.jpg') alt="骗子酒馆的游戏画面")
+          .home-game-info
+            span.home-game-badge 2–6 人 · 单机 / 联机
+            h3.home-game-title 骗子酒馆
+            p.home-game-desc 在酒馆里打一场胆量与演技的牌局：出牌、质疑、翻开真相，输的人要接受左轮手枪的考验。可以单机对战电脑，也可以和朋友创建房间联机。
+            span.home-game-play 开始游戏
+              i.fas.fa-arrow-right
