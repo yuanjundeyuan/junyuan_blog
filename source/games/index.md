@@ -195,4 +195,16 @@ comments: false
       <span class="game-play">开始游戏 <i class="fas fa-arrow-right"></i></span>
     </div>
   </a>
+
+  <a class="game-card" href="witch-poison/" target="_blank" rel="noopener" aria-label="打开游戏：女巫的毒药">
+    <div class="game-cover">
+      <img src="../img/game-witch-poison.jpg" alt="女巫的毒药的游戏画面">
+    </div>
+    <div class="game-info">
+      <span class="game-badge">1v1 · 人机 / 联机</span>
+      <h2 class="game-title">女巫的毒药</h2>
+      <p class="game-desc">25 杯清水里藏着女巫的毒药：夜晚下毒与暗中换位，清晨轮流举杯，先赢两局的人获胜。可以一键和电脑对战，也可以输入 4 位房号和朋友联机。</p>
+      <span class="game-play">开始游戏 <i class="fas fa-arrow-right"></i></span>
+    </div>
+  </a>
 </div>

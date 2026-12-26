@@ -31,6 +31,7 @@ i18n_dir: :lang
 skip_render:
   - games/liars-bar/**
   - games/flight-chess/**
+  - games/witch-poison/**
 
 # 写作
 new_post_name: :title.md
