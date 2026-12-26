@@ -1,4 +1,4 @@
-# YG 的博客
+# 君愿的博客
 
 基于 **Hexo 7 + Butterfly 5** 的个人博客，推送到 GitHub 后由 **GitHub Actions** 自动构建并部署到 **GitHub Pages**。
 

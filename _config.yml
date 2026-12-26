@@ -4,8 +4,8 @@
 # 站点
 # url 在 GitHub Actions 中会根据仓库名自动覆盖；
 # 本地或使用自定义域名时，把这里改成你的正式地址即可。
-title: YG 的博客
-subtitle: '记录 · 思考 · 成长'
+title: 君愿的博客
+subtitle: '谢谢你的到访'
 description: 'YG 的个人博客，记录代码、学习与生活中的点滴。'
 keywords: YG, 博客, Hexo, Butterfly, 技术笔记, 生活随笔
 author: YG
