@@ -5,12 +5,15 @@
 ## 已包含的功能
 
 - 首页、关于页、顶部搜索与 404 页面
+- 游戏中心：可直接在线游玩《骗子酒馆》（2–6 人，支持单机与联机）
 - 浅色 / 深色模式、响应式布局
 - 原创头图、头像与站点图标
 - 图标、字体和脚本全部本地托管，不依赖公共 CDN
 - 开箱即用的 GitHub Pages 部署工作流
 
 ![首页预览](docs/preview-home.png)
+
+![游戏中心预览](docs/preview-games.png)
 
 ## 本地运行
 
@@ -74,6 +77,17 @@ cover: /img/cover-notes.png
 
 更多 Front Matter 写法可以参考 [Hexo 文档](https://hexo.io/zh-cn/docs/front-matter)。
 
+## 游戏
+
+顶部「游戏」入口指向游戏中心，当前收录了《骗子酒馆》，点击卡片即可在新标签页进入游戏。
+
+- 游戏中心页面：`source/games/index.md`
+- 游戏本体：`source/games/liars-bar/index.html`
+- 游戏封面：`source/img/game-liars-bar.jpg`
+- 游戏源码位于 `F:\richang\liars-bar`
+
+游戏是单文件静态网页，CSS、JS 和 PeerJS 都已内联。修改游戏源码并重新生成 `liars-bar.html` 后，把它复制覆盖到 `source/games/liars-bar/index.html` 即可更新。
+
 ## 目录说明
 
 ```text
@@ -84,6 +98,7 @@ cover: /img/cover-notes.png
 ├─ source/
 │  ├─ _posts/                    # 文章（当前为空，之后可添加）
 │  ├─ about/                     # 关于页
+│  ├─ games/                     # 游戏中心与骗子酒馆
 │  └─ img/                       # 站点图片
 ├─ themes/butterfly/             # Butterfly 主题源码
 ├─ _config.yml                   # Hexo 主配置
