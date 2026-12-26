@@ -8,11 +8,24 @@ comments: false
 ---
 
 <style>
-#article-container .game-intro {
+#article-container .game-zone-title {
+  display: inline-flex;
+  align-items: center;
   margin: 0 0 24px;
-  font-size: 1.04rem;
-  color: var(--font-color);
-  opacity: 0.86;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 12px;
+  background: #3b82f6;
+  box-shadow: 0 8px 22px rgba(59, 130, 246, 0.28);
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+}
+
+#article-container .game-zone-title::before {
+  display: none !important;
 }
 
 #article-container .game-card {
@@ -158,7 +171,7 @@ comments: false
 }
 </style>
 
-<p class="game-intro">这里放着我做的游戏，点开就能直接玩。</p>
+<h2 class="game-zone-title">游戏区</h2>
 
 <div class="game-list">
   <a class="game-card" href="liars-bar/" target="_blank" rel="noopener" aria-label="打开游戏：骗子酒馆">
