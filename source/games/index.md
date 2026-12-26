@@ -113,6 +113,12 @@ comments: false
   display: none !important;
 }
 
+#article-container .game-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 #article-container .game-desc {
   margin: 0;
   color: rgba(247, 236, 216, 0.8);
@@ -174,6 +180,18 @@ comments: false
       <span class="game-badge">2–6 人 · 单机 / 联机</span>
       <h2 class="game-title">骗子酒馆</h2>
       <p class="game-desc">在酒馆里打一场胆量与演技的牌局：出牌、质疑、翻开真相，输的人要接受左轮手枪的考验。可以单机对战电脑，也可以和朋友创建房间联机。</p>
+      <span class="game-play">开始游戏 <i class="fas fa-arrow-right"></i></span>
+    </div>
+  </a>
+
+  <a class="game-card" href="flight-chess/" target="_blank" rel="noopener" aria-label="打开游戏：飞行棋">
+    <div class="game-cover">
+      <img src="../img/game-flight-chess.jpg" alt="飞行棋的游戏画面">
+    </div>
+    <div class="game-info">
+      <span class="game-badge">3D 棋盘 · 4 队 · 单机 / 联机</span>
+      <h2 class="game-title">飞行棋</h2>
+      <p class="game-desc">指挥四色战机穿越星域棋盘，掷骰前进、使用战术卡牌，率先把四架飞机送入终点。支持单人挑战、四人同屏和房间联机。</p>
       <span class="game-play">开始游戏 <i class="fas fa-arrow-right"></i></span>
     </div>
   </a>
