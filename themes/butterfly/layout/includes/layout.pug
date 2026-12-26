@@ -50,5 +50,8 @@ html(lang=config.language data-theme=theme.display_mode class=htmlClassHideAside
           if theme.aside.enable && page.aside !== false
             include widget/index.pug
 
+      footer#footer
+        !=partial('includes/footer', {}, {cache: true})
+
     include ./rightside.pug
     include ./additional-js.pug
