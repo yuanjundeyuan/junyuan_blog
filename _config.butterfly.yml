@@ -100,8 +100,6 @@ cover:
   archives_enable: true
   # When cover is not set, the default cover is displayed
   default_cover:
-    - /img/cover-hello.png
-    - /img/cover-hexo.png
     - /img/cover-notes.png
 
 # Replace Broken Images
@@ -285,7 +283,7 @@ aside:
     category: false
   card_author:
     enable: true
-    description: 正在折腾代码与文字的普通人。
+    description: 喜欢做游戏，发文章的人
     button:
       enable: true
       icon: fas fa-arrow-right
@@ -293,7 +291,7 @@ aside:
       link: /about/
   card_announcement:
     enable: true
-    content: 欢迎来到 YG 的小站。这里记录学习、生活，以及偶尔冒出来的想法。
+    content: 欢迎观看我的博客，这里有我发的文章和我做的游戏
   card_recent_post:
     enable: false
     # If set 0 will show all

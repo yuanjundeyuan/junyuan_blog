@@ -68,7 +68,7 @@ categories:
 tags:
   - Hexo
 description: 文章摘要，会显示在首页和搜索结果里。
-cover: /img/cover-hexo.png
+cover: /img/cover-notes.png
 ---
 ```
 
