@@ -286,7 +286,7 @@ aside:
     enable: true
     description: 喜欢做游戏，发文章的人
     button:
-      enable: true
+      enable: false
       icon: fas fa-arrow-right
       text: 了解更多
       link: /about/
