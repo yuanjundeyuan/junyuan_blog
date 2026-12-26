@@ -4,16 +4,13 @@
 
 ## 已包含的功能
 
-- 首页、归档、分类、标签、关于页与 404 页面
-- 顶部导航本地全文搜索、文章字数与阅读时长、目录、代码高亮、复制按钮
-- 浅色 / 深色模式、响应式布局、文章相关推荐
-- 原创头图、文章封面、头像与默认封面
+- 首页、关于页、顶部搜索与 404 页面
+- 浅色 / 深色模式、响应式布局
+- 原创头图、头像与站点图标
 - 图标、字体和脚本全部本地托管，不依赖公共 CDN
 - 开箱即用的 GitHub Pages 部署工作流
 
 ![首页预览](docs/preview-home.png)
-
-![文章列表预览](docs/preview-posts.png)
 
 ## 本地运行
 
@@ -40,7 +37,7 @@ npm run build
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 新建仓库。想使用 `https://用户名.github.io` 就命名为 `用户名.github.io`；普通仓库名也可以。
+1. 在 GitHub 新建公开仓库。想使用 `https://用户名.github.io` 就命名为 `用户名.github.io`；普通仓库名也可以。
 2. 把项目推送到 `main` 分支。
 3. 进入仓库的 **Settings → Pages**，把 **Build and deployment → Source** 选择为 **GitHub Actions**。
 4. 等待 **Actions** 中的 `Deploy Hexo Blog to GitHub Pages` 完成。
@@ -83,11 +80,10 @@ cover: /img/cover-hexo.png
 .
 ├─ .github/workflows/pages.yml   # GitHub Pages 自动部署
 ├─ scripts/github-pages.js       # 根据仓库名计算站点地址
+├─ scripts/home-fallback.js      # 文章为空时保留首页
 ├─ source/
-│  ├─ _posts/                    # 文章
+│  ├─ _posts/                    # 文章（当前为空，之后可添加）
 │  ├─ about/                     # 关于页
-│  ├─ categories/                # 分类页
-│  ├─ tags/                      # 标签页
 │  └─ img/                       # 站点图片
 ├─ themes/butterfly/             # Butterfly 主题源码
 ├─ _config.yml                   # Hexo 主配置
