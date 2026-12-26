@@ -264,7 +264,7 @@ footer:
   copyright:
     enable: false
     version: true
-  custom_text:
+  custom_text: 君愿的博客欢迎你
 
 # --------------------------------------
 # Aside Settings
