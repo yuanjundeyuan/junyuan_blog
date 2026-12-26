@@ -139,14 +139,6 @@ comments: false
   box-shadow: 0 10px 28px rgba(224, 178, 90, 0.35);
 }
 
-#article-container .game-foot {
-  margin-top: 18px;
-  color: var(--font-color);
-  font-size: 0.9rem;
-  opacity: 0.68;
-  text-align: center;
-}
-
 @media (max-width: 768px) {
   #article-container .game-card {
     grid-template-columns: minmax(0, 1fr);
@@ -186,5 +178,3 @@ comments: false
     </div>
   </a>
 </div>
-
-<p class="game-foot">纯网页游戏，点击即可进入；手机端建议横屏游玩。</p>
