@@ -91,7 +91,7 @@ cover: /img/cover-notes.png
 - 游戏封面：`source/img/game-liars-bar.jpg`、`source/img/game-flight-chess.jpg`、`source/img/game-witch-poison.jpg`
 - 游戏源码：《骗子酒馆》位于 `F:\richang\liars-bar`；《飞行棋》最新版位于 `D:\qq\flight34.html`；《女巫的毒药》位于 `F:\richang\witch-poison\witch-poison.html`
 
-三款游戏都是单文件静态网页，CSS、JS、PeerJS 等资源已内联。更新游戏时，把新的单文件版本复制覆盖到对应的 `index.html` 即可。
+三款游戏都是单文件静态网页，CSS、JS、PeerJS 等资源已内联。更新游戏时，把新的单文件版本复制覆盖到对应的 `index.html` 即可。《骗子酒馆》当前版本支持恶魔牌，以及经典、双技能、狂欢三种模式。
 
 ## 目录说明
 
