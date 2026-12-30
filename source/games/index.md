@@ -179,7 +179,7 @@ comments: false
     <div class="game-info">
       <span class="game-badge">2–6 人 · 单机 / 联机</span>
       <h2 class="game-title">骗子酒馆</h2>
-      <p class="game-desc">在酒馆里打一场胆量与演技的牌局：出牌、质疑、翻开真相，输的人要接受左轮手枪的考验。新版加入恶魔牌与经典 / 双技能 / 狂欢模式，支持单机对战和 2–6 人建房联机。</p>
+      <p class="game-desc">在酒馆里打一场胆量与演技的牌局：出牌、质疑、翻开真相，输的人要接受左轮手枪的考验。新版加入恶魔牌与经典、双技能、狂欢单 / 双技能模式，支持单机对战和 2–6 人建房联机。</p>
       <span class="game-play">开始游戏 <i class="fas fa-arrow-right"></i></span>
     </div>
   </a>

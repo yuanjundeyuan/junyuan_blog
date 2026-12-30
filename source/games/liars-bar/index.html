@@ -811,6 +811,47 @@ button { font: inherit; color: inherit; }
   transition: opacity .25s ease;
 }
 .cinema.result-on .cine-caption { opacity: 0; }
+.cine-dare-choices {
+  position: absolute; left: 0; right: 0; bottom: 78px; z-index: 12;
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  padding: 0 24px; pointer-events: auto;
+}
+.cine-dare-choices[hidden] { display: none; }
+.cine-frame-choices {
+  position: absolute; left: 0; right: 0; bottom: 126px; z-index: 12;
+  display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+  padding: 0 24px; pointer-events: auto;
+}
+.cine-frame-choices[hidden] { display: none; }
+.cine-frame-btn {
+  padding: 6px 11px; border-radius: 9px; border: 1px solid rgba(255, 133, 164, .52);
+  background: linear-gradient(#5a2335, #2b1019); color: #ffd8e2; font: inherit; font-size: 13px; font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .42); cursor: pointer;
+}
+.cine-frame-btn:hover { filter: brightness(1.15); border-color: #ffafc4; }
+.cine-allshoot-choices {
+  position: absolute; left: 0; right: 0; bottom: 174px; z-index: 12;
+  display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+  padding: 0 24px; pointer-events: auto;
+}
+.cine-allshoot-choices[hidden] { display: none; }
+.cine-allshoot-btn {
+  padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(255, 143, 143, .62);
+  background: linear-gradient(#5c2222, #2a1010); color: #ffd6d6; font: inherit; font-size: 13px; font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .42); cursor: pointer;
+}
+.cine-allshoot-btn:hover { filter: brightness(1.15); border-color: #ffb0b0; }
+.cine-dare-label {
+  padding: 4px 11px; border-radius: 99px; border: 1px solid rgba(255, 202, 120, .35);
+  background: rgba(20, 12, 7, .82); color: #f6d49a; font-size: 12px; letter-spacing: 2px;
+}
+.cine-dare-btn {
+  min-width: 62px; padding: 7px 12px; border-radius: 9px; border: 1px solid rgba(255, 196, 104, .55);
+  background: linear-gradient(#5b3517, #2b180c); color: #ffe8b8; font: inherit; font-size: 14px; font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .42); cursor: pointer;
+}
+.cine-dare-btn:hover { filter: brightness(1.15); border-color: #ffd98e; }
+.cine-dare-btn:disabled { opacity: .45; cursor: wait; }
 .cine-result {
   position: absolute; left: 990px; top: 108px; z-index: 10; width: 420px;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -1140,11 +1181,16 @@ button { font: inherit; color: inherit; }
 }
 .seat--human .seat-effects { left: 0; top: auto; bottom: -18px; transform: none; width: 260px; justify-content: flex-start; }
 .effect-chip {
+  appearance: none; font: inherit; margin: 0;
   padding: 1px 6px; border-radius: 99px; font-size: 8.5px; letter-spacing: .4px; line-height: 1.55;
   color: #f0d9a9; background: rgba(16, 10, 8, .88); border: 1px solid rgba(230, 190, 120, .35);
-  white-space: nowrap; text-shadow: 0 1px 2px #000;
+  white-space: nowrap; text-shadow: 0 1px 2px #000; cursor: pointer;
 }
+.effect-chip:hover { filter: brightness(1.18); border-color: rgba(255, 230, 180, .8); }
+.effect-chip:focus-visible { outline: 2px solid rgba(255, 230, 180, .9); outline-offset: 1px; }
 .effect-immortal { color: #c7f1d8; border-color: rgba(137, 214, 160, .5); }
+.effect-borrow { color: #ffe0a3; border-color: rgba(255, 185, 92, .65); background: rgba(56, 32, 12, .92); }
+.effect-double-shot { color: #d6efff; border-color: rgba(141, 205, 255, .65); background: rgba(15, 38, 60, .92); }
 .effect-blind { color: #d8d0c5; border-color: rgba(190, 180, 165, .4); }
 .effect-bond { color: #ffd0bf; border-color: rgba(255, 140, 112, .55); }
 
@@ -1188,6 +1234,26 @@ button.skill-card { cursor: pointer; }
 .skill-card[data-skill-type="peekSkills"] { --sc: #8ed7c5; }
 .skill-card[data-skill-type="fake"] { --sc: #df9df0; }
 .skill-card[data-skill-type="devilGuide"] { --sc: #ff7f69; }
+.skill-card[data-skill-type="borrowTurn"] { --sc: #ffd18a; }
+.skill-card[data-skill-type="fortuneAuto"] { --sc: #a9f0db; }
+.skill-card[data-skill-type="redeal"] { --sc: #e7c280; }
+.skill-card[data-skill-type="drawThree"] { --sc: #b7e98d; }
+.skill-card[data-skill-type="passTurn"] { --sc: #c9c2b5; }
+.skill-card[data-skill-type="reverseOrder"] { --sc: #9fc7ff; }
+.skill-card[data-skill-type="regret"] { --sc: #d8a8ff; }
+.skill-card[data-skill-type="doubleShot"] { --sc: #b9e4ff; }
+.skill-card[data-skill-type="loan"] { --sc: #ffd28a; }
+.skill-card[data-skill-type="swapGun"] { --sc: #ffb38a; }
+.skill-card[data-skill-type="dare"] { --sc: #ffcf8a; }
+.skill-card[data-skill-type="copy"] { --sc: #9fe8cf; }
+.skill-card[data-skill-type="frame"] { --sc: #f3a8c4; }
+.skill-card[data-skill-type="doubt"] { --sc: #ffe38a; }
+.skill-card[data-skill-type="redirect"] { --sc: #ffbd7a; }
+.skill-card[data-skill-type="allShoot"] { --sc: #ff8f8f; }
+.skill-card[data-skill-type="bigPlay"] { --sc: #9ed5ff; }
+.skill-card[data-skill-type="escape"] { --sc: #d5b3ff; }
+.skill-card[data-skill-type="silence"] { --sc: #c9c9d6; }
+.skill-dock-card.is-passive { cursor: help; }
 .skill-dock-card { --sw: 56px; --sh: 82px; padding: 5px 3px; gap: 3px; border-radius: 7px; }
 .skill-dock-card .skill-card-mark { width: 1.55em; height: 1.55em; font-size: .82em; }
 .skill-dock-card .skill-card-name { font-size: 9px; letter-spacing: 0; }
@@ -1242,6 +1308,12 @@ button.skill-card { cursor: pointer; }
 .skill-draft-hint { margin: 0 0 10px; color: #e7c581; font-size: 12px; min-height: 18px; }
 .skill-draft-card .btn-gold { margin: 0 auto; display: flex; min-width: 190px; }
 .skill-draft-card .btn-gold:disabled { opacity: .36; }
+.choice-card { width: 540px; text-align: center; }
+.choice-art { display: flex; justify-content: center; margin: 4px 0 10px; }
+.choice-art .skill-card-big { --sw: 118px; --sh: 162px; }
+.choice-text { margin: 0 0 14px; color: #ddc7a1; font-size: 14px; line-height: 1.65; text-align: left; }
+.choice-options { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.choice-options .btn { min-width: 148px; }
 .skill-peek-card { width: 620px; }
 .skill-peek-content { margin: 4px 0 14px; max-height: 420px; overflow: auto; }
 .peek-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -1250,6 +1322,16 @@ button.skill-card { cursor: pointer; }
 .peek-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; text-align: left; }
 .peek-skills .skill-showcase { width: auto; }
 .peek-skills .skill-showcase-desc p { font-size: 11px; }
+.peek-player-groups { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.peek-player-group { padding: 8px 10px 10px; border: 1px solid rgba(206, 166, 102, .22); border-radius: 10px; background: rgba(24, 15, 10, .55); }
+.peek-player-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; color: #f0d8ac; font-size: 13px; letter-spacing: 1px; }
+.peek-player-head span { color: #ad9470; font-size: 11px; }
+.peek-player-skills { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.peek-player-skills .skill-card { --sw: 82px; --sh: 116px; }
+.peek-player-skills .skill-card-name { font-size: 9px; letter-spacing: 0; }
+.peek-player-skills .skill-card-time { font-size: 7px; }
+.peek-empty-inline { color: #a89270; font-size: 12px; padding: 6px 0; }
+.peek-claim { margin: 0 0 10px; color: #e2c18e; font-size: 14px; line-height: 1.6; }
 .skill-peek-card .btn-allow, .skill-response-card .btn-allow { min-width: 0; }
 .skill-peek-card .btn-allow { margin: 0 auto; display: flex; min-width: 180px; }
 .skill-response-card { width: 520px; }
@@ -1311,6 +1393,12 @@ button.skill-card { cursor: pointer; }
   border: 8px solid #2a1a12; box-shadow: 0 0 0 2px #8d6b3e, 0 16px 34px rgba(0, 0, 0, .65), inset 0 0 28px rgba(0, 0, 0, .5);
   will-change: transform;
 }
+.wheel-rotor.is-fortune {
+  background: conic-gradient(from -60deg,
+    #2f6b4d 0deg 120deg,
+    #7a2b2b 120deg 240deg,
+    #5a2727 240deg 360deg);
+}
 .wheel-rotor::after {
   content: ""; position: absolute; inset: 16px; border-radius: 50%; border: 1px dashed rgba(255, 230, 180, .2);
 }
@@ -1352,6 +1440,52 @@ button.skill-card { cursor: pointer; }
   border: 1px solid rgba(234, 192, 120, .25); background: #1b110b; color: #f2d9a5; font-size: 12px;
 }
 .online-mode-select:disabled { opacity: .55; }
+
+.online-ban-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 0 0 9px; font-size: 12px; color: #c4ad8b;
+}
+.online-ban-row > span { flex: none; letter-spacing: 2px; color: #b79d74; }
+.online-ban-row small { flex-basis: 100%; color: #8f7c5f; font-size: 11px; line-height: 1.5; }
+.online-ban-toggle, .online-ban-clear {
+  border: 1px solid rgba(234, 192, 120, .3); background: rgba(15, 10, 7, .68);
+  color: #f2d9a5; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 12px; cursor: pointer;
+}
+.online-ban-toggle:hover, .online-ban-clear:hover { filter: brightness(1.16); border-color: rgba(255, 225, 170, .65); }
+.online-ban-toggle[aria-expanded="true"] { border-color: rgba(255, 225, 170, .65); background: rgba(40, 27, 16, .85); }
+.online-ban-clear { color: #ffc9b8; border-color: rgba(255, 145, 125, .35); }
+.online-ban-panel {
+  margin: 0 0 10px; padding: 10px; border: 1px solid rgba(234, 192, 120, .25);
+  border-radius: 10px; background: rgba(7, 5, 4, .5); max-height: 310px; overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.online-ban-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px;
+}
+.online-ban-card {
+  position: relative; min-height: 104px; padding: 7px 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  border: 1px solid rgba(255, 205, 130, .3); border-radius: 9px;
+  background: radial-gradient(ellipse at 50% 12%, rgba(242, 207, 138, .14), transparent 60%), linear-gradient(155deg, #2c2227 0%, #171117 64%, #0d0a0e 100%);
+  color: #f4e0bc; font: inherit; text-align: center; text-shadow: 0 1px 3px #000; cursor: pointer;
+  transition: transform .15s ease, filter .15s ease, border-color .15s ease;
+}
+.online-ban-card:hover { transform: translateY(-1px); filter: brightness(1.12); border-color: rgba(255, 225, 170, .7); }
+.online-ban-mark {
+  width: 1.7em; height: 1.7em; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 1px solid rgba(255, 205, 130, .45); background: rgba(0, 0, 0, .25);
+  color: var(--sc, #f2cf8a); font-size: 15px; font-weight: 700;
+}
+.online-ban-name { font-size: 12px; line-height: 1.2; font-weight: 700; }
+.online-ban-flag {
+  display: none; position: absolute; top: 4px; right: 4px; padding: 1px 5px; border-radius: 99px;
+  background: #7d2626; color: #ffe1dc; border: 1px solid rgba(255, 160, 145, .6); font-size: 9px;
+}
+.online-ban-card.is-banned { border-color: rgba(255, 125, 125, .8); filter: saturate(.75); }
+.online-ban-card.is-banned .online-ban-flag { display: block; }
+.online-ban-card.is-banned .online-ban-name, .online-ban-card.is-banned .online-ban-mark { color: #ffb4b4; }
+.online-ban-card:disabled { cursor: default; }
+.online-ban-card:disabled:hover { transform: none; filter: none; }
 
 /* ==========================================================================
    手机浏览器模式：横屏牌桌 + 悬浮大按钮 + 站外弹窗 + 竖屏提示
@@ -1430,6 +1564,13 @@ body.is-mobile #stage .hand .card { touch-action: manipulation; }
 body.is-mobile #stage .cine-kicker { font-size: 32px; letter-spacing: 6px; }
 body.is-mobile #stage .cine-risk { font-size: 22px; padding: 6px 16px; letter-spacing: 1px; }
 body.is-mobile #stage .cine-caption { bottom: 30px; font-size: 28px; letter-spacing: 2px; padding: 0 24px; }
+body.is-mobile #stage .cine-dare-choices { bottom: 92px; gap: 10px; }
+body.is-mobile #stage .cine-frame-choices { bottom: 154px; gap: 9px; }
+body.is-mobile #stage .cine-frame-btn { font-size: 19px; padding: 9px 13px; }
+body.is-mobile #stage .cine-allshoot-choices { bottom: 205px; }
+body.is-mobile #stage .cine-allshoot-btn { font-size: 18px; padding: 9px 14px; }
+body.is-mobile #stage .cine-dare-label { font-size: 18px; padding: 5px 14px; }
+body.is-mobile #stage .cine-dare-btn { font-size: 21px; padding: 10px 16px; min-width: 78px; }
 body.is-mobile #stage .cine-result small { font-size: 26px; letter-spacing: 2px; padding: 6px 16px; }
 
 /* 搬到舞台外的手机弹窗：字号/触屏按钮保持正常大小 */
@@ -1467,6 +1608,13 @@ body.is-mobile .online-card select { min-height: 44px; font-size: 16px; }
 body.is-mobile .online-code::placeholder { font-size: 13px; }
 body.is-mobile .online-copy { min-height: 42px; padding: 9px 10px; font-size: 14px; }
 body.is-mobile .online-help { font-size: 14px; line-height: 1.62; }
+body.is-mobile .online-ban-row { gap: 7px; font-size: 13px; }
+body.is-mobile .online-ban-row small { font-size: 12px; }
+body.is-mobile .online-ban-toggle, body.is-mobile .online-ban-clear { min-height: 38px; padding: 8px 12px; font-size: 13px; }
+body.is-mobile .online-ban-panel { max-height: 38vh; max-height: 38dvh; padding: 8px; }
+body.is-mobile .online-ban-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 7px; }
+body.is-mobile .online-ban-card { min-height: 112px; }
+body.is-mobile .online-ban-name { font-size: 13px; }
 body.is-mobile .online-footnote { font-size: 12px; }
 body.is-mobile .online-slot { padding: 7px 10px; font-size: 13px; }
 body.is-mobile .online-room-line { padding: 9px 11px; }
@@ -1520,7 +1668,7 @@ body.is-mobile .skill-dock-empty { width: 190px; padding: 12px 6px; font-size: 1
 body.is-mobile .wheel-backdrop { position: fixed; z-index: 320; padding: 10px; overflow: auto; }
 body.is-mobile .wheel-panel { width: min(94vw, 520px); max-height: 92vh; max-height: 92dvh; overflow: auto; padding: 18px 22px 16px; }
 body.is-mobile .wheel-panel h2 { font-size: 26px; }
-body.is-mobile .skill-reveal-card, body.is-mobile .skill-confirm-card, body.is-mobile .skill-draft-card, body.is-mobile .skill-peek-card, body.is-mobile .skill-response-card, body.is-mobile .opening-prompt-card { width: min(96vw, 740px); }
+body.is-mobile .skill-reveal-card, body.is-mobile .skill-confirm-card, body.is-mobile .skill-draft-card, body.is-mobile .skill-peek-card, body.is-mobile .skill-response-card, body.is-mobile .opening-prompt-card, body.is-mobile .choice-card { width: min(96vw, 740px); }
 body.is-mobile .skill-reveal-grid { gap: 14px; }
 body.is-mobile .skill-showcase { width: min(320px, 100%); }
 body.is-mobile .skill-card-big { --sw: 136px; --sh: 188px; }
@@ -1795,12 +1943,13 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
             <option value="6">6 人</option>
           </select>
         </label>
-        <label class="count-picker mode-picker" title="牌局模式：经典 / 双技能 / 狂欢·单技能（单机切换立即新开一局）">
+        <label class="count-picker mode-picker" title="牌局模式：经典 / 双技能 / 狂欢·单技能 / 狂欢·双技能（单机切换立即新开一局）">
           <span>模式</span>
           <select id="modeSelect" aria-label="牌局模式">
             <option value="classic">经典</option>
             <option value="double">双技能</option>
             <option value="carnival">狂欢·单</option>
+            <option value="carnivalDouble">狂欢·双</option>
           </select>
         </label>
         <button type="button" class="ghost-btn" id="btnRules">规则</button>
@@ -2039,6 +2188,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         <div class="cine-impact" id="cineImpact" aria-hidden="true"></div>
         <div class="cine-smoke" id="cineSmoke" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
+        <div class="cine-dare-choices" id="dareChoices" hidden></div>
+        <div class="cine-frame-choices" id="frameChoices" hidden></div>
+        <div class="cine-allshoot-choices" id="allShootChoices" hidden></div>
         <div class="cine-caption" id="cineCaption">把枪口抵住太阳穴…</div>
         <div class="cine-result" id="cineResult"><strong id="cineResultMain">咔嗒</strong><small id="cineResultSub">空膛 · 命大</small></div>
       </div>
@@ -2068,11 +2220,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         <h2 id="rulesTitle">酒馆规矩</h2>
         <ol class="rules-list">
           <li><b>2–6 人同玩，每人五张牌。</b>牌池按人数：2–4 人用 A/K/Q 各 6 张 + 2 张王牌；5 人用各 8 张 + 2 张王牌；6 人用各 9 张 + 3 张王牌。未发出的牌本局不参与，但计入「场外可用」上限。本轮口令会轮换，王牌可以当作任意口令。</li>
-          <li><b>技能模式。</b>双技能：每一大场开局每人 2 张不同的技能卡；狂欢·单技能：每回合开局重抽 1 张。开局先私密展示，自己的卡自己看，别人只看到剩余数量。随时技能可在正常行动阶段使用（不必等到自己的回合；主动技能不会插进技能结算、亮牌和开枪过场）；“回合开局”技能只在每回合开局的技能阶段使用。技能发动后桌面中间会显示该技能卡的立绘，下面写明谁使用了它（赝品/恶魔引导隐藏到翻牌），随后停在破万法待决阶段：持有破万法的人可以随时点击技能卡，查看上一张由谁发动的什么卡，并选择废除或不废除；没有其他持有者时立即生效。同生共死触发时，会依次展示死者头像、同生共死牌、受击震动，然后另一人出局。详细见下方图鉴。</li>
+          <li><b>技能模式。</b>双技能：每一大场开局每人 2 张不同的技能卡；狂欢·单技能：每回合开局重抽 1 张；狂欢·双技能：每回合开局重抽 2 张（旧的都替换）。开局先私密展示，自己的卡自己看，别人只看到剩余数量。随时技能可在正常行动阶段使用（不必等到自己的回合；主动技能不会插进技能结算、亮牌和开枪过场）；“回合开局”技能只在每回合开局的技能阶段使用；“别人回合”技能只在不是自己的回合使用；被动技能只在条件满足时自动发动，不能主动点击使用。守墓人只有在墓地有未使用技能卡时才会被随机抽到。开局技能询问最长等待 15 秒。技能发动后桌面中间会显示该技能卡的立绘，下面写明谁使用了它（赝品/恶魔引导隐藏到翻牌），随后停在破万法待决阶段：持有破万法的人可以随时点击技能卡，查看上一张由谁发动的什么卡，并选择废除或不废除；没有其他持有者时立即生效。同生共死触发时，会依次展示死者头像、同生共死牌、受击震动，然后另一人出局。详细见下方图鉴。</li>
           <li><b>开局技能阶段。</b>检测到场上有人持有“回合开局”技能时才会开启，最长等待 15 秒。持有者会在自己的屏幕上收到询问，点击卡牌查看并使用，或点“不使用”立即放弃本回合的开局（不消耗卡牌）。所有有回合开局技能的人处理完就立即结束；没有任何回合开局技能时直接进入正常行动。</li>
           <li><b>牌面详情。</b>电脑端右键点击自己的手牌、翻开的亮牌、牌堆盖牌或自己的技能卡，会打开牌面大图与说明；盲人摸象时手牌详情只显示“盲人摸象发动中”，不显示真实牌面。</li>
-          <li><b>恶魔牌：只能单走。</b>下家立刻质疑（翻牌）时，亮牌后除出牌者外，所有仍有手牌的人从质疑者开始按顺时针各开一枪（已跑完手牌的人安全）；全部打完后重新洗牌发牌。没被质疑就留在牌堆。</li>
-          <li><b>每轮开局先看先手与方向。</b>先展示本轮先手、顺时针行动方向与行动顺序，展示结束后才由先手开始；轮到你时打 1–3 张牌，声称全是本轮口令。</li>
+          <li><b>恶魔牌：只能单走。</b>下家立刻质疑（翻牌）时，亮牌后除出牌者外，所有仍有手牌的人从质疑者开始按当前行动方向各开一枪（已跑完手牌的人安全）；全部打完后重新洗牌发牌。没被质疑就留在牌堆。</li>
+          <li><b>每轮开局先看先手与方向。</b>先展示本轮先手、当前行动方向与行动顺序，展示结束后才由先手开始；轮到你时打 1–3 张牌，声称全是本轮口令。</li>
           <li><b>上家出完，你可以“质疑”。</b>亮牌定真假：只要有一张不是口令（王牌算真），出牌的人开枪；全是真牌，质疑的人开枪。</li>
           <li><b>每人一把独立的左轮：6 个弹膛，随机 1 发实弹。</b>第一枪就可能中弹（概率 1/6）；空枪只消耗你自己左轮的弹膛，你的下一枪风险升到 1/5、1/4……直到必响。别人开枪不会改变你的左轮，你开枪也不会改变别人的。中弹的人出局。<b>轮到谁开枪，画面会切到他：左轮已抵在太阳穴旁，必须由他本人点击左轮开火，不能跳过；电脑座位自动开火。下一次还是他时，仍用同一把左轮。</b></li>
           <li><b>跑完手牌 = 本轮安全，不是直接获胜。</b>手牌打光的人不再参与出牌，也不再质疑别人；其他人继续正常出牌、质疑。跑完的人不会因此赢下整局，下一次重新洗牌发牌后会重新回到牌局中。</li>
@@ -2082,7 +2234,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         </ol>
         <div class="rules-tip">提示：王牌是万能真牌，但也是“外面还藏着几张好牌”的关键。记牌器的「场外可用」包含其他玩家手牌、当前牌堆和本局未发出的牌。技能模式会通过“牌来”、赝品、恶魔引导改变牌面构成，因此技能模式下记牌器自动关闭。</div>
         <details class="skill-guide" id="skillGuide">
-          <summary>技能卡图鉴（12 张 · 点击展开）</summary>
+          <summary>技能卡图鉴（31 张 · 点击展开）</summary>
           <div class="skill-guide-list" id="skillGuideList"></div>
         </details>
         <button type="button" class="btn btn-gold" data-close="rulesModal"><span class="btn-kicker">明白</span><strong>知道了</strong></button>
@@ -2123,7 +2275,17 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
               <option value="classic">经典（无技能）</option>
               <option value="double">双技能（每人 2 张）</option>
               <option value="carnival">狂欢·单技能（每回合重抽 1 张）</option>
+              <option value="carnivalDouble">狂欢·双技能（每回合重抽 2 张）</option>
             </select>
+          </div>
+          <div class="online-ban-row" id="onlineBanRow" hidden>
+            <span>禁牌</span>
+            <button type="button" class="online-ban-toggle" id="onlineBanToggle" aria-expanded="false" aria-controls="onlineBanPanel">禁牌：不禁</button>
+            <button type="button" class="online-ban-clear" id="onlineBanClear" hidden>清空</button>
+            <small>默认不禁，点击展开全部技能牌；选中的牌不会出现在本房间的随机技能池</small>
+          </div>
+          <div class="online-ban-panel" id="onlineBanPanel" hidden>
+            <div class="online-ban-grid" id="onlineBanGrid"></div>
           </div>
           <div class="online-actions">
             <button type="button" class="btn btn-gold online-btn-main" id="onlineCreateRoom"><span class="btn-kicker">HOST</span><strong>创建房间</strong></button>
@@ -2242,6 +2404,17 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       </section>
     </div>
 
+    <!-- 通用被动/确认选择弹窗 -->
+    <div class="modal-backdrop" id="choiceModal" hidden>
+      <section class="modal-card choice-card" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
+        <span class="modal-kicker" id="choiceKicker">选择</span>
+        <h2 id="choiceTitle">选择</h2>
+        <div class="choice-art" id="choiceArt" hidden></div>
+        <p class="choice-text" id="choiceText"></p>
+        <div class="choice-options" id="choiceOptions"></div>
+      </section>
+    </div>
+
     <!-- 技能：开局技能询问 -->
     <div class="modal-backdrop" id="openingPromptModal" hidden>
       <section class="modal-card opening-prompt-card" role="dialog" aria-modal="true" aria-labelledby="openingPromptTitle">
@@ -2319,6 +2492,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
           <option value="classic">经典</option>
           <option value="double">双技能</option>
           <option value="carnival">狂欢·单</option>
+          <option value="carnivalDouble">狂欢·双</option>
         </select>
       </label>
       <button type="button" id="mobileHudRules">规则</button>
@@ -2363,8 +2537,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 (function () {
   'use strict';
 
-  const PROTOCOL = 17;
-  const PEER_PREFIX = 'liars-bar-v17-';
+  const PROTOCOL = 23;
+  const PEER_PREFIX = 'liars-bar-v23-';
   const ROOM_LENGTH = 6;
   const IDENTITY_LIST_KEY = 'liars-bar-identity-tokens-v1';
   const IDENTITY_TAB_KEY = 'liars-bar-identity-tab-v1';
@@ -2381,21 +2555,32 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     'stun:stun3.l.google.com:19302',
     'stun:stun4.l.google.com:19302',
     'stun:stun.cloudflare.com:3478',
-    'stun:stun.nextcloud.com:443'
+    'stun:stun.nextcloud.com:443',
+    'stun:stun.miwifi.com:3478',
+    'stun:stun.chat.bilibili.com:3478'
   ];
 
-  // PeerJS 官方客户端自带的公共 TURN（对称 NAT / 严格防火墙时兜底），
-  // 比已经失效的 openrelay 公共凭据更可用。仍可在部署时替换成自己的 TURN。
+  // 公共 TURN（对称 NAT / 严格防火墙 / 手机流量时兜底）。
+  // 原来的 eu-0/us-0.turn.peerjs.com 已失效（域名解析不到）。这里用一组 443/TLS
+  // 优先的公共 TURN，再留一组 3478/UDP+TCP 兜底；需要长期稳定时替换整个数组。
   const TURN_SERVERS = [
     {
-      urls: 'turn:eu-0.turn.peerjs.com:3478',
-      username: 'peerjs',
-      credential: 'peerjsp'
+      // 443/TLS 优先：手机流量/公司网常封 3478，443 更容易出去。
+      urls: [
+        'turns:turn.evan-brass.net:443?transport=tcp',
+        'turn:turn.evan-brass.net?transport=tcp',
+        'turn:turn.evan-brass.net'
+      ],
+      username: 'user',
+      credential: 'password'
     },
     {
-      urls: 'turn:us-0.turn.peerjs.com:3478',
-      username: 'peerjs',
-      credential: 'peerjsp'
+      urls: [
+        'turn:24.22.187.233:3478?transport=udp',
+        'turn:24.22.187.233:3478?transport=tcp'
+      ],
+      username: 'piturn',
+      credential: 'uno3rtc'
     }
   ];
 
@@ -2446,7 +2631,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       return '连接联机服务失败，请检查网络后重试';
     }
     if (error && error.code === 'signal-timeout') return '连接联机服务超时，请检查网络后重试';
-    if (error && error.code === 'join-timeout') return '连接房间超时，请确认房主仍在房间内';
+    if (error && error.code === 'join-timeout') {
+    return '连接房间超时：房主需保持页面在前台；如果双方不在同一 Wi-Fi，请更新到含可用 TURN 的版本后重试';
+  }
     return error && error.message ? error.message : '联机发生错误';
   }
 
@@ -3037,7 +3224,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
             reject(annotateJoinError(error));
           };
           const timer = window.setTimeout(() => {
-            const error = new Error('连接房间超时，请确认房主仍在房间内');
+            const error = new Error('连接房间超时：房主需保持页面在前台；如果双方不在同一 Wi-Fi，请更新到含可用 TURN 的版本后重试');
             error.code = 'join-timeout';
             fail(error);
           }, JOIN_TIMEOUT);
@@ -3057,7 +3244,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
               }
               if (message.type !== 'welcome') return;
               if (message.protocol !== PROTOCOL) {
-                fail(joinError('protocol-mismatch', '游戏版本不一致，请让双方使用同一份游戏文件', false));
+                fail(joinError('protocol-mismatch', `游戏版本不一致（房主 v${message.protocol} / 本机 v${PROTOCOL}），请双方使用同一份最新游戏文件`, false));
                 return;
               }
               const capacity = [2, 3, 4, 5, 6].includes(message.capacity) ? message.capacity : 0;
@@ -3187,6 +3374,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     classic: { id: 'classic', name: '经典', label: '经典', skillCount: 0, redraw: false },
     double: { id: 'double', name: '双技能', label: '双技能', skillCount: 2, redraw: false },
     carnival: { id: 'carnival', name: '狂欢·单技能', label: '狂欢·单技能', skillCount: 1, redraw: true },
+    carnivalDouble: { id: 'carnivalDouble', name: '狂欢·双技能', label: '狂欢·双技能', skillCount: 2, redraw: true },
   };
   const MODE_IDS = Object.keys(GAME_MODES);
 
@@ -3198,7 +3386,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     },
     immortal: {
       id: 'immortal', name: '我，是不死的', short: '不死', mark: '生', timing: 'roundStart', timingLabel: '回合开局',
-      desc: '回合开局发动。之后 3 个回合内，你开枪中弹也不会出局，并把左轮重置为 6 发满膛。发动当回合计入 3 回合。',
+      desc: '回合开局发动。获得 2 次「不死」：每次因自己的子弹中弹出局，或因同生共死波及出局时，改为不出局并消耗 1 次机会。豁免自己的子弹时，左轮会重置为 6 发满膛；机会跨回合保留，不会按回合自动恢复，两次用完后本卡消失。',
     },
     blind: {
       id: 'blind', name: '盲人摸象', short: '盲人摸象', mark: '盲', timing: 'roundStart', timingLabel: '回合开局',
@@ -3231,7 +3419,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     },
     peekSkills: {
       id: 'peekSkills', name: '让我康康-卡', short: '康康·卡', mark: '卡', timing: 'any', timingLabel: '随时',
-      target: 'other', desc: '选择一名其他玩家，等待破万法决定后私下查看他还剩下的技能卡。',
+      desc: '等待破万法决定后，私下查看全场所有存活玩家当前剩余的技能卡（包括你自己）。',
     },
     fake: {
       id: 'fake', name: '赝品取代真货', short: '赝品', mark: '赝', timing: 'play', timingLabel: '出牌时',
@@ -3241,8 +3429,105 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       id: 'devilGuide', name: '恶魔引导', short: '恶魔引导', mark: '魔', timing: 'play', timingLabel: '出牌时',
       desc: '只能在自己的出牌回合搭配单张出牌使用，别人看不到你发动。该牌被质疑时，先展示原牌，再变为恶魔牌；本回合别人看到的你的技能卡数量保持不变。',
     },
+    borrowTurn: {
+      id: 'borrowTurn', name: '向天再借一回合', short: '向天再借', mark: '借', timing: 'passive', timingLabel: '被动',
+      desc: '被动技能。你因自己的子弹中弹出局时，可以选择发动：改为留下来再打一回合；一回合后自动出局。如果这一回合轮到你开枪，会显示“向天再借一回合状态中”，然后直接出局，不再开枪。不发动则保留卡牌并正常出局。',
+    },
+    fortuneAuto: {
+      id: 'fortuneAuto', name: '我命不该绝', short: '我命不该绝', mark: '命', timing: 'passive', timingLabel: '被动',
+      desc: '被动技能。你因自己的子弹中弹出局时，可以选择发动：转三格轮盘，1/3 概率豁免这次子弹，并把这一枪退回（等于没有发射，左轮风险保持原样）；2/3 概率没有豁免。发动后消耗；不发动则保留卡牌并正常出局。',
+    },
+    redeal: {
+      id: 'redeal', name: '重发', short: '重发', mark: '发', timing: 'roundStart', timingLabel: '回合开局',
+      desc: '回合开局发动。所有存活玩家收回当前手牌，重新各发 5 张；本轮口令不变。',
+    },
+    drawThree: {
+      id: 'drawThree', name: '再来三张', short: '再来三张', mark: '三', timing: 'any', timingLabel: '随时',
+      desc: '随时发动。所有存活玩家各抽 3 张牌，已经打光手牌的存活玩家也会重新拿到牌并回到牌局。',
+    },
+    passTurn: {
+      id: 'passTurn', name: '过', short: '过', mark: '过', timing: 'turn', timingLabel: '出牌时',
+      desc: '轮到自己出牌时发动。本回合你可以不出牌，直接跳过这一次出牌，轮到下一位。',
+    },
+    reverseOrder: {
+      id: 'reverseOrder', name: '反转', short: '反转', mark: '反', timing: 'any', timingLabel: '随时',
+      desc: '随时发动。本局后续的轮流顺序反转：原本顺时针改为逆时针，原本逆时针改为顺时针。',
+    },
+    regret: {
+      id: 'regret', name: '世上哪有后悔药', short: '后悔药', mark: '悔', timing: 'offTurn', timingLabel: '别人回合',
+      target: 'other', needLastPlay: true,
+      desc: '在别人的回合发动。选择一名出过牌的其他存活玩家，等待破万法决定后私下查看他上一次出的牌的实际牌面。',
+    },
+    doubleShot: {
+      id: 'doubleShot', name: '雪中送霜', short: '雪中送霜', mark: '雪', timing: 'roundStart', timingLabel: '回合开局',
+      desc: '回合开局发动。本轮谁被要求开枪，都要连开两枪（包括你自己）；如果你在第一枪就已出局，则不再继续第二枪。',
+    },
+    loan: {
+      id: 'loan', name: '贷款之力', short: '贷款', mark: '贷', timing: 'any', timingLabel: '随时',
+      handPick: true, pickMax: 5,
+      desc: '随时发动。从手牌里选择 1–5 张当前口令下的假牌，把它们换成真牌；每换 1 张消耗 1 次开枪机会。只剩 1 发（下一次必响）时无法交换，最多换 5 张。',
+    },
+    swapGun: {
+      id: 'swapGun', name: '辛苦你了，但胜利果实是我的', short: '抢左轮', mark: '果', timing: 'roundStart', timingLabel: '回合开局',
+      target: 'other',
+      desc: '回合开局发动。选择一名其他存活玩家，与他的左轮交换：两人的发射次数、空膛进度和膛内子弹位置一起互换。',
+    },
+    dare: {
+      id: 'dare', name: '有何不敢', short: '有何不敢', mark: '敢', timing: 'passive', timingLabel: '被动',
+      desc: '被动技。只有轮到自己开枪时可以发动，也可以不发动。发动时选择 2 到当前左轮剩余膛数-1 的枪数；你必须先连续开完这些枪。全部开完后若仍活着，其他所有存活玩家各要开「你选择的枪数-1」枪。',
+    },
+    copy: {
+      id: 'copy', name: '复制', short: '复制', mark: '复', timing: 'any', timingLabel: '随时', target: 'other',
+      desc: '选择一个有技能卡的其他存活玩家，复制他的一张技能卡；如果对方有两张或更多，随机复制其中一张。复制到的卡加入你的技能卡栏。',
+    },
+    frame: {
+      id: 'frame', name: '嫁祸', short: '嫁祸', mark: '祸', timing: 'passive', timingLabel: '被动',
+      desc: '被动技。轮到自己开枪时可以选择一名其他存活玩家替你承担这一枪：子弹数量消耗的是你自己的左轮，目标使用你的左轮。被嫁祸的人如果出局，你继承他的左轮。被嫁祸过的人，在下一次嫁祸中不能再次成为目标，再下一次恢复可被选择。',
+    },
+    doubt: {
+      id: 'doubt', name: '你确定要开我', short: '你确定要开我', mark: '？', timing: 'challenged', timingLabel: '被质疑时',
+      desc: '当你的上一手牌被质疑、开牌之前可以发动。你再问对方一次：确定要开牌吗？如果开到真牌，开牌者这次要开两枪。对方可以继续开牌，也可以选择算了。发动后这张技能卡消耗。',
+    },
+    redirect: {
+      id: 'redirect', name: '祸水东引', short: '祸水东引', mark: '引', timing: 'passive', timingLabel: '被动',
+      desc: '当其他玩家对你使用有目标的主动技能时，在效果生效前可以选择发动：把这次技能效果转移给你和发动者之外的另一名存活玩家。只有两名玩家时不会抽到这张技能卡。发动后这张卡消耗。',
+    },
+    allShoot: {
+      id: 'allShoot', name: '要死都死', short: '要死都死', mark: '死', timing: 'passive', timingLabel: '被动',
+      desc: '轮到自己开枪时可以发动：选择任意数量的其他存活玩家，本人这次开枪结束后，所有被选择的人各用自己的左轮开一枪。只选 1 人也可以发动；不选择目标就不发动。发动后技能卡消耗。',
+    },
+    bigPlay: {
+      id: 'bigPlay', name: '我说我要出4张，你二龙吗', short: '我要出4张', mark: '4', timing: 'play', timingLabel: '出牌时',
+      desc: '只能在自己出牌回合搭配本次出牌使用。本次出牌允许超过 3 张（至少出 4 张）。发动后技能卡消耗。',
+    },
+    escape: {
+      id: 'escape', name: '别想逃', short: '别想逃', mark: '逃', timing: 'turn', timingLabel: '自己的出牌回合',
+      desc: '只能轮到自己出牌时发动。自己的下一家本回合如果出牌，必须出 2 张或 3 张。发动后技能卡消耗。',
+    },
+    silence: {
+      id: 'silence', name: '嘘，别说话', short: '嘘，别说话', mark: '嘘', timing: 'passive', timingLabel: '被动',
+      desc: '当你因自己的上一手牌被质疑而即将开枪时，可以选择发动：花费 1 次开枪机会（左轮空膛数 +1，实弹重新落位），使这次质疑无效，取消这次开枪。发动后技能卡消耗。',
+    },
   };
   const SKILL_TYPES = Object.keys(SKILL_DEFS);
+  // 破万法只做小幅加权：相对其他技能约 1.4 倍，不改变其他技能的抽取规则。
+  const SKILL_DRAW_WEIGHTS = { negate: 1.4 };
+
+  function weightedSkillPick(pool) {
+    if (!pool.length) return null;
+    let total = 0;
+    const weighted = pool.map((type) => {
+      const w = Number(SKILL_DRAW_WEIGHTS[type]) || 1;
+      total += w;
+      return { type, w };
+    });
+    let roll = Math.random() * total;
+    for (const item of weighted) {
+      roll -= item.w;
+      if (roll < 0) return item.type;
+    }
+    return pool[pool.length - 1];
+  }
 
   const RANK_ORDER = { A: 0, K: 1, Q: 2, JOKER: 3, DEVIL: 4 };
   const SUIT_ORDER = { '♠': 0, '♥': 1, '♣': 2, '♦': 3, '★': 4, '☠': 5 };
@@ -3271,6 +3556,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     players: [],
     playerCount: 4,
     turn: 0,
+    direction: 'cw',        // 本局行动方向：cw 顺时针 / ccw 逆时针（反转技能可切换）
     currentRank: 'A',
     rankSuit: '♠',
     pile: [],
@@ -3288,6 +3574,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     currentShot: null,
     pendingShot: null,     // 等待某个玩家亲自开枪：{ shooterId, challengerId, devil }
     devilVolley: null,     // 恶魔牌被质疑后的连续开枪队列：{ devilId, challengerId, queue, total, fired }
+    dareVolley: null,      // 有何不敢的其他人连枪队列：{ sourcePid, challengerId, shotsPerOther, queue, total, fired }
     shootTimer: null,      // 电脑座位自动开枪的计时器
     roundIntro: null,      // 新一轮开始时的先手 / 方向展示：{ starterId, direction, roundNo, label }
     roundIntroTimer: null,
@@ -3309,6 +3596,16 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     wheel: null,            // 引雷轮盘：{ spinnerId, activatorId, index, total, outcome, rotation, stage, seq }
     bonds: [],              // 同生共死：{ a, b, roundsLeft }
     graveyard: [],          // 技能模式：死亡玩家未使用的技能卡；守墓人可以一次性收走
+    lastPlays: {},          // 每人最近一次出牌：{ [playerId]: { cards, claimRank, roundNo } }
+    bannedSkills: [],       // 联机房主开房时禁用、不参与随机抽取的技能牌类型
+    lastBorrowTargetId: null, // 嫁祸：上一次被选为目标的人；下一次嫁祸不能再选他
+    framedShot: null,       // 嫁祸临时左轮交换：{ originalPid, targetPid }
+    doubtBlock: null,       // 你确定要开我：对方选择“算了”后，该玩家不能立刻再次质疑同一手牌
+    escapeRule: null,       // 别想逃：{ pid, round, by, min, max } 指定玩家本回合出牌必须为 2 或 3 张
+    allShootPlan: null,     // 要死都死：本人当前射击结束后待执行的同伴连枪计划
+    allShootVolley: null,   // 要死都死：{ sourcePid, challengerId, queue, total, fired }
+    doubleShotRound: false, // 雪中送霜：本轮每次被要求开枪都要连开两枪
+    shotBurst: null,        // 当前这次“必须开枪”的批次：{ shooterId, challengerId, total, fired, dareShots? }
   };
 
   const online = {
@@ -3319,6 +3616,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     seat: null,
     capacity: null,        // 房间人数（2–6，含房主）
     chosenCapacity: 4,     // 创建房间前选择的人数
+    bannedSkills: [],      // 房主开房前禁用的技能牌类型；默认不禁
+    banExpanded: false,    // 禁牌面板展开状态
     connected: false,
     reclaimed: false,
     hostBusy: false,
@@ -3358,6 +3657,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   let negateInspectOpen = false;   // 玩家主动点开破万法查看上一张技能的弹窗
   let negateInspectWindowId = null;
   let skillDraftResolver = null;
+  let choiceResolver = null;
+  let choiceSeq = 0;
+  let localChoiceRequest = null;
   let pendingSkillId = null;       // 当前已点开技能确认/目标选择的技能 ID
   let pendingSkillTargetId = null;
   let pendingSkillCardIds = new Set(); // 换牌确认弹窗中已选出的自己的手牌 ID
@@ -3368,6 +3670,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   let draftSelection = new Set();
   let draftRenderedToken = null;
   let wheelRenderedSeq = 0;
+  let wheelVisualSeq = 0;
   let aimStage = null;     // 当前显示的枪抵太阳穴等待截图：{ key, shooterId, emptyBefore }
   let mobileMode = null;   // 是否是手机尺寸页面（横屏游戏 + 悬浮菜单）
 
@@ -3566,7 +3869,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     }
     if (mobileMode !== mobile) {
       const overlays = [dom.roundIntro, dom.rulesModal, dom.onlineModal, dom.finalModal, dom.endModal,
-        dom.skillRevealModal, dom.openingPromptModal, dom.skillConfirmModal, dom.skillDraftModal, dom.skillPeekModal,
+        dom.skillRevealModal, dom.openingPromptModal, dom.choiceModal, dom.skillConfirmModal, dom.skillDraftModal, dom.skillPeekModal,
         dom.skillResponseModal, dom.cardDetailModal, dom.wheelOverlay].filter(Boolean);
       const target = mobile ? dom.viewport : dom.stage;
       if (target) {
@@ -3656,10 +3959,14 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     return state.pile.length ? state.pile[state.pile.length - 1] : null;
   }
 
+  function orderStep(step) {
+    return state.direction === 'ccw' ? -step : step;
+  }
+
   function nextAliveAfter(id) {
     const total = state.players.length || 4;
     for (let step = 1; step <= total; step++) {
-      const n = (id + step) % total;
+      const n = ((id + orderStep(step)) % total + total) % total;
       const p = state.players[n];
       if (p && p.alive) return n;
     }
@@ -3678,7 +3985,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   function nextActiveAfter(id) {
     const total = state.players.length || 4;
     for (let step = 1; step <= total; step++) {
-      const n = (id + step) % total;
+      const n = ((id + orderStep(step)) % total + total) % total;
       const p = state.players[n];
       if (p && p.alive && p.hand && p.hand.length > 0) return n;
     }
@@ -3764,6 +4071,103 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     hostBroadcastMessage({ type: 'fx', ...payload });
   }
 
+  function hideChoiceModal() {
+    if (dom.choiceModal) dom.choiceModal.hidden = true;
+    if (dom.choiceOptions) dom.choiceOptions.innerHTML = '';
+  }
+
+  function showChoiceModal(req) {
+    if (!dom.choiceModal || !dom.choiceOptions) return;
+    localChoiceRequest = req;
+    dom.choiceKicker.textContent = req.kicker || '选择';
+    dom.choiceTitle.textContent = req.title || '选择';
+    dom.choiceArt.innerHTML = req.cardType
+      ? skillCardHTML({ id: `choice-${req.id}`, type: req.cardType }, { button: false, big: true })
+      : '';
+    dom.choiceArt.hidden = !req.cardType;
+    dom.choiceText.textContent = req.text || '';
+    dom.choiceOptions.innerHTML = (req.options || []).map((o, i) => `<button type="button" class="btn ${o.primary ? 'btn-gold' : 'btn-allow'}" data-choice-index="${i}"><strong>${o.label || o.value}</strong></button>`).join('');
+    dom.choiceModal.hidden = false;
+  }
+
+  function resolveChoiceHost(id, value, fromPid = null) {
+    const r = choiceResolver;
+    if (!r || r.id !== Number(id)) return false;
+    if (fromPid != null && r.pid !== Number(fromPid)) return false;
+    if (!r.allowed.includes(String(value))) return false;
+    choiceResolver = null;
+    if (localChoiceRequest && localChoiceRequest.id === r.id) {
+      localChoiceRequest = null;
+      hideChoiceModal();
+    }
+    r.resolve(String(value));
+    return true;
+  }
+
+  function askChoiceHost(pid, payload) {
+    const options = Array.isArray(payload.options) ? payload.options : [];
+    if (!options.length) return Promise.resolve(null);
+    if (choiceResolver) {
+      const old = choiceResolver;
+      choiceResolver = null;
+      try { old.resolve(null); } catch (err) { /* 已被新选择取代 */ }
+    }
+    if (controllerOf(pid) === 'ai') {
+      const aiValue = payload.aiValue != null ? payload.aiValue : options[0].value;
+      return Promise.resolve(String(aiValue));
+    }
+    const id = ++choiceSeq;
+    const req = {
+      id,
+      kicker: payload.kicker || '选择',
+      title: payload.title || '选择',
+      text: payload.text || '',
+      cardType: payload.cardType || null,
+      options: options.map((o) => ({ value: String(o.value), label: o.label || String(o.value), primary: !!o.primary })),
+    };
+    return new Promise((resolve) => {
+      choiceResolver = {
+        id,
+        pid: Number(pid),
+        allowed: req.options.map((o) => o.value),
+        resolve,
+      };
+      if (controllerOf(pid) === 'remote') {
+        if (!hostSendTo(Number(pid), { type: 'fx', fx: 'choice', request: req })) {
+          choiceResolver = null;
+          resolve(null);
+        }
+      } else {
+        showChoiceModal(req);
+      }
+    });
+  }
+
+  function localChoicePick(index) {
+    const req = localChoiceRequest;
+    if (!req) return;
+    const opt = (req.options || [])[Number(index)];
+    if (!opt) return;
+    if (isGuestOnline()) {
+      if (online.guestPending) return;
+      localChoiceRequest = null;
+      hideChoiceModal();
+      sendGuestAction('choice', { id: req.id, value: opt.value });
+      return;
+    }
+    resolveChoiceHost(req.id, opt.value);
+  }
+
+  function clearChoicePrompt() {
+    if (choiceResolver) {
+      const r = choiceResolver;
+      choiceResolver = null;
+      try { r.resolve(null); } catch (err) { /* 新局中断旧选择 */ }
+    }
+    localChoiceRequest = null;
+    hideChoiceModal();
+  }
+
   function remainingHelpful(rank, viewer) {
     const spec = deckSpecFor(state.playerCount);
     let count = spec.perRank + spec.jokers; // 该口令张数 + 王牌张数（随人数变化）
@@ -3798,8 +4202,14 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   }
 
   function randomSkillType(exclude = []) {
-    const pool = SKILL_TYPES.filter((t) => !exclude.includes(t));
-    return pick(pool.length ? pool : SKILL_TYPES);
+    const banned = new Set(Array.isArray(state.bannedSkills) ? state.bannedSkills : []);
+    const baseAllowed = SKILL_TYPES.filter((t) => !(t === 'gravekeeper' && !graveyardHasCards())
+      && !(t === 'redirect' && state.players.length <= 2));
+    let allowed = baseAllowed.filter((t) => !banned.has(t));
+    // 兜底：若外部输入把可用技能全部禁掉，至少仍保留一份合法抽取池。
+    if (!allowed.length) allowed = baseAllowed;
+    const pool = allowed.filter((t) => !exclude.includes(t));
+    return weightedSkillPick(pool.length ? pool : allowed);
   }
 
   function giveRandomSkills(p, count) {
@@ -3829,6 +4239,14 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     return Array.from({ length: 8 }, () => ({ id: `c${++cardSeq}`, rank: pick(RANKS), suit: pick(SUITS) }));
   }
 
+  function drawRandomFaces(p, count) {
+    if (!p || !p.alive || count <= 0) return [];
+    const drawn = Array.from({ length: count }, () => ({ id: `c${++cardSeq}`, rank: pick(RANKS), suit: pick(SUITS) }));
+    p.hand = (p.hand || []).concat(drawn);
+    sortHand(p);
+    return drawn;
+  }
+
   function bondPartnersOf(pid) {
     const out = [];
     state.bonds.forEach((b) => {
@@ -3844,6 +4262,89 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     return p.skills.find((s) => s && s.id === skillId) || null;
   }
 
+  function lastPlayFor(pid) {
+    const lp = state.lastPlays && state.lastPlays[Number(pid)];
+    return (lp && Array.isArray(lp.cards) && lp.cards.length) ? lp : null;
+  }
+
+  function isChallengeBlocked(pid) {
+    return !!(state.doubtBlock
+      && Number(state.doubtBlock.challengerId) === Number(pid)
+      && Number(state.doubtBlock.pileLength) === state.pile.length);
+  }
+
+  function recordLastPlay(pid, cards, claimRank) {
+    if (!state.lastPlays) state.lastPlays = {};
+    const list = Array.isArray(cards) ? cards.filter(Boolean).map((c) => ({ ...c })) : [];
+    if (!list.length) return;
+    state.lastPlays[Number(pid)] = {
+      cards: list,
+      claimRank: claimRank || state.currentRank,
+      roundNo: state.stats.rounds + 1,
+    };
+  }
+
+  function skillCountForTarget(q) {
+    if (!q) return 0;
+    if (Number.isFinite(Number(q.skillCount))) return Number(q.skillCount);
+    return Array.isArray(q.skills) ? q.skills.length : 0;
+  }
+
+  function loanCardEligible(card) {
+    if (!card || !card.rank) return false;
+    return card.rank !== state.currentRank && card.rank !== 'JOKER' && card.rank !== 'DEVIL';
+  }
+
+  function loanShotBudget(pid) {
+    const gun = state.guns[Number(pid)];
+    const empty = gun && Number.isFinite(Number(gun.empty)) ? Number(gun.empty) : 0;
+    return Math.max(0, Math.min(5, 5 - empty));
+  }
+
+  function spendShotOpportunities(pid, count = 1) {
+    const gun = gunOf(pid);
+    if (!gun) return 0;
+    const before = Number.isFinite(Number(gun.empty)) ? Number(gun.empty) : 0;
+    const spend = Math.max(0, Math.min(Number(count) || 0, 5 - before));
+    if (spend <= 0) return 0;
+    const after = before + spend;
+    gun.empty = after;
+    gun.current = after - 1;
+    const remaining = [];
+    for (let i = gun.current + 1; i < 6; i += 1) remaining.push(i);
+    if (remaining.length && !remaining.includes(gun.bulletChamber)) gun.bulletChamber = pick(remaining);
+    return spend;
+  }
+
+  function dareShotOptions(pid) {
+    const p = state.players[pid];
+    if (!p || !p.alive || state.phase !== 'mustShoot' || !state.pendingShot) return [];
+    if (state.pendingShot.shooterId !== Number(pid) || state.pendingShot.dare || state.pendingShot.framed || state.pendingShot.allShoot) return [];
+    if (state.dareVolley || state.allShootPlan || state.allShootVolley) return [];
+    if ((Number(state.pendingShot.shotNo) || 1) !== 1) return [];
+    if (!(p.skills || []).some((s) => s && s.type === 'dare')) return [];
+    const gun = state.guns[pid];
+    const empty = gun && Number.isFinite(Number(gun.empty)) ? Number(gun.empty) : 0;
+    const maxShots = Math.max(0, 6 - empty);
+    const out = [];
+    for (let n = 2; n <= maxShots - 1; n += 1) out.push(n);
+    return out;
+  }
+
+  function publicLastPlay(p) {
+    if (!p) return { has: false, claimRank: null, count: 0 };
+    const lp = lastPlayFor(p.id);
+    if (lp) return { has: true, claimRank: lp.claimRank, count: lp.cards.length };
+    if (p.hasLastPlay) {
+      return {
+        has: true,
+        claimRank: p.lastPlayClaimRank == null ? null : String(p.lastPlayClaimRank),
+        count: Math.max(0, Number(p.lastPlayCount) || 0),
+      };
+    }
+    return { has: false, claimRank: null, count: 0 };
+  }
+
   function isRoundStartSkill(type) {
     const meta = SKILL_DEFS[type];
     return !!meta && meta.timing === 'roundStart';
@@ -3851,6 +4352,40 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   function isHiddenPlaySkill(type) {
     return type === 'fake' || type === 'devilGuide';
+  }
+
+  function isPublicPlaySkill(type) {
+    return type === 'bigPlay';
+  }
+
+  function escapeRuleFor(pid) {
+    const rule = state.escapeRule;
+    if (!rule) return null;
+    if (Number(rule.pid) !== Number(pid)) return null;
+    if (Number(rule.round) !== Number(state.stats.rounds)) return null;
+    return rule;
+  }
+
+  function armedLocalPlaySkill(me) {
+    if (!pendingPlaySkillId || !me || !Array.isArray(me.skills)) return null;
+    return me.skills.find((s) => s && s.id === pendingPlaySkillId) || null;
+  }
+
+  function playSelectionLimit(me) {
+    const skill = armedLocalPlaySkill(me);
+    if (skill && skill.type === 'bigPlay' && Array.isArray(me.hand)) {
+      return Math.max(3, me.hand.length);
+    }
+    return 3;
+  }
+
+  function playSkillUsable(p, cards, skill) {
+    if (!p || !skill || !Array.isArray(p.skills) || !p.skills.some((s) => s.id === skill.id)) return false;
+    if (!Array.isArray(cards) || !cards.length) return false;
+    if (isHiddenPlaySkill(skill.type)) return hiddenPlaySkillUsable(p, cards, skill);
+    if (cards.some(isDevilCard)) return false;
+    if (skill.type === 'bigPlay') return cards.length > 3;
+    return false;
   }
 
   function skillWindowTimeOk() {
@@ -3906,7 +4441,15 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (!p || !p.alive || !skill || !skillsEnabled()) return false;
     if (state.phase === 'over' || state.skillTask) return false;
     const meta = SKILL_DEFS[skill.type];
-    if (!meta || meta.timing === 'play' || meta.timing === 'response') return false;
+    if (!meta || ['play', 'response', 'passive', 'challenged'].includes(meta.timing)) return false;
+    if (meta.timing === 'turn') {
+      return (state.phase === 'human' || state.phase === 'remote' || state.phase === 'ai')
+        && state.turn === pid && !state.finalPending;
+    }
+    if (meta.timing === 'offTurn') {
+      return (state.phase === 'human' || state.phase === 'remote' || state.phase === 'ai')
+        && state.turn !== pid && !state.finalPending;
+    }
     if (meta.timing === 'roundStart') return skillWindowTimeOk();
     if (state.phase === 'skillWindow') return skillWindowTimeOk();
     return state.phase === 'human' || state.phase === 'remote' || state.phase === 'ai';
@@ -4081,10 +4624,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       startSkillRevealPhase(starterId);
       return;
     }
-    if (state.mode === 'carnival') {
+    if (modeMeta(state.mode).redraw) {
+      const drawCount = modeMeta(state.mode).skillCount;
       state.players.forEach((p) => {
         p.skillMask = 0;
-        if (p.alive) giveRandomSkills(p, 1);
+        if (p.alive) giveRandomSkills(p, drawCount);
         else p.skills = [];
       });
       startSkillRevealPhase(starterId);
@@ -4117,6 +4661,12 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (!returnCtx) return;
     if (state.phase !== 'skill') return;
     clearSkillTaskState();
+    if (returnCtx.skipBy != null) {
+      const next = nextActiveAfter(Number(returnCtx.skipBy));
+      if (next != null) beginTurn(next);
+      clearSkillBannerSoon(1900);
+      return;
+    }
     if (returnCtx.kind === 'window') {
       const sw = state.skillWindow;
       if (sw && !sw.expired && Date.now() < sw.deadline) {
@@ -4257,16 +4807,61 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   function effectChipsHTML(p) {
     if (!p || !p.alive || !skillsEnabled()) return '';
     const chips = [];
-    if (p.immortalRounds > 0) chips.push(`<span class="effect-chip effect-immortal" title="我，是不死的">不死 ${p.immortalRounds}</span>`);
-    if (p.blind) chips.push('<span class="effect-chip effect-blind" title="盲人摸象发动中">盲人摸象</span>');
+    const chip = (effect, label, extra = '') => `<button type="button" class="effect-chip effect-${effect}" data-effect-detail="${effect}" data-effect-pid="${p.id}" ${extra} title="点击查看状态说明 · ${label}" aria-label="查看状态：${label}">${label}</button>`;
+    if (p.immortalCharges > 0) chips.push(chip('immortal', `不死 ×${p.immortalCharges}`));
+    if (p.borrowRoundAt != null && Number(p.borrowRoundAt) === state.stats.rounds) chips.push(chip('borrow', '向天再借一回合'));
+    if (state.doubleShotRound) chips.push(chip('doubleShot', '雪中送霜'));
+    if (p.blind) chips.push(chip('blind', '盲人摸象'));
     state.bonds.forEach((b) => {
       if ((b.a === p.id || b.b === p.id) && b.roundsLeft > 0) {
         const otherId = b.a === p.id ? b.b : b.a;
         const other = state.players[otherId];
-        chips.push(`<span class="effect-chip effect-bond" title="同生共死${other ? `：${other.name}` : ''}">同生 ${b.roundsLeft}</span>`);
+        chips.push(chip('bond', `同生 ${b.roundsLeft}`, `data-bond-other="${otherId}"`));
       }
     });
     return chips.join('');
+  }
+
+  function openEffectDetail(effect, pid, bondOther) {
+    const p = state.players[Number(pid)];
+    if (!p) return;
+    const typeMap = {
+      immortal: 'immortal',
+      borrow: 'borrowTurn',
+      doubleShot: 'doubleShot',
+      blind: 'blind',
+      bond: 'bond',
+    };
+    const skillType = typeMap[effect];
+    const meta = skillType ? SKILL_DEFS[skillType] : null;
+    if (!meta) return;
+    let kicker = '状态详情';
+    let title = meta.name;
+    let text = meta.desc;
+    if (effect === 'immortal') {
+      title = `不死 ×${Math.max(0, Number(p.immortalCharges) || 0)}`;
+      kicker = '状态详情 · 我，是不死的';
+      text = `${meta.desc} 当前状态：还可豁免 ${Math.max(0, Number(p.immortalCharges) || 0)} 次。`;
+    } else if (effect === 'borrow') {
+      kicker = '状态详情 · 向天再借一回合';
+      text = `${meta.desc} 当前状态：向天再借一回合正在生效，本回合结束后出局；若本回合轮到你开枪，会直接出局。`;
+    } else if (effect === 'doubleShot') {
+      kicker = '状态详情 · 雪中送霜';
+      text = `${meta.desc} 当前状态：本轮所有被要求开枪的玩家都要连开两枪。`;
+    } else if (effect === 'blind') {
+      kicker = '状态详情 · 盲人摸象';
+      text = `${meta.desc} 当前状态：本回合手牌全部变黑，看不到自己的牌面。`;
+    } else if (effect === 'bond') {
+      const other = bondOther == null ? null : state.players[Number(bondOther)];
+      const bond = state.bonds.find((b) => {
+        if (!other) return b.a === p.id || b.b === p.id;
+        return (b.a === p.id && b.b === other.id) || (b.b === p.id && b.a === other.id);
+      });
+      title = other ? `同生共死 · ${other.name}` : '同生共死';
+      kicker = '状态详情 · 同生共死';
+      text = `${meta.desc} 当前状态：${other ? `与 ${other.name} 绑定` : '绑定中'}，剩余 ${bond ? Math.max(0, Number(bond.roundsLeft) || 0) : 0} 回合。`;
+    }
+    showCardDetail(kicker, title, skillCardHTML({ id: `status-${effect}-${p.id}`, type: skillType }, { button: false, big: true }), text);
   }
 
   function renderSeats() {
@@ -4546,11 +5141,18 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       : [];
     const devilSelected = selectedCards.some(isDevilCard);
     const invalidDevilMix = devilSelected && (selectedCards.length !== 1 || n !== 1);
-    const hiddenPlaySkill = pendingPlaySkillId && me && Array.isArray(me.skills)
-      ? me.skills.find((s) => s.id === pendingPlaySkillId) : null;
+    const armedSkill = armedLocalPlaySkill(me);
+    const hiddenPlaySkill = armedSkill && isHiddenPlaySkill(armedSkill.type) ? armedSkill : null;
     const hiddenPlayMeta = hiddenPlaySkill ? SKILL_DEFS[hiddenPlaySkill.type] : null;
+    const publicPlaySkill = armedSkill && isPublicPlaySkill(armedSkill.type) ? armedSkill : null;
+    const publicPlayMeta = publicPlaySkill ? SKILL_DEFS[publicPlaySkill.type] : null;
     const invalidPlaySkillMix = !!hiddenPlaySkill
       && (devilSelected || (hiddenPlaySkill.type === 'devilGuide' && n !== 1));
+    const escapeRule = escapeRuleFor(localSeat());
+    const invalidEscapeRule = !!escapeRule && n > 0 && n !== 2 && n !== 3;
+    const bigPlayArmed = !!publicPlaySkill && publicPlaySkill.type === 'bigPlay';
+    const invalidBigPlay = bigPlayArmed && n > 0 && n <= 3;
+    const playMax = bigPlayArmed && me && Array.isArray(me.hand) ? Math.max(3, me.hand.length) : 3;
     const devilVolley = !!state.devilVolley;
     const lp = lastPlay();
     const finalPhase = state.phase === 'finalDecision' || state.phase === 'finalRemote';
@@ -4559,16 +5161,21 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const localMust = !!mustShoot && mustShoot.shooterId === localSeat();
     const mustShooter = mustShoot ? state.players[mustShoot.shooterId] : null;
 
-    dom.btnPlay.disabled = !(myTurn && n >= 1 && n <= 3 && !invalidDevilMix && !invalidPlaySkillMix);
+    dom.btnPlay.disabled = !(myTurn && n >= 1 && n <= playMax && !invalidDevilMix
+      && !invalidPlaySkillMix && !invalidEscapeRule && !invalidBigPlay);
     dom.btnChallenge.disabled = !(myTurn && !!lp);
     dom.btnPlayLabel.textContent = myTurn
       ? (invalidDevilMix ? '恶魔牌只能单走'
-        : (hiddenPlaySkill
-          ? (invalidPlaySkillMix
-            ? (hiddenPlaySkill.type === 'devilGuide' ? '恶魔引导只能单张' : '这个搭配用不了')
-            : `出 ${n || 1} 张 · ${hiddenPlayMeta.short}`)
-          : (devilSelected ? '打出恶魔牌'
-            : (n ? `出 ${n} 张 · 声明 ${state.currentRank}` : '选择手牌'))))
+        : (invalidEscapeRule ? '必须出 2 或 3 张'
+          : (invalidBigPlay ? '要出大于 3 张'
+            : (hiddenPlaySkill
+              ? (invalidPlaySkillMix
+                ? (hiddenPlaySkill.type === 'devilGuide' ? '恶魔引导只能单张' : '这个搭配用不了')
+                : `出 ${n || 1} 张 · ${hiddenPlayMeta.short}`)
+              : (publicPlaySkill
+                ? `出 ${n || 1} 张 · ${publicPlayMeta.short}`
+                : (devilSelected ? '打出恶魔牌'
+                  : (n ? `出 ${n} 张 · 声明 ${state.currentRank}` : '选择手牌')))))))
       : (mustShoot ? (localMust ? (pending ? '等待房主确认…' : '必须开枪') : '等待开枪')
         : (safe ? '本轮已安全' : (pending && rawTurn ? '等待房主确认…' : '等待其他玩家')));
     const challengeStrong = dom.btnChallenge.querySelector('strong');
@@ -4605,6 +5212,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     } else if (safe) hint = '你已打光手牌，本轮安全，不再出牌或质疑；下一次开枪洗牌后重新发牌';
     else if (myTurn) {
       if (invalidDevilMix) hint = '恶魔牌只能单走，请只保留它一张';
+      else if (invalidEscapeRule) hint = '别想逃：你本回合如果出牌，必须出 2 张或 3 张。';
+      else if (invalidBigPlay) hint = '「我要出4张」要求本次出牌至少 4 张；请继续选牌。';
       else if (hiddenPlaySkill && invalidPlaySkillMix) {
         hint = hiddenPlaySkill.type === 'devilGuide'
           ? '恶魔引导只能搭配 1 张手牌使用；请只选一张。'
@@ -4613,6 +5222,10 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         hint = hiddenPlaySkill.type === 'devilGuide'
           ? '已搭配 恶魔引导：选择 1 张牌出牌；被质疑时先展示原牌，再变成恶魔牌。'
           : '已搭配 赝品取代真货：选择 1–3 张牌出牌；被质疑时先展示原牌，再变成真牌。';
+      } else if (publicPlaySkill) {
+        hint = publicPlaySkill.type === 'bigPlay'
+          ? '已搭配「我说我要出4张，你二龙吗」：本次出牌可以超过 3 张。'
+          : `已搭配「别想逃」：下家出牌时必须出 2 张或 3 张。`;
       } else if (devilSelected) hint = `已选恶魔牌，声明为 ${state.currentRank}；下家若质疑，除你以外所有仍有手牌的人依次开枪`;
       else if (!lp) hint = `牌桌为空。选 1–3 张牌，全部声明为 ${state.currentRank}`;
       else if (n > 0) hint = `出牌声明 ${state.currentRank}；或者质疑 ${state.players[lp.playerId].name}`;
@@ -4648,8 +5261,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     else if (state.phase === 'skill') top = state.negateWindow ? '等待破万法' : '技能结算中';
     else if (safe) top = '你已安全 · 等下一次发牌';
     else if (myTurn) top = invalidDevilMix ? '恶魔牌只能单走 · 声明当前口令'
-      : (hiddenPlaySkill ? (invalidPlaySkillMix ? '技能搭配不合法' : `已搭配 ${hiddenPlayMeta.short} · ${lp ? '出牌或质疑' : '选择手牌'}`)
-        : (devilSelected ? '恶魔牌只能单走 · 声明当前口令' : (lp ? '轮到你 · 出牌或质疑上家' : '轮到你 · 先出牌')));
+      : (invalidEscapeRule ? '别想逃 · 本次必须出 2–3 张'
+        : (invalidBigPlay ? '要出大于 3 张' : (hiddenPlaySkill
+          ? (invalidPlaySkillMix ? '技能搭配不合法' : `已搭配 ${hiddenPlayMeta.short} · ${lp ? '出牌或质疑' : '选择手牌'}`)
+          : (publicPlaySkill ? `已搭配 ${publicPlayMeta.short} · ${lp ? '出牌或质疑' : '选择手牌'}`
+            : (devilSelected ? '恶魔牌只能单走 · 声明当前口令' : (lp ? '轮到你 · 出牌或质疑上家' : '轮到你 · 先出牌'))))));
     else if (pending && (rawTurn || isMyFinalDecision())) top = '等待房主确认…';
     else if (finalPhase) top = isMyFinalDecision() ? '最后的手牌 · 等你决定' : '最后的手牌 · 等待下家决定';
     else if (state.phase === 'reveal') top = state.negateWindow ? '等待破万法' : '亮牌！';
@@ -4658,13 +5274,17 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     else if (state.phase === 'over') top = '本局结束';
     dom.turnHint.textContent = top;
     dom.selectInfo.textContent = myTurn
-      ? (hiddenPlaySkill
-        ? `已搭配 ${hiddenPlayMeta.short}${n ? ` · 已选 ${n} 张` : ''}`
-        : (n > 0
-          ? (devilSelected
-            ? (invalidDevilMix ? '恶魔牌只能单走' : '已选 恶魔牌 · 只能单走')
-            : `已选 ${n} 张 · 声明为 ${state.currentRank}`)
-          : `本轮口令 ${state.currentRank} ${state.rankSuit}`))
+      ? (escapeRule && !publicPlaySkill
+        ? `别想逃：本次必须出 2 或 3 张${n ? ` · 已选 ${n} 张` : ''}`
+        : (publicPlaySkill
+          ? `已搭配 ${publicPlayMeta.short}${n ? ` · 已选 ${n} 张` : ''}`
+          : (hiddenPlaySkill
+            ? `已搭配 ${hiddenPlayMeta.short}${n ? ` · 已选 ${n} 张` : ''}`
+            : (n > 0
+              ? (devilSelected
+                ? (invalidDevilMix ? '恶魔牌只能单走' : '已选 恶魔牌 · 只能单走')
+                : `已选 ${n} 张 · 声明为 ${state.currentRank}`)
+              : `本轮口令 ${state.currentRank} ${state.rankSuit}`))))
       : '';
   }
 
@@ -4779,8 +5399,15 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
           && (!meta.requiresGraveyard || graveyardHasCards())) extra = ' is-ready';
       } else if (meta.timing === 'response') {
         if (canRespondWithNegate(localSeat())) extra = ' is-ready';
+      } else if (meta.timing === 'turn') {
+        if (isMyTurn() && !state.skillTask) extra = ' is-ready';
+      } else if (meta.timing === 'offTurn') {
+        if (['human', 'remote', 'ai'].includes(state.phase) && state.turn !== localSeat()
+          && !state.skillTask) extra = ' is-ready';
       } else if (meta.timing === 'play') {
         if (isMyTurn() && !state.skillTask) extra = ' is-ready';
+      } else if (meta.timing === 'passive') {
+        extra += ' is-passive';
       }
       if (pendingPlaySkillId === s.id) extra += ' is-armed';
       return skillCardHTML(s, { dock: true, extraClass: extra });
@@ -4851,7 +5478,28 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       dom.skillPeekModal.dataset.peekId = String(p.id);
       const target = state.players[p.targetId];
       const targetName = target ? target.name : '目标';
-      if (p.kind === 'cards') {
+      if (p.kind === 'allSkills') {
+        const roster = Array.isArray(p.players) ? p.players : [];
+        dom.skillPeekKicker.textContent = '让我康康-卡';
+        dom.skillPeekTitle.textContent = '全场所有人的技能卡';
+        dom.skillPeekContent.innerHTML = roster.length
+          ? `<div class="peek-player-groups">${roster.map((q) => {
+            const list = Array.isArray(q.skills) ? q.skills : [];
+            return `<section class="peek-player-group"><div class="peek-player-head"><b>${q.name}</b><span>${list.length} 张</span></div>`
+              + `<div class="peek-player-skills">${list.length
+                ? list.map((s) => skillCardHTML(s, { button: false })).join('')
+                : '<span class="peek-empty-inline">没有剩余技能卡</span>'}</div></section>`;
+          }).join('')}</div>`
+          : '<p class="peek-empty">场上没有存活玩家。</p>';
+      } else if (p.kind === 'lastPlay') {
+        dom.skillPeekKicker.textContent = '世上哪有后悔药';
+        dom.skillPeekTitle.textContent = `${targetName} 上一次出的牌`;
+        const cards = Array.isArray(p.cards) ? p.cards : [];
+        dom.skillPeekContent.innerHTML = `<p class="peek-claim">${targetName} 上一次声称「${p.claimRank || '?'}」 · ${cards.length} 张</p>`
+          + (cards.length
+            ? `<div class="peek-cards">${cards.map((c) => `<div class="${faceClassList(c)} mini" style="--w:56px; --h:80px;">${cardInner(c)}</div>`).join('')}</div>`
+            : '<p class="peek-empty">没有找到上一次出的牌。</p>');
+      } else if (p.kind === 'cards') {
         dom.skillPeekKicker.textContent = '让我康康—牌';
         dom.skillPeekTitle.textContent = `${targetName} 的手牌`;
         dom.skillPeekContent.innerHTML = p.cards && p.cards.length
@@ -5136,16 +5784,25 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       return;
     }
     const spinner = state.players[w.spinnerId];
-    const meta = SKILL_DEFS.lightning;
-    dom.wheelTitle.textContent = '引雷 · 六格轮盘';
+    const isFortune = w.kind === 'fortune';
+    const meta = isFortune ? SKILL_DEFS.fortuneAuto : SKILL_DEFS.lightning;
+    dom.wheelTitle.textContent = isFortune ? '我命不该绝 · 三格轮盘' : '引雷 · 六格轮盘';
     dom.wheelName.textContent = `${spinner ? spinner.name : '玩家'} 正在转盘`;
-    dom.wheelProgress.textContent = `第 ${w.index + 1} / ${w.total} 位`;
+    dom.wheelProgress.textContent = isFortune ? '1/3 豁免本次子弹 · 2/3 继续' : `第 ${w.index + 1} / ${w.total} 位`;
     dom.wheelResult.textContent = w.stage === 'result'
-      ? (w.outcome === 'thunder' ? '引雷！必须当场开一枪' : '安全 · 5/6')
+      ? (isFortune
+        ? (w.outcome === 'success' ? '豁免本次子弹' : '没有豁免')
+        : (w.outcome === 'thunder' ? '引雷！必须当场开一枪' : '安全 · 5/6'))
       : '轮盘转动中…';
-    dom.wheelResult.className = `wheel-result${w.stage === 'result' ? (w.outcome === 'thunder' ? ' is-thunder' : ' is-safe') : ''}`;
+    const goodOutcome = isFortune ? w.outcome === 'success' : w.outcome !== 'thunder';
+    dom.wheelResult.className = `wheel-result${w.stage === 'result' ? (goodOutcome ? ' is-safe' : ' is-thunder') : ''}`;
     dom.wheelOverlay.dataset.skillTitle = meta.name;
     dom.wheelOverlay.hidden = false;
+    if (dom.wheelDisc) dom.wheelDisc.classList.toggle('is-fortune', isFortune);
+    const hub = dom.wheelOverlay.querySelector('.wheel-hub');
+    if (hub) hub.textContent = isFortune ? '命' : '⚡';
+    const kicker = dom.wheelOverlay.querySelector('.modal-kicker');
+    if (kicker) kicker.textContent = isFortune ? '我命不该绝 · 三格轮盘' : '引雷 · 六格轮盘';
     if (wheelRenderedSeq !== w.seq) {
       wheelRenderedSeq = w.seq;
       const disc = dom.wheelDisc;
@@ -5171,9 +5828,13 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (!meta) return { error: '未知的技能卡。' };
     if (meta.timing === 'play') return { error: '这张技能要在自己出牌时搭配使用。' };
     if (meta.timing === 'response') return { error: '破万法直接点击技能卡，查看上一张技能并决定是否废除。' };
+    if (meta.timing === 'passive') return { error: '这是被动技能：满足条件时会触发是否使用的选择，不需要主动使用。' };
+    if (meta.timing === 'challenged') return { error: '这张技能只能在自己的出牌被质疑、开牌前使用。' };
     if (meta.requiresGraveyard && !graveyardHasCards()) return { error: '墓地现在没有死者未使用的技能卡。' };
     if (!skillCanActivateNow(pid, skill)) {
       if (meta.timing === 'roundStart') return { error: '这张技能只能在回合开局技能阶段使用。' };
+      if (meta.timing === 'turn') return { error: '这张技能要在轮到自己出牌时使用。' };
+      if (meta.timing === 'offTurn') return { error: '这张技能只能在别人的回合发动。' };
       return { error: '当前阶段暂时用不了技能。' };
     }
     let tid = null;
@@ -5184,8 +5845,36 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         return { error: '请选择一个存活的其他玩家。' };
       }
       tid = t;
+      if (meta.needLastPlay && !lastPlayFor(tid)) {
+        return { error: '这名玩家还没有出过牌。' };
+      }
+      if (meta.id === 'copy') {
+        const copyTarget = state.players[tid];
+        if (!copyTarget || !Array.isArray(copyTarget.skills) || !copyTarget.skills.length) {
+          return { error: '对方没有技能卡可以复制。' };
+        }
+      }
     }
-    if (meta.handPick) {
+    if (meta.id === 'loan') {
+      if (p.blind) return { error: '盲人摸象时看不到自己的手牌，暂时无法选择假牌。' };
+      const sourceHand = Array.isArray(p.hand) ? p.hand.filter(Boolean) : [];
+      const budget = loanShotBudget(pid);
+      if (budget < 1) return { error: '只剩 1 发开枪机会（下一次必响），现在无法交换。' };
+      if (!Array.isArray(cardIds)) return { error: '请选择要换成真牌的假牌。' };
+      const ids = cardIds.map((id) => String(id));
+      const uniq = [...new Set(ids)];
+      if (uniq.length < 1 || uniq.length > Math.min(5, budget) || uniq.length !== ids.length) {
+        return { error: `当前最多只能选择 ${Math.min(5, budget)} 张不同的假牌。` };
+      }
+      if (uniq.some((id) => !sourceHand.some((c) => String(c.id) === id))) {
+        return { error: '选择的牌已经不在你的手里。' };
+      }
+      const chosen = uniq.map((id) => sourceHand.find((c) => String(c.id) === id)).filter(Boolean);
+      if (chosen.some((c) => !loanCardEligible(c))) {
+        return { error: '只能选择当前口令下的假牌（王和恶魔牌不算）。' };
+      }
+      picked = uniq;
+    } else if (meta.handPick) {
       const sourceHand = Array.isArray(p.hand) ? p.hand.filter(Boolean) : [];
       const targetHand = tid == null || !state.players[tid] ? [] : (state.players[tid].hand || []);
       if (!sourceHand.length) return { error: '你手里没有牌可以交换。' };
@@ -5234,7 +5923,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   function swapPickLimit() {
     const ctx = confirmSkillContext();
-    if (!ctx || !ctx.meta.handPick || pendingSkillTargetId == null) return 0;
+    if (!ctx || !ctx.meta.handPick) return 0;
+    if (ctx.meta.id === 'loan') return loanShotBudget(localSeat());
+    if (pendingSkillTargetId == null) return 0;
     const target = state.players[pendingSkillTargetId];
     const mine = ctx.me && Array.isArray(ctx.me.hand) ? ctx.me.hand.length : 0;
     const theirs = target && Array.isArray(target.hand) ? target.hand.length : 0;
@@ -5253,13 +5944,22 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       if (dom.skillConfirmPickCount) dom.skillConfirmPickCount.textContent = '';
       return;
     }
-    const hand = (ctx.me && Array.isArray(ctx.me.hand) ? ctx.me.hand : []).filter(Boolean);
+    const allHand = (ctx.me && Array.isArray(ctx.me.hand) ? ctx.me.hand : []).filter(Boolean);
+    const isLoan = ctx.meta.id === 'loan';
+    const hand = isLoan ? allHand.filter(loanCardEligible) : allHand;
     const handIds = new Set(hand.map((c) => String(c.id)));
     for (const id of [...pendingSkillCardIds]) if (!handIds.has(id)) pendingSkillCardIds.delete(id);
-    const targetReady = pendingSkillTargetId != null;
+    const targetReady = isLoan || pendingSkillTargetId != null;
     const limit = swapPickLimit();
+    const canPick = targetReady && limit > 0 && !(isLoan && ctx.me.blind);
     if (targetReady && pendingSkillCardIds.size > limit) {
       pendingSkillCardIds = new Set([...pendingSkillCardIds].slice(0, limit));
+    }
+    const pickHead = dom.skillConfirmPick.querySelector('.skill-pick-head span');
+    if (pickHead) {
+      pickHead.textContent = isLoan
+        ? '选择要换成真牌的假牌（每张消耗 1 次开枪机会）'
+        : '拿出 1–3 张自己的手牌';
     }
     dom.skillConfirmPickCards.innerHTML = hand.map((c) => {
       const id = String(c.id);
@@ -5267,7 +5967,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       const selected = pendingSkillCardIds.has(id);
       const cls = `${hidden ? 'card back' : faceClassList(c)} confirm-pick-card${selected ? ' selected' : ''}`;
       const inner = hidden ? '<span class="back-mark">♠</span>' : cardInner(c);
-      return `<button type="button" class="${cls}" data-pick-id="${id}" aria-pressed="${selected ? 'true' : 'false'}" ${targetReady ? '' : 'disabled'}>${inner}</button>`;
+      return `<button type="button" class="${cls}" data-pick-id="${id}" aria-pressed="${selected ? 'true' : 'false'}" ${canPick ? '' : 'disabled'}>${inner}</button>`;
     }).join('');
     if (dom.skillConfirmPickCount) {
       dom.skillConfirmPickCount.textContent = targetReady
@@ -5292,7 +5992,17 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       dom.btnSkillUse.disabled = targetPending || pickPending || (isGuestOnline() && online.guestPending);
     }
     if (dom.skillConfirmHint && meta) {
-      if (meta.handPick) {
+      if (meta.id === 'loan') {
+        const limit = swapPickLimit();
+        const picked = pendingSkillCardIds.size;
+        if (limit < 1) {
+          dom.skillConfirmHint.textContent = '只剩 1 发开枪机会（下一次必响），现在无法用假牌交换。';
+        } else {
+          dom.skillConfirmHint.textContent = picked
+            ? `已选 ${picked} 张假牌；会换成当前口令的真牌，并消耗 ${picked} 次开枪机会。`
+            : `最多可换 ${limit} 张假牌；每张消耗 1 次开枪机会，会换成当前口令的真牌。`;
+        }
+      } else if (meta.handPick) {
         const target = pendingSkillTargetId != null ? state.players[pendingSkillTargetId] : null;
         if (!target) {
           dom.skillConfirmHint.textContent = '先选择一名手里有牌的对手；再从自己的手牌里挑 1–3 张，随机交换对方相同数量的牌。';
@@ -5311,8 +6021,26 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       } else if (meta.requiresGraveyard) {
         const graveCount = Array.isArray(state.graveyard) ? state.graveyard.length : 0;
         dom.skillConfirmHint.textContent = `墓地里现在有 ${graveCount} 张死者未使用的技能卡；发动后全部加入你的技能卡栏（没有数量上限）。发动后会等待破万法决定，被废除时墓地不变。`;
-      } else if (meta.target === 'other') {
+      } else if (meta.needLastPlay) {
+        dom.skillConfirmHint.textContent = '选择一名出过牌的其他存活玩家；发动后会等待破万法决定，被废除时卡牌同样消耗。';
+      } else if (meta.target === 'other' && meta.id !== 'swapGun') {
         dom.skillConfirmHint.textContent = '先选择目标；发动后会等待破万法决定，被废除时卡牌同样消耗。';
+      } else if (meta.id === 'redeal') {
+        dom.skillConfirmHint.textContent = '所有存活玩家收回当前手牌，重新各发 5 张；本轮口令不变。';
+      } else if (meta.id === 'drawThree') {
+        dom.skillConfirmHint.textContent = '所有存活玩家各抽 3 张 A/K/Q；已经打光手牌的人也会重新拿到牌并回到牌局。';
+      } else if (meta.id === 'escape') {
+        dom.skillConfirmHint.textContent = '只能在自己出牌回合发动；你的下一家本回合如果出牌，必须出 2 张或 3 张。发动后卡牌消耗。';
+      } else if (meta.id === 'passTurn') {
+        dom.skillConfirmHint.textContent = '本回合不出牌，直接跳过自己的这次出牌；牌堆保持原样。';
+      } else if (meta.id === 'reverseOrder') {
+        dom.skillConfirmHint.textContent = '本局后续行动顺序立即反转；之后再次使用反转会切回原方向。';
+      } else if (meta.id === 'peekSkills') {
+        dom.skillConfirmHint.textContent = '查看全场所有存活玩家当前的技能卡（包括你自己）；发动后会等待破万法决定，被废除时卡牌同样消耗。';
+      } else if (meta.id === 'doubleShot') {
+        dom.skillConfirmHint.textContent = '本轮谁被要求开枪都要连开两枪（包括你自己）；如果第一枪就已出局，则不再继续第二枪。';
+      } else if (meta.id === 'swapGun') {
+        dom.skillConfirmHint.textContent = '选择一名其他存活玩家，交换整个左轮：两人的空膛进度、发射次数和膛内子弹位置一起互换。发动后会等待破万法决定。';
       } else {
         dom.skillConfirmHint.textContent = '发动后会等待破万法决定；被废除时卡牌同样消耗。';
       }
@@ -5326,12 +6054,29 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const meta = SKILL_DEFS[skill.type];
     if (!meta) return;
     if (!skillCanActivateNow(localSeat(), skill)) {
-      toast(meta.timing === 'roundStart' ? '这张技能只能在回合开局技能阶段使用。' : '当前阶段暂时用不了这张技能。', 'warn', true);
+      const why = meta.timing === 'roundStart'
+        ? '这张技能只能在回合开局技能阶段使用。'
+        : (meta.timing === 'offTurn' ? '这张技能只能在别人的回合发动。' : '当前阶段暂时用不了这张技能。');
+      toast(why, 'warn', true);
       return;
     }
     if (meta.requiresGraveyard && !graveyardHasCards()) {
       toast('墓地现在没有死者未使用的技能卡。', 'warn', true);
       return;
+    }
+    if (meta.id === 'loan') {
+      if (p.blind) {
+        toast('盲人摸象时看不到自己的手牌，暂时无法选择假牌。', 'warn', true);
+        return;
+      }
+      if (!(Array.isArray(p.hand) ? p.hand : []).some(loanCardEligible)) {
+        toast('你手里没有当前口令下的假牌。', 'warn', true);
+        return;
+      }
+      if (loanShotBudget(localSeat()) < 1) {
+        toast('只剩 1 发开枪机会（下一次必响），现在无法交换。', 'warn', true);
+        return;
+      }
     }
     if (meta.handPick && !(Array.isArray(p.hand) && p.hand.length)) {
       toast('你手里没有牌可以交换。', 'warn', true);
@@ -5347,17 +6092,24 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     dom.skillConfirmArt.innerHTML = skillCardHTML(skill, { button: false, big: true });
     if (meta.target === 'other') {
       const others = state.players.filter((q) => q.alive && q.id !== localSeat()
-        && (!meta.handPick || (Array.isArray(q.hand) && q.hand.length > 0)));
+        && (!meta.handPick || (Array.isArray(q.hand) && q.hand.length > 0))
+        && (!meta.needLastPlay || publicLastPlay(q).has)
+        && (meta.id !== 'copy' || skillCountForTarget(q) > 0));
       dom.skillTargets.hidden = false;
       dom.skillTargets.innerHTML = others.length
         ? others.map((q) => {
+          const lp = meta.needLastPlay ? publicLastPlay(q) : null;
           const info = meta.handPick
             ? `手牌 ${Array.isArray(q.hand) ? q.hand.length : 0} 张`
-            : `技能 ${Number.isFinite(Number(q.skillCount)) ? q.skillCount : visibleSkillCount(q)}`;
+            : (lp
+              ? `上次出牌 ${lp.count} 张 · 声称 ${lp.claimRank || '?'}`
+              : (meta.id === 'swapGun'
+                ? `左轮已开 ${state.guns[q.id] && Number.isFinite(Number(state.guns[q.id].empty)) ? Number(state.guns[q.id].empty) : 0} 次`
+                : `技能 ${Number.isFinite(Number(q.skillCount)) ? q.skillCount : visibleSkillCount(q)}`));
           return `<button type="button" class="skill-target-btn" data-target-id="${q.id}">`
             + `<b>${q.name}</b><small>${displayTag(q)} · ${info}</small></button>`;
         }).join('')
-        : '<span class="skill-target-empty">没有可选目标</span>';
+        : `<span class="skill-target-empty">${meta.needLastPlay ? '没有出过牌的其他玩家' : (meta.id === 'copy' ? '没有带技能卡的其他玩家' : '没有可选目标')}</span>`;
     } else {
       dom.skillTargets.hidden = true;
       dom.skillTargets.innerHTML = '';
@@ -5378,7 +6130,18 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       return;
     }
     let cardIds = null;
-    if (meta.handPick) {
+    if (meta.id === 'loan') {
+      const limit = swapPickLimit();
+      if (pendingSkillCardIds.size < 1) {
+        dom.skillConfirmHint.textContent = '请先选择要换成真牌的 1 张假牌。';
+        return;
+      }
+      if (pendingSkillCardIds.size > limit) {
+        dom.skillConfirmHint.textContent = `当前最多只能交换 ${limit} 张假牌。`;
+        return;
+      }
+      cardIds = [...pendingSkillCardIds];
+    } else if (meta.handPick) {
       const limit = swapPickLimit();
       if (pendingSkillCardIds.size < 1) {
         dom.skillConfirmHint.textContent = '请先选择要拿出的 1–3 张手牌。';
@@ -5467,6 +6230,12 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         return;
       }
       pendingPlaySkillId = pendingPlaySkillId === skill.id ? null : skill.id;
+      const limit = playSelectionLimit(localPlayer());
+      if (state.selected.size > limit) {
+        const trimmed = [...state.selected].slice(0, limit);
+        state.selected.clear();
+        trimmed.forEach((id) => state.selected.add(id));
+      }
       Sound.play('select');
       renderAll();
       return;
@@ -5476,10 +6245,20 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       openNegateInspect();
       return;
     }
+    if (meta.timing === 'passive') {
+      Sound.play('click');
+      openSkillDetail(skill);
+      return;
+    }
+    if (meta.timing === 'challenged') {
+      Sound.play('click');
+      openSkillDetail(skill);
+      return;
+    }
     if (!skillCanActivateNow(localSeat(), skill)) {
       toast(meta.timing === 'roundStart'
         ? '这张技能只能在每回合开局的技能阶段使用。'
-        : '当前阶段暂时用不了这张技能。', 'warn', true);
+        : (meta.timing === 'turn' ? '这张技能要在轮到自己出牌时使用。' : '当前阶段暂时用不了这张技能。'), 'warn', true);
       return;
     }
     Sound.play('click');
@@ -5594,6 +6373,55 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     return !!(skillNegatePassHandler && skillNegatePassHandler(slot));
   }
 
+  function isRedirectableSkill(type) {
+    return ['swap', 'swapGun', 'peekCards', 'regret', 'copy', 'bond'].includes(type);
+  }
+
+  function redirectTargetsFor(sourcePid, victimPid, skillType, cardIds) {
+    const needCards = skillType === 'swap' ? Math.max(1, (cardIds || []).length) : 0;
+    return state.players.filter((q) => q && q.alive
+      && q.id !== Number(sourcePid) && q.id !== Number(victimPid)
+      && (skillType !== 'regret' || !!lastPlayFor(q.id))
+      && (skillType !== 'copy' || (Array.isArray(q.skills) && q.skills.length > 0))
+      && (skillType !== 'swap' || (Array.isArray(q.hand) && q.hand.length >= needCards)));
+  }
+
+  async function maybeRedirectSkillTarget(sourcePid, victimPid, skillType, cardIds, epoch, gameId) {
+    const victim = state.players[victimPid];
+    const source = state.players[sourcePid];
+    if (!victim || !source || !isRedirectableSkill(skillType)) return Number(victimPid);
+    const card = (victim.skills || []).find((s) => s && s.type === 'redirect');
+    if (!card) return Number(victimPid);
+    const candidates = redirectTargetsFor(sourcePid, victimPid, skillType, cardIds);
+    if (!candidates.length) return Number(victimPid);
+    const meta = SKILL_DEFS[skillType] || { name: skillType };
+    const options = candidates.map((q) => ({
+      value: String(q.id),
+      label: `转给 ${q.name}`,
+      primary: false,
+    }));
+    options.push({ value: 'no', label: '不发动，保留技能' });
+    const aiValue = Math.random() < 0.65 ? String(pick(candidates).id) : 'no';
+    const choice = await askChoiceHost(victimPid, {
+      kicker: '被动技能 · 祸水东引',
+      title: `是否把「${meta.name}」转给别人？`,
+      text: `${source.name} 对你使用了「${meta.name}」。发动后把这次技能效果转给你和 ${source.name} 之外的一名存活玩家，这张卡消耗；选择不发动则保留卡牌。`,
+      cardType: 'redirect',
+      options,
+      aiValue,
+    });
+    if (epoch !== state.epoch || gameId !== state.gameId) return Number(victimPid);
+    if (choice === 'no' || choice == null) return Number(victimPid);
+    const newTargetId = Number(choice);
+    if (!candidates.some((q) => q.id === newTargetId)) return Number(victimPid);
+    victim.skills = (victim.skills || []).filter((s) => s.id !== card.id);
+    const targetP = state.players[newTargetId];
+    Sound.play('skill');
+    setSkillBanner(`${victim.name} 发动了「祸水东引」 · ${meta.name} 的目标改为 ${targetP ? targetP.name : newTargetId}`, 'skill');
+    renderAll();
+    return newTargetId;
+  }
+
   async function performSkillActivation(pid, skill, opts = {}) {
     const p = state.players[pid];
     if (!p || !p.alive || !skill) return;
@@ -5665,12 +6493,25 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     await waitForSkillCast();
     if (stale()) return;
 
+    if (meta.target === 'other' && isRedirectableSkill(skill.type) && opts.targetId != null) {
+      const oldTargetId = Number(opts.targetId);
+      if (oldTargetId !== Number(pid)) {
+        const newTargetId = await maybeRedirectSkillTarget(pid, oldTargetId, skill.type, chosenCardIds, epoch, gameId);
+        if (stale()) return;
+        if (newTargetId !== oldTargetId) {
+          opts.targetId = newTargetId;
+          if (state.skillTask) state.skillTask.targetId = newTargetId;
+          if (state.lastSkillActivation) state.lastSkillActivation.targetId = newTargetId;
+        }
+      }
+    }
+
     state.skillTask.kind = 'resolving';
     state.skillTask.negate = null;
     state.negateWindow = null;
     switch (skill.type) {
       case 'immortal':
-        p.immortalRounds = 3;
+        p.immortalCharges = 2;
         break;
       case 'blind':
         state.players.forEach((q) => {
@@ -5707,11 +6548,73 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         }
         break;
       }
+      case 'redeal':
+        reshuffleAndDeal();
+        setSkillBanner(`${p.name} 发动了「重发」 · 所有人重新发 5 张牌`, 'skill');
+        break;
+      case 'drawThree': {
+        state.players.forEach((q) => { if (q.alive) drawRandomFaces(q, 3); });
+        setSkillBanner(`${p.name} 发动了「再来三张」 · 所有存活玩家各抽 3 张`, 'skill');
+        break;
+      }
+      case 'passTurn':
+        returnCtx.skipBy = pid;
+        setSkillBanner(`${p.name} 发动了「过」 · 本回合不出牌`, 'skill');
+        break;
+      case 'escape': {
+        const nextPid = nextActiveAfter(pid);
+        state.escapeRule = nextPid == null ? null : {
+          pid: Number(nextPid), round: Number(state.stats.rounds), by: Number(pid), min: 2, max: 3,
+        };
+        setSkillBanner(`${p.name} 发动了「别想逃」 · ${nextPid == null ? '没有下一家' : `${state.players[nextPid].name} 本回合必须出 2 或 3 张`}`, 'skill');
+        break;
+      }
+      case 'reverseOrder':
+        state.direction = state.direction === 'ccw' ? 'cw' : 'ccw';
+        if (state.roundIntro) state.roundIntro.direction = state.direction;
+        setSkillBanner(`${p.name} 发动了「反转」 · 行动顺序改为${state.direction === 'ccw' ? '逆时针' : '顺时针'}`, 'skill');
+        break;
+      case 'doubleShot':
+        state.doubleShotRound = true;
+        state.shotBurst = null;
+        setSkillBanner(`${p.name} 发动了「雪中送霜」 · 本轮所有开枪都要连开两枪（包括自己）`, 'skill');
+        break;
+      case 'loan': {
+        const count = applyLoan(pid, chosenCardIds);
+        if (count > 0) {
+          setSkillBanner(`${p.name} 发动了「贷款之力」 · ${count} 张假牌换成真牌，消耗 ${count} 次开枪机会`, 'skill');
+        }
+        break;
+      }
+      case 'swapGun': {
+        const tid = Number(opts.targetId);
+        const targetP = state.players[tid];
+        if (targetP && targetP.alive && tid !== pid) {
+          const mine = state.guns[pid] || freshGun();
+          const theirs = state.guns[tid] || freshGun();
+          state.guns[pid] = theirs;
+          state.guns[tid] = mine;
+          setSkillBanner(`${p.name} 与 ${targetP.name} 交换了左轮`, 'skill');
+        }
+        break;
+      }
       case 'peekCards':
       case 'peekSkills':
+      case 'regret':
         await runPeek(pid, opts.targetId, skill.type, taskId, epoch, gameId);
         if (stale()) return;
         break;
+      case 'copy': {
+        const tid = Number(opts.targetId);
+        const targetP = state.players[tid];
+        const list = targetP && Array.isArray(targetP.skills) ? targetP.skills.filter(Boolean) : [];
+        if (list.length) {
+          const copied = pick(list);
+          p.skills = (p.skills || []).concat(makeSkillCard(copied.type));
+          setSkillBanner(`${p.name} 复制了 ${targetP.name} 的一张技能卡`, 'skill');
+        }
+        break;
+      }
       default:
         break;
     }
@@ -5741,13 +6644,37 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     return true;
   }
 
+  function applyLoan(pid, cardIds) {
+    const p = state.players[pid];
+    if (!p || !p.alive) return 0;
+    const ids = [...new Set((Array.isArray(cardIds) ? cardIds : []).map((id) => String(id)))];
+    if (!ids.length) return 0;
+    const cards = ids.map((id) => (p.hand || []).find((c) => c && String(c.id) === id)).filter(Boolean);
+    if (cards.length !== ids.length || cards.some((c) => !loanCardEligible(c))) return 0;
+    const gun = gunOf(pid);
+    const before = gun && Number.isFinite(Number(gun.empty)) ? Number(gun.empty) : 0;
+    if (before + cards.length > 5) return 0;
+    cards.forEach((c) => { c.rank = state.currentRank; });
+    sortHand(p);
+    const after = before + cards.length;
+    gun.empty = after;
+    // 用发射机会交换时不实际开枪：把左轮进度同步到消耗后的弹膛，并保证剩余弹膛里仍有一颗实弹。
+    gun.current = after - 1;
+    const remaining = [];
+    for (let i = gun.current + 1; i < 6; i += 1) remaining.push(i);
+    if (remaining.length && !remaining.includes(gun.bulletChamber)) {
+      gun.bulletChamber = pick(remaining);
+    }
+    return cards.length;
+  }
+
   async function runLightning(activatorId, taskId, epoch, gameId) {
     const stale = () => epoch !== state.epoch || gameId !== state.gameId
       || !state.skillTask || state.skillTask.id !== taskId;
     const targets = [];
     const total = state.players.length;
     for (let step = 1; step <= total; step += 1) {
-      const id = (activatorId + step) % total;
+      const id = ((activatorId + orderStep(step)) % total + total) % total;
       if (id === activatorId) continue;
       const p = state.players[id];
       if (p && p.alive) targets.push(id);
@@ -5845,22 +6772,59 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   async function runPeek(pid, targetId, skillType, taskId, epoch, gameId) {
     const stale = () => epoch !== state.epoch || gameId !== state.gameId
       || !state.skillTask || state.skillTask.id !== taskId;
-    const target = state.players[targetId];
-    if (!target) {
-      if (state.skillTask) state.skillTask.kind = 'resolving';
-      return;
+    const target = targetId == null ? null : state.players[targetId];
+    if (skillType === 'peekSkills') {
+      state.skillPeek = {
+        id: ++state.skillTaskSeq,
+        viewerId: pid,
+        targetId: null,
+        kind: 'allSkills',
+        players: state.players.filter((q) => q && q.alive).map((q) => ({
+          id: q.id,
+          name: q.name,
+          skills: (q.skills || []).map((s) => ({ ...s })),
+        })),
+        cards: [],
+        skills: [],
+      };
+    } else if (skillType === 'regret') {
+      const lp = lastPlayFor(targetId);
+      if (!lp) {
+        if (state.skillTask) state.skillTask.kind = 'resolving';
+        return;
+      }
+      state.skillPeek = {
+        id: ++state.skillTaskSeq,
+        viewerId: pid,
+        targetId: Number(targetId),
+        kind: 'lastPlay',
+        cards: lp.cards.map((c) => ({ ...c })),
+        claimRank: lp.claimRank,
+        roundNo: lp.roundNo,
+        players: [],
+        skills: [],
+      };
+    } else {
+      if (!target) {
+        if (state.skillTask) state.skillTask.kind = 'resolving';
+        return;
+      }
+      state.skillPeek = {
+        id: ++state.skillTaskSeq,
+        viewerId: pid,
+        targetId,
+        kind: skillType === 'peekCards' ? 'cards' : 'skills',
+        cards: target.hand.map((c) => ({ ...c })),
+        skills: (target.skills || []).map((s) => ({ ...s })),
+        players: [],
+      };
     }
-    state.skillPeek = {
-      id: ++state.skillTaskSeq,
-      viewerId: pid,
-      targetId,
-      kind: skillType === 'peekCards' ? 'cards' : 'skills',
-      cards: target.hand.map((c) => ({ ...c })),
-      skills: (target.skills || []).map((s) => ({ ...s })),
-    };
     if (state.skillTask) state.skillTask.kind = 'peek';
     renderAll();
-    await sleep(controllerOf(pid) === 'ai' ? 380 : SKILL_PEEK_MS);
+    const hold = controllerOf(pid) === 'ai'
+      ? 380
+      : (skillType === 'peekSkills' ? SKILL_PEEK_MS + 2000 : SKILL_PEEK_MS);
+    await sleep(hold);
     if (stale()) return;
     state.skillPeek = null;
     if (state.skillTask) state.skillTask.kind = 'resolving';
@@ -5905,6 +6869,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     renderActions();
     syncDecisionModal();
     syncAimStage();
+    syncDareChoices();
+    syncFrameChoices();
+    syncAllShootChoices();
     syncRoundIntro();
     renderModeUI();
     renderSkillBanner();
@@ -6028,6 +6995,23 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const hand = ai.hand || [];
     const handSize = hand.length;
     if (handSize <= 0) return [];
+    const escapeRule = escapeRuleFor(ai.id);
+    if (escapeRule) {
+      const usable = hand.filter((c) => !isDevilCard(c));
+      if (usable.length < 2) return [];
+      const count = Math.min(usable.length, Math.random() < 0.5 ? 2 : 3);
+      const good = usable.filter((c) => c.rank === rank || c.rank === 'JOKER');
+      const junk = usable.filter((c) => !(c.rank === rank || c.rank === 'JOKER'));
+      return good.concat(junk).slice(0, count);
+    }
+    if ((ai.skills || []).some((s) => s && s.type === 'bigPlay') && handSize >= 4 && Math.random() < 0.35) {
+      const usable = hand.filter((c) => !isDevilCard(c));
+      if (usable.length >= 4) {
+        const good = usable.filter((c) => c.rank === rank || c.rank === 'JOKER');
+        const junk = usable.filter((c) => !(c.rank === rank || c.rank === 'JOKER'));
+        return good.concat(junk).slice(0, 4);
+      }
+    }
     if (ai.blind) {
       const count = Math.min(handSize, 1 + randInt(3));
       let picked = shuffle(hand).slice(0, count);
@@ -6141,7 +7125,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   function aiWantsRoundStartSkill(p, skill) {
     if (!p || !skill) return false;
-    if (skill.type === 'immortal' && p.immortalRounds > 0) return false;
+    if (skill.type === 'immortal' && p.immortalCharges > 0) return false;
     if (skill.type === 'bond' && state.bonds.some((b) => b.a === p.id || b.b === p.id)) return false;
     const meta = SKILL_DEFS[skill.type];
     if (!meta || meta.timing !== 'roundStart') return false;
@@ -6192,6 +7176,17 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     return { targetId: target.id, cardIds };
   }
 
+  function aiLoanPlan(pid) {
+    const ai = state.players[pid];
+    if (!ai || !ai.alive || ai.blind) return null;
+    const budget = loanShotBudget(pid);
+    if (budget < 1) return null;
+    const falseCards = (ai.hand || []).filter(loanCardEligible);
+    if (!falseCards.length) return null;
+    const count = Math.min(budget, falseCards.length, 2);
+    return { cardIds: falseCards.slice(0, count).map((c) => c.id) };
+  }
+
   function aiTryUseAnytimeSkill(pid) {
     if (!skillsEnabled()) return false;
     const ai = state.players[pid];
@@ -6202,14 +7197,29 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const find = (type) => skills.find((s) => s.type === type);
     let skill = null;
     let swapPlan = null;
+    let loanPlan = null;
+    let copyTarget = null;
     const others = state.players.filter((p) => p.alive && p.id !== pid);
     if (!others.length) return false;
     if (find('gravekeeper') && graveyardHasCards()) skill = find('gravekeeper');
     if (!skill && find('drawCards') && (ai.hand || []).length <= 3) skill = find('drawCards');
+    if (!skill && find('drawThree') && (ai.hand || []).length <= 3) skill = find('drawThree');
+    if (!skill && find('reverseOrder') && Math.random() < 0.35) skill = find('reverseOrder');
+    if (!skill && find('loan')) {
+      loanPlan = aiLoanPlan(pid);
+      if (loanPlan) skill = find('loan');
+    }
     if (!skill && find('lightning')) skill = find('lightning');
     if (!skill && find('swap')) {
       swapPlan = aiSwapPlan(pid);
       if (swapPlan) skill = find('swap');
+    }
+    if (!skill && find('copy')) {
+      const copyChoices = others.filter((q) => Array.isArray(q.skills) && q.skills.length > 0);
+      if (copyChoices.length) {
+        copyTarget = pick(copyChoices).id;
+        skill = find('copy');
+      }
     }
     if (!skill && (find('peekCards') || find('peekSkills'))) skill = find('peekCards') || find('peekSkills');
     if (!skill) return false;
@@ -6217,7 +7227,13 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (!meta) return false;
     let targetId = null;
     let cardIds = null;
-    if (meta.target === 'other') {
+    if (skill.type === 'loan') {
+      if (!loanPlan) return false;
+      cardIds = loanPlan.cardIds;
+    } else if (skill.type === 'copy') {
+      if (copyTarget == null) return false;
+      targetId = copyTarget;
+    } else if (meta.target === 'other') {
       if (skill.type === 'swap') {
         if (!swapPlan) return false;
         targetId = swapPlan.targetId;
@@ -6297,7 +7313,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   }
 
   // 只播放过场，不改动牌局状态。房主与加入方都用它来播同一段开枪演出。
-  async function playCinematic(shooterId, hit, emptyBefore, isCancelled, saved = false, bondEvents = null) {
+  async function playCinematic(shooterId, hit, emptyBefore, isCancelled, saved = false, bondEvents = null, passiveEvents = null, saveKind = null) {
     const shooter = state.players[shooterId];
     if (!shooter) return false;
     const cancelled = () => (typeof isCancelled === 'function' ? !!isCancelled() : false);
@@ -6340,9 +7356,12 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (cancelled()) return false;
 
     if (hit) {
+      const hasPassive = Array.isArray(passiveEvents) && passiveEvents.length > 0;
       dom.cineResult.className = 'cine-result bang show';
       dom.cineResultMain.textContent = '砰！';
-      dom.cineResultSub.textContent = saved ? '实弹 · 不死之身' : '实弹 · 出局';
+      dom.cineResultSub.textContent = saveKind === 'immortal'
+        ? '实弹 · 不死之身'
+        : (hasPassive ? '实弹 · 触发被动技能' : (saved ? '实弹 · 活下来了' : '实弹 · 出局'));
       dom.cinema.classList.add('result-on');
       dom.cinema.classList.add('bang-flash');
       dom.cineScene.classList.remove('shake');
@@ -6356,7 +7375,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         dom.cineImpact.classList.add('show');
       }
       Sound.play('bang');
-      dom.cineRisk.textContent = saved ? '实弹命中 · 不死之身' : '实弹出膛 · 出局';
+      dom.cineRisk.textContent = saveKind === 'immortal'
+        ? '实弹命中 · 不死之身'
+        : ((Array.isArray(passiveEvents) && passiveEvents.length) ? '实弹命中 · 被动技能发动' : (saved ? '实弹命中 · 活下来了' : '实弹出膛 · 出局'));
       await sleep(saved ? 2050 : 2450);
     } else {
       dom.cineResult.className = 'cine-result blank show';
@@ -6371,6 +7392,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       await sleep(1950);
     }
     if (cancelled()) return false;
+
+    if (Array.isArray(passiveEvents) && passiveEvents.length) {
+      await playPassiveCinematic(passiveEvents, cancelled);
+      if (cancelled()) return false;
+    }
 
     if (hit && !saved && Array.isArray(bondEvents) && bondEvents.length) {
       await playBondCinematic(bondEvents, cancelled);
@@ -6447,10 +7473,12 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       await sleep(BOND_CARD_MS);
       if (isCancelled()) { resetBondCine(); return false; }
 
-      // 卡牌之后，另一人被同生共死波及；先震动，再确认出局。
+      // 卡牌之后，另一人被同生共死波及；先震动，再确认结果。
       dom.bondCineCard.hidden = true;
       setBondCineActor(to.id, false);
-      dom.bondCineCaption.textContent = `${to.name} 被同生共死波及`;
+      dom.bondCineCaption.textContent = ev.saved
+        ? `${to.name} 被同生共死波及 · 「我，是不死的」正在豁免`
+        : `${to.name} 被同生共死波及`;
       dom.bondCineScene.classList.remove('shake');
       void dom.bondCineScene.offsetWidth;
       dom.bondCineScene.classList.add('shake');
@@ -6459,13 +7487,27 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       dom.bondCine.classList.add('flash');
       Sound.play('bang');
       dom.bondCine.dataset.phase = 'impact';
-      await sleep(BOND_HIT_MS);
+      await sleep(ev.saved ? Math.min(BOND_HIT_MS, 620) : BOND_HIT_MS);
       if (isCancelled()) { resetBondCine(); return false; }
-      setBondCineActor(to.id, true);
-      dom.bondCineCaption.textContent = `${to.name} 被同生共死带走 · 出局`;
-      dom.bondCine.dataset.phase = 'fall';
-      await sleep(BOND_FALL_MS);
-      if (isCancelled()) { resetBondCine(); return false; }
+      if (ev.saved) {
+        dom.bondCineActor.hidden = true;
+        dom.bondCineCard.innerHTML = skillCardHTML(
+          { id: `bond-save-${to.id}-${ev.fromId}`, type: 'immortal' },
+          { button: false, big: true }
+        );
+        dom.bondCineCard.hidden = false;
+        dom.bondCineCaption.textContent = `${to.name} 的「我，是不死的」豁免了这次共死`;
+        dom.bondCine.dataset.phase = 'saved';
+        Sound.play('skill');
+        await sleep(1300);
+        if (isCancelled()) { resetBondCine(); return false; }
+      } else {
+        setBondCineActor(to.id, true);
+        dom.bondCineCaption.textContent = `${to.name} 被同生共死带走 · 出局`;
+        dom.bondCine.dataset.phase = 'fall';
+        await sleep(BOND_FALL_MS);
+        if (isCancelled()) { resetBondCine(); return false; }
+      }
     }
     dom.bondCine.classList.add('fade-out');
     await sleep(240);
@@ -6473,9 +7515,72 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     return true;
   }
 
-  // 预先演算“同生共死”连锁：先死者头像 → 同生共死牌 → 受击震动 → 另一个出局。
-  // 这里只读状态，真正扣血仍由 eliminatePlayersByIds 完成。
-  function planBondEvents(initialIds) {
+  function isBorrowRoundActive(p) {
+    return !!(p && p.alive && p.borrowRoundAt != null
+      && Number(p.borrowRoundAt) === state.stats.rounds);
+  }
+
+  async function showPassiveFortuneWheel(pid, outcome, cancelled) {
+    const success = outcome === 'success';
+    const center = success ? 0 : pick([120, 240]);
+    const seq = ++wheelVisualSeq;
+    state.wheel = {
+      kind: 'fortune', spinnerId: pid, activatorId: pid, index: 0, total: 1,
+      outcome: success ? 'success' : 'fail', rotation: 360 * 5 + ((360 - center) % 360),
+      stage: 'spin', seq,
+    };
+    renderAll();
+    await sleep(SKILL_WHEEL_SPIN_MS);
+    if (cancelled()) { state.wheel = null; renderAll(); return; }
+    if (state.wheel && state.wheel.seq === seq) {
+      state.wheel.stage = 'result';
+      renderAll();
+    }
+    await sleep(SKILL_WHEEL_RESULT_MS);
+    if (cancelled()) { state.wheel = null; renderAll(); return; }
+    state.wheel = null;
+    renderAll();
+  }
+
+  async function playPassiveCinematic(events, cancelled) {
+    const isCancelled = () => (typeof cancelled === 'function' ? !!cancelled() : false);
+    for (const ev of events) {
+      if (isCancelled()) { resetBondCine(); return false; }
+      const p = state.players[ev.pid];
+      const meta = SKILL_DEFS[ev.skillType];
+      if (!p || !meta) continue;
+      resetBondCine();
+      dom.bondCine.hidden = false;
+      dom.bondCineScene.className = 'bond-cine-scene';
+      dom.bondCineActor.hidden = true;
+      dom.bondCineCard.innerHTML = skillCardHTML({ id: `passive-${ev.skillType}`, type: ev.skillType }, { button: false, big: true });
+      dom.bondCineCard.hidden = false;
+      dom.bondCineCaption.textContent = `${p.name} 的「${meta.name}」自动发动`;
+      dom.bondCine.dataset.phase = 'passive';
+      Sound.play('skill');
+      await sleep(1300);
+      if (isCancelled()) { resetBondCine(); return false; }
+      if (ev.kind === 'fortuneAuto') {
+        resetBondCine();
+        await showPassiveFortuneWheel(ev.pid, ev.outcome, cancelled);
+        if (isCancelled()) { resetBondCine(); return false; }
+      } else if (ev.kind === 'borrowTurn') {
+        dom.bondCineCaption.textContent = `${p.name} · 向天再借一回合状态已记录 · 下一回合生效`;
+        dom.bondCine.dataset.phase = 'passive-result';
+        await sleep(850);
+        if (isCancelled()) { resetBondCine(); return false; }
+        resetBondCine();
+      } else {
+        resetBondCine();
+      }
+    }
+    resetBondCine();
+    return true;
+  }
+
+  // 预先演算“同生共死”连锁；不死的剩余次数会在伙伴被波及的瞬间消耗。
+  // events 里保留 saved:true 的“被不死豁免”表现，实际扣人由 applyBondDeaths 完成。
+  function planBondDeaths(initialIds) {
     const queue = [];
     const queued = new Set();
     (Array.isArray(initialIds) ? initialIds : []).forEach((raw) => {
@@ -6485,6 +7590,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         queue.push(id);
       }
     });
+    const simCharges = new Map();
+    state.players.forEach((p) => simCharges.set(p.id, Math.max(0, Number(p.immortalCharges) || 0)));
+    let remainingBonds = state.bonds.map((b) => ({ ...b }));
     const died = [];
     const events = [];
     while (queue.length) {
@@ -6492,51 +7600,154 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       const p = state.players[id];
       if (!p || !p.alive || died.includes(id)) continue;
       died.push(id);
-      const attached = state.bonds.filter((b) => b.a === id || b.b === id);
+      const attached = remainingBonds.filter((b) => b.a === id || b.b === id);
+      remainingBonds = remainingBonds.filter((b) => b.a !== id && b.b !== id);
       attached.forEach((b) => {
         const otherId = b.a === id ? b.b : b.a;
         const other = state.players[otherId];
-        if (!other || !other.alive || died.includes(otherId) || queued.has(otherId)) return;
-        queued.add(otherId);
-        queue.push(otherId);
-        events.push({ fromId: id, toId: otherId, ownerId: b.a });
+        if (!other || !other.alive || died.includes(otherId)) return;
+        const charge = simCharges.get(otherId) || 0;
+        if (charge > 0) {
+          simCharges.set(otherId, charge - 1);
+          events.push({ fromId: id, toId: otherId, ownerId: b.a, saved: true });
+        } else {
+          events.push({ fromId: id, toId: otherId, ownerId: b.a, saved: false });
+          if (!queue.includes(otherId)) queue.push(otherId);
+        }
       });
     }
-    return { died, events };
+    remainingBonds = remainingBonds.filter((b) => {
+      const a = state.players[b.a];
+      const bb = state.players[b.b];
+      return a && bb && a.alive && bb.alive && !died.includes(b.a) && !died.includes(b.b);
+    });
+    return { died, events, remainingBonds };
+  }
+
+  function markPlayerDead(id) {
+    const p = state.players[id];
+    if (!p || !p.alive) return false;
+    const skillsAtDeath = Array.isArray(p.skills) ? p.skills.filter(Boolean).map((s) => ({ ...s })) : [];
+    if (skillsEnabled() && skillsAtDeath.length) state.graveyard.push(...skillsAtDeath);
+    p.alive = false;
+    p.hand = [];
+    p.skills = [];
+    p.skillMask = 0;
+    p.immortalCharges = 0;
+    p.borrowRoundAt = null;
+    p.blind = false;
+    return true;
+  }
+
+  function applyBondDeaths(plan) {
+    if (!plan) return [];
+    const saves = new Map();
+    (plan.events || []).forEach((ev) => {
+      if (!ev || !ev.saved) return;
+      saves.set(ev.toId, (saves.get(ev.toId) || 0) + 1);
+    });
+    saves.forEach((count, pid) => {
+      const p = state.players[pid];
+      if (p) p.immortalCharges = Math.max(0, (Number(p.immortalCharges) || 0) - count);
+    });
+    (plan.died || []).forEach((pid) => markPlayerDead(pid));
+    state.bonds = (plan.remainingBonds || []).map((b) => ({ ...b }));
+    return plan.died.slice();
   }
 
   // 把一名或多名玩家标为出局，并沿“同生共死”链式传播。
-  // 只用于已经命中、且没有被“我，是不死的”挡下的一次枪击。
   function eliminatePlayersByIds(initialIds) {
-    const queue = [...initialIds];
-    const died = [];
-    while (queue.length) {
-      const id = queue.shift();
-      const p = state.players[id];
-      if (!p || !p.alive || died.includes(id)) continue;
-      const skillsAtDeath = Array.isArray(p.skills) ? p.skills.filter(Boolean).map((s) => ({ ...s })) : [];
-      if (skillsEnabled() && skillsAtDeath.length) state.graveyard.push(...skillsAtDeath);
-      p.alive = false;
-      p.hand = [];
-      p.skills = [];
-      p.skillMask = 0;
-      p.immortalRounds = 0;
-      p.blind = false;
-      died.push(id);
-      const attached = state.bonds.filter((b) => b.a === id || b.b === id);
-      state.bonds = state.bonds.filter((b) => b.a !== id && b.b !== id);
-      attached.forEach((b) => {
-        const otherId = b.a === id ? b.b : b.a;
-        const other = state.players[otherId];
-        if (other && other.alive && !died.includes(otherId)) queue.push(otherId);
-      });
+    const plan = planBondDeaths(initialIds);
+    return applyBondDeaths(plan);
+  }
+
+  // 子弹命中前的被动保命规划。顺序：不死（主动）→ 我命不该绝 → 向天再借一回合。
+  // 被动的“是否使用”由 askChoiceHost 在命中后询问；不发动时保留卡牌。
+  async function planShotSurvival(shooterId, hit) {
+    const p = state.players[shooterId];
+    const epoch = state.epoch;
+    const gameId = state.gameId;
+    const base = {
+      saved: false, saveKind: null, passiveEvents: [], fortuneSkillId: null,
+      fortuneSuccess: false, borrowSkillId: null, borrowGranted: false, bondPlan: null,
+    };
+    if (!hit || !p) return base;
+    if ((Number(p.immortalCharges) || 0) > 0) {
+      return { ...base, saved: true, saveKind: 'immortal' };
     }
-    return died;
+    const skills = Array.isArray(p.skills) ? p.skills : [];
+    const events = [];
+    const fortune = skills.find((s) => s && s.type === 'fortuneAuto');
+    let fortuneSkillId = null;
+    let fortuneSuccess = false;
+    if (fortune) {
+      const useFortune = await askChoiceHost(shooterId, {
+        kicker: '被动技能 · 我命不该绝',
+        title: '是否发动「我命不该绝」？',
+        text: '你被子弹命中。发动后转三格轮盘：1/3 概率豁免这次子弹并把这一枪退回，2/3 概率没有豁免。不使用则保留这张技能卡。',
+        cardType: 'fortuneAuto',
+        options: [
+          { value: 'use', label: '发动「我命不该绝」', primary: true },
+          { value: 'no', label: '不发动' },
+        ],
+        aiValue: 'use',
+      });
+      if (epoch !== state.epoch || gameId !== state.gameId) return base;
+      if (useFortune === 'use') {
+        fortuneSkillId = fortune.id;
+        fortuneSuccess = Math.random() < 1 / 3;
+        events.push({ kind: 'fortuneAuto', pid: shooterId, skillType: 'fortuneAuto', outcome: fortuneSuccess ? 'success' : 'fail' });
+      }
+    }
+    if (fortuneSuccess) {
+      return {
+        ...base, saved: true, saveKind: 'fortune', passiveEvents: events,
+        fortuneSkillId, fortuneSuccess: true,
+      };
+    }
+    const borrow = skills.find((s) => s && s.type === 'borrowTurn');
+    if (borrow) {
+      const useBorrow = await askChoiceHost(shooterId, {
+        kicker: '被动技能 · 向天再借一回合',
+        title: '是否发动「向天再借一回合」？',
+        text: '你被子弹命中。发动后留下再打一回合，下一回合结束时出局；借来的回合若轮到你开枪，直接出局。不使用则保留这张技能卡。',
+        cardType: 'borrowTurn',
+        options: [
+          { value: 'use', label: '发动「向天再借一回合」', primary: true },
+          { value: 'no', label: '不发动' },
+        ],
+        aiValue: 'use',
+      });
+      if (epoch !== state.epoch || gameId !== state.gameId) return base;
+      if (useBorrow === 'use') {
+        events.push({ kind: 'borrowTurn', pid: shooterId, skillType: 'borrowTurn' });
+        return {
+          ...base, saved: true, saveKind: 'borrow', passiveEvents: events,
+          fortuneSkillId, fortuneSuccess: false, borrowSkillId: borrow.id, borrowGranted: true,
+        };
+      }
+    }
+    return {
+      ...base, saved: false, saveKind: null, passiveEvents: events,
+      fortuneSkillId, fortuneSuccess: false, borrowSkillId: null, borrowGranted: false,
+      bondPlan: planBondDeaths([shooterId]),
+    };
+  }
+
+  function consumeUsedPassives(pid, plan) {
+    const p = state.players[pid];
+    if (!p || !plan) return;
+    const ids = new Set();
+    if (plan.fortuneSkillId) ids.add(String(plan.fortuneSkillId));
+    if (plan.borrowSkillId) ids.add(String(plan.borrowSkillId));
+    if (!ids.size) return;
+    p.skills = (p.skills || []).filter((s) => !ids.has(String(s.id)));
   }
 
   // 房主 / 单机：决定结果、播放过场、结算状态，并把开枪事件同步给加入方。
   async function runShooting(shooterId, opts = {}) {
     const epoch = state.epoch;
+    const gameId = state.gameId;
     const shooter = state.players[shooterId];
     if (!shooter) return null;
 
@@ -6549,32 +7760,55 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     gun.current += 1;
     let hit = gun.current === gun.bulletChamber;
     if (typeof opts.forceHit === 'boolean') hit = opts.forceHit;
-    const saved = !!(hit && shooter.immortalRounds > 0);
-    const bondPlan = hit && !saved ? planBondEvents([shooterId]) : { died: [], events: [] };
+    const shotPlan = await planShotSurvival(shooterId, hit);
+    if (epoch !== state.epoch || state.gameId !== gameId) return null;
+    const saved = !!shotPlan.saved;
+    const bondEvents = shotPlan.bondPlan && Array.isArray(shotPlan.bondPlan.events)
+      ? shotPlan.bondPlan.events : [];
 
-    state.currentShot = { shooterId, hit, saved, emptyBefore, gameId: state.gameId, bondEvents: bondPlan.events };
+    state.currentShot = {
+      shooterId, hit, saved, saveKind: shotPlan.saveKind, emptyBefore, gameId: state.gameId,
+      passiveEvents: shotPlan.passiveEvents, bondEvents,
+    };
     renderAll();
-    hostFx({ fx: 'shoot', shooterId, hit, saved, emptyBefore, gameId: state.gameId, bondEvents: bondPlan.events });
+    hostFx({
+      fx: 'shoot', shooterId, hit, saved, saveKind: shotPlan.saveKind, emptyBefore, gameId: state.gameId,
+      passiveEvents: shotPlan.passiveEvents, bondEvents,
+    });
 
     const completed = await playCinematic(
-      shooterId, hit, emptyBefore, () => epoch !== state.epoch, saved, bondPlan.events,
+      shooterId, hit, emptyBefore, () => epoch !== state.epoch, saved, bondEvents,
+      shotPlan.passiveEvents, shotPlan.saveKind,
     );
     if (!completed || epoch !== state.epoch) return null;
 
-    state.stats.shots += 1;
     if (hit) {
-      state.stats.bangs += 1;
-      if (saved) {
-        // 我，是不死的：中弹但不出局，左轮回到 6 发满膛。
+      consumeUsedPassives(shooterId, shotPlan);
+      if (shotPlan.saveKind === 'immortal') {
+        // 我，是不死的：每次豁免消耗 1 次机会，豁免后左轮回到 6 发满膛。
+        shooter.immortalCharges = Math.max(0, (Number(shooter.immortalCharges) || 0) - 1);
         state.guns[shooterId] = freshGun();
+        state.stats.shots += 1;
+        state.stats.bangs += 1;
+      } else if (shotPlan.saveKind === 'fortune') {
+        // 我命不该绝：这一枪等于没有发射，左轮进度退回。
+        gun.current = Math.max(-1, gun.current - 1);
+      } else if (shotPlan.saveKind === 'borrow') {
+        // 向天再借一回合：这一枪已经发射，下一回合再打一轮。
+        shooter.borrowRoundAt = state.stats.rounds + 1;
+        state.stats.shots += 1;
+        state.stats.bangs += 1;
       } else {
-        const died = eliminatePlayersByIds([shooterId]);
+        state.stats.shots += 1;
+        state.stats.bangs += 1;
+        const died = applyBondDeaths(shotPlan.bondPlan);
         if (died.length > 1) {
           const names = died.map((id) => (state.players[id] ? state.players[id].name : id)).join('、');
           toast(`同生共死：${names} 一同出局`, 'warn');
         }
       }
     } else {
+      state.stats.shots += 1;
       gun.empty += 1;
     }
     state.currentShot = null;
@@ -6584,6 +7818,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     return {
       hit,
       saved,
+      saveKind: shotPlan.saveKind,
       riskBefore: 1 / (6 - emptyBefore),
       empty: state.guns[shooterId] ? state.guns[shooterId].empty : 0,
     };
@@ -6594,12 +7829,63 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     state.players.forEach((p) => {
       p.blind = false;
       p.skillMask = 0;
-      if (p.alive && p.immortalRounds > 0) p.immortalRounds -= 1;
     });
     state.bonds = state.bonds.map((b) => ({ ...b, roundsLeft: b.roundsLeft - 1 }))
       .filter((b) => b.roundsLeft > 0
         && state.players[b.a] && state.players[b.b]
         && state.players[b.a].alive && state.players[b.b].alive);
+  }
+
+  // 向天再借一回合：借来的这一回合结束时，借命的人自动出局。
+  function killBorrowedPlayersAtRoundEnd(roundIndex) {
+    const ids = state.players.filter((p) => p && p.alive && p.borrowRoundAt != null
+      && Number(p.borrowRoundAt) === Number(roundIndex)).map((p) => p.id);
+    if (!ids.length) return [];
+    return eliminatePlayersByIds(ids);
+  }
+
+  // 普通开枪 / 恶魔连枪 / 借命到期共用：结算当前回合并进入下一轮。
+  function finalizeRound(nextAfterId) {
+    clearTimeout(state.aiTimer);
+    state.aiTimer = null;
+    clearTimeout(state.shootTimer);
+    state.shootTimer = null;
+    const roundIndex = state.stats.rounds;
+    state.pendingShot = null;
+    state.devilVolley = null;
+    state.dareVolley = null;
+    state.currentShot = null;
+    state.framedShot = null;
+    state.doubtBlock = null;
+    state.escapeRule = null;
+    state.allShootPlan = null;
+    state.allShootVolley = null;
+    state.doubleShotRound = false;
+    state.shotBurst = null;
+    state.reveal = null;
+    state.selected.clear();
+    const expired = killBorrowedPlayersAtRoundEnd(roundIndex);
+    if (expired.length) {
+      const names = expired.map((id) => (state.players[id] ? state.players[id].name : id)).join('、');
+      toast(`向天再借一回合到期：${names} 出局`, 'warn');
+    }
+    state.stats.rounds += 1;
+    const alive = state.players.filter((p) => p.alive);
+    if (alive.length === 0) {
+      awardWin(null, '同生共死 · 无人生还');
+      return;
+    }
+    if (alive.length === 1) {
+      awardWin(alive[0].id, '牌桌上只剩最后一人');
+      return;
+    }
+    endRoundEffects();
+    reshuffleAndDeal();
+    advanceRank();
+    let starter = nextAfterId == null ? null : nextActiveAfter(nextAfterId);
+    if (starter == null) starter = alive.length ? alive[0].id : null;
+    if (starter == null) return;
+    beginRound(starter, '新一轮');
   }
 
   /* ========================================================================
@@ -6624,8 +7910,21 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     hush(pid);
     if (aiTryUseAnytimeSkill(pid)) return;
 
+    const escapeSkill = (ai.skills || []).find((s) => s && s.type === 'escape');
+    if (escapeSkill && !state.escapeRule && nextActiveAfter(pid) != null && Math.random() < 0.35) {
+      performSkillActivation(pid, escapeSkill, {});
+      return;
+    }
+
+    const passSkill = (ai.skills || []).find((s) => s && s.type === 'passTurn');
+    if (passSkill && state.pile.length && !ai.blind
+      && !(ai.hand || []).some((c) => isTrueCard(c, state.currentRank))) {
+      performSkillActivation(pid, passSkill, {});
+      return;
+    }
+
     const lp = lastPlay();
-    if (lp && aiDecideChallenge(ai, lp, false)) {
+    if (lp && !isChallengeBlocked(pid) && aiDecideChallenge(ai, lp, false)) {
       Sound.play('challenge');
       say(pid, aiChallengeLine());
       toast(`${ai.name} 质疑 ${state.players[lp.playerId].name}！`, 'warn');
@@ -6636,7 +7935,17 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     }
 
     const cards = aiChoosePlay(ai);
-    if (!cards.length) return;
+    if (!cards.length) {
+      if (lp && !isChallengeBlocked(pid)) {
+        Sound.play('challenge');
+        say(pid, aiChallengeLine());
+        toast(`${ai.name} 质疑 ${state.players[lp.playerId].name}！`, 'warn');
+        state.phase = 'reveal';
+        renderAll();
+        resolveChallenge(pid);
+      }
+      return;
+    }
 
     const portrait = document.querySelector(`#seat-${pid} .portrait-frame`);
     let fly = null;
@@ -6651,7 +7960,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     Sound.play('play');
     say(pid, aiPlayLine(ai, cards));
     const hiddenPlay = aiChooseHiddenPlaySkill(ai, cards);
-    doPlay(pid, cards, fly, hiddenPlay);
+    let publicPlay = null;
+    if (cards.length > 3) {
+      publicPlay = (ai.skills || []).find((s) => s && s.type === 'bigPlay') || null;
+    }
+    doPlay(pid, cards, fly, publicPlay || hiddenPlay);
   }
 
   function hiddenPlaySkillUsable(p, cards, skill) {
@@ -6666,21 +7979,38 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const p = state.players[pid];
     if (!p || !cards.length) return;
     if (cards.some(isDevilCard) && cards.length !== 1) return;
+    if (cards.length > 3 && !(playSkill && playSkill.type === 'bigPlay')) return;
+    const ruleNow = escapeRuleFor(pid);
+    if (ruleNow && cards.length !== 2 && cards.length !== 3) return;
     let hiddenSkill = null;
+    let publicSkill = null;
     if (playSkill) {
-      if (!hiddenPlaySkillUsable(p, cards, playSkill)) return;
-      hiddenSkill = { type: playSkill.type, sourceSkillId: playSkill.id };
+      if (isPublicPlaySkill(playSkill.type)) {
+        if (!playSkillUsable(p, cards, playSkill)) return;
+        publicSkill = playSkill;
+      } else {
+        if (!hiddenPlaySkillUsable(p, cards, playSkill)) return;
+        hiddenSkill = { type: playSkill.type, sourceSkillId: playSkill.id };
+      }
     }
     const ids = new Set(cards.map((c) => c.id));
     if (hiddenSkill) {
       p.skills = p.skills.filter((s) => s.id !== hiddenSkill.sourceSkillId);
       p.skillMask = Math.max(0, (Number(p.skillMask) || 0) + 1);
     }
+    if (publicSkill) {
+      p.skills = p.skills.filter((s) => s.id !== publicSkill.id);
+      announceSkillCast(pid, publicSkill.type);
+      Sound.play('skill');
+    }
+    if (ruleNow) state.escapeRule = null;
     p.hand = p.hand.filter((c) => !ids.has(c.id));
     const claimRank = state.currentRank;
     state.pile.push({ playerId: pid, cards, claimRank, hiddenSkill });
+    recordLastPlay(pid, cards, claimRank);
     state.reveal = null;
     state.finalPending = false;
+    state.doubtBlock = null;
     state.selected.clear();
     hostFx({ fx: 'play', pid, count: cards.length });
     renderAll();
@@ -6759,8 +8089,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         nudgeHand();
         return;
       }
-      if (state.selected.size >= 3) {
-        toast('每回合最多出 3 张牌', 'warn', true);
+      const maxSelectable = playSelectionLimit(me);
+      if (state.selected.size >= maxSelectable) {
+        toast(maxSelectable > 3 ? '本次可出牌数量已到上限' : '每回合最多出 3 张牌', 'warn', true);
         nudgeHand();
         return;
       }
@@ -6801,10 +8132,6 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   function localPlay() {
     if (!isMyTurn()) return;
     if (!state.selected.size) return;
-    if (state.selected.size > 3) {
-      toast('每回合最多出 3 张牌', 'warn', true);
-      return;
-    }
     const me = localPlayer();
     if (!me || !me.hand) return;
     const cards = [...state.selected]
@@ -6816,23 +8143,40 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       nudgeHand();
       return;
     }
-    let hiddenPlay = null;
+    let chosenPlaySkill = null;
+    let armedSkill = null;
     if (pendingPlaySkillId) {
-      const skill = findSkill(localSeat(), pendingPlaySkillId);
-      if (!skill) {
+      armedSkill = findSkill(localSeat(), pendingPlaySkillId);
+      if (!armedSkill) {
         pendingPlaySkillId = null;
         toast('那张技能卡已经不在你的手里。', 'warn', true);
         renderAll();
         return;
       }
-      if (!hiddenPlaySkillUsable(me, cards, skill)) {
-        toast(skill.type === 'devilGuide'
+    }
+    if (cards.length > 3 && !(armedSkill && armedSkill.type === 'bigPlay')) {
+      toast('每回合最多出 3 张牌', 'warn', true);
+      return;
+    }
+    if (armedSkill) {
+      if (!playSkillUsable(me, cards, armedSkill)) {
+        toast(armedSkill.type === 'devilGuide'
           ? '恶魔引导只能搭配 1 张普通手牌使用。'
-          : '赝品取代真货要搭配普通手牌使用，请把恶魔牌分开。', 'warn', true);
+          : (armedSkill.type === 'bigPlay'
+            ? '「我要出4张」要求本次出牌至少 4 张普通手牌。'
+            : (armedSkill.type === 'escape'
+              ? '「别想逃」需要搭配 1–3 张普通手牌使用。'
+              : '赝品取代真货要搭配普通手牌使用，请把恶魔牌分开。')), 'warn', true);
         nudgeHand();
         return;
       }
-      hiddenPlay = skill;
+      chosenPlaySkill = armedSkill;
+    }
+    const escapeRule = escapeRuleFor(localSeat());
+    if (escapeRule && cards.length !== 2 && cards.length !== 3) {
+      toast('别想逃：你本次出牌必须出 2 张或 3 张。', 'warn', true);
+      nudgeHand();
+      return;
     }
 
     const starts = [...state.selected].map((id) => {
@@ -6847,19 +8191,23 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     pendingPlaySkillId = null;
     if (isGuestOnline()) {
       const extra = { cardIds: cards.map((c) => c.id) };
-      if (hiddenPlay) extra.skillId = hiddenPlay.id;
+      if (chosenPlaySkill) extra.skillId = chosenPlaySkill.id;
       const sent = sendGuestAction('play', extra);
       if (sent && starts.length) flyToPile(localSeat(), cards, { kind: blindFly ? 'backs' : 'faces', starts });
       return;
     }
     Sound.play('play');
-    doPlay(localSeat(), cards, { kind: blindFly ? 'backs' : 'faces', starts }, hiddenPlay);
+    doPlay(localSeat(), cards, { kind: blindFly ? 'backs' : 'faces', starts }, chosenPlaySkill);
   }
 
   function localChallenge() {
     if (!isMyTurn()) return;
     const lp = lastPlay();
     if (!lp) return;
+    if (isChallengeBlocked(localSeat())) {
+      toast('你已经放弃开这手牌了，先出牌吧。', 'warn', true);
+      return;
+    }
     state.selected.clear();
     pendingPlaySkillId = null;
     if (isGuestOnline()) {
@@ -6884,7 +8232,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     setTimeout(() => dom.rankSign.classList.remove('changed'), 620);
   }
 
-  // 每轮开局：先展示先手和顺时针行动方向，展示结束后才开始出牌/质疑。
+  // 每轮开局：先展示先手和当前行动方向，展示结束后才开始出牌/质疑。
   // 房主/单机调用；加入方只通过视图同步看到这个阶段。
   function beginRound(starterId, label = '新一轮') {
     clearTimeout(state.aiTimer);
@@ -6896,10 +8244,18 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     resetSkillFlowState();
     state.pendingShot = null;
     state.devilVolley = null;
+    state.dareVolley = null;
+    state.framedShot = null;
+    state.doubtBlock = null;
+    state.escapeRule = null;
+    state.allShootPlan = null;
+    state.allShootVolley = null;
+    state.doubleShotRound = false;
+    state.shotBurst = null;
     state.phase = 'roundIntro';
     state.roundIntro = {
       starterId,
-      direction: 'cw',
+      direction: state.direction === 'ccw' ? 'ccw' : 'cw',
       roundNo: state.stats.rounds + 1,
       label,
     };
@@ -6991,7 +8347,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       hush(challengerId);
       const lp = lastPlay();
       if (!lp) return;
-      const challenge = aiDecideChallenge(challenger, lp, true);
+      const challenge = !isChallengeBlocked(challengerId) && aiDecideChallenge(challenger, lp, true);
 
       if (!challenge) {
         say(challengerId, pick(['…放行。', '算了，算你走运。', '走好，不送。']));
@@ -7009,7 +8365,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       state.phase = 'reveal';
       state.finalPending = false;
       renderAll();
-      resolveChallenge(challengerId);
+      resolveChallenge(challengerId, { final: true });
     })();
   }
 
@@ -7031,7 +8387,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const total = state.players.length;
     const order = [];
     for (let step = 0; step < total; step++) {
-      const id = (ri.starterId + step) % total;
+      const id = ((ri.starterId + (ri.direction === 'ccw' ? -step : step)) % total + total) % total;
       const p = state.players[id];
       if (p && p.alive) order.push(p.id === localSeat() ? `${p.name}（你）` : p.name);
     }
@@ -7101,12 +8457,120 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const canClick = localShooter && !waitingHost;
     dom.cinema.classList.toggle('aim-local', canClick);
     dom.cinema.classList.toggle('aim-pending', localShooter && waitingHost);
+    const shotNo = Number(state.pendingShot.shotNo) || 1;
+    const shotTotal = Number(state.pendingShot.shotsTotal) || 1;
+    const shotNote = shotTotal > 1 ? `第 ${shotNo}/${shotTotal} 枪 · ` : '';
+    const dareNote = state.pendingShot.dare ? '有何不敢 · ' : '';
+    const framedNote = state.pendingShot.framed ? '嫁祸 · ' : '';
+    const allShootNote = state.pendingShot.allShoot ? '要死都死 · ' : '';
     const devilNote = state.devilVolley ? '恶魔牌惩罚 · ' : '';
     if (localShooter) {
-      dom.cineCaption.textContent = waitingHost ? '已扣下扳机，等待房主确认…' : `${devilNote}点击左轮，扣下扳机`;
+      dom.cineCaption.textContent = waitingHost
+        ? `${allShootNote}${framedNote}${dareNote}${shotNote}已扣下扳机，等待房主确认…`
+        : `${allShootNote}${framedNote}${dareNote}${shotNote}${devilNote}点击左轮，扣下扳机`;
     } else {
-      dom.cineCaption.textContent = state.devilVolley ? `${shooter.name} 正在接受恶魔牌惩罚…` : `${shooter.name} 正在拿枪…`;
+      dom.cineCaption.textContent = `${allShootNote}${framedNote}${dareNote}${shotNote}${state.devilVolley ? `${shooter.name} 正在接受恶魔牌惩罚…` : `${shooter.name} 正在拿枪…`}`;
     }
+  }
+
+  function syncDareChoices() {
+    if (!dom.dareChoices) return;
+    const pid = localSeat();
+    const options = dareShotOptions(pid);
+    const waiting = isGuestOnline() && online.guestPending;
+    const skill = (state.players[pid] && state.players[pid].skills || []).find((s) => s && s.type === 'dare');
+    if (!options.length || waiting || !skill) {
+      dom.dareChoices.hidden = true;
+      dom.dareChoices.innerHTML = '';
+      return;
+    }
+    dom.dareChoices.innerHTML = `<span class="cine-dare-label">有何不敢 · 选择枪数</span>`
+      + options.map((n) => `<button type="button" class="cine-dare-btn" data-dare-shots="${n}" data-skill-id="${skill.id}">${n} 枪</button>`).join('');
+    dom.dareChoices.hidden = false;
+  }
+
+  function syncFrameChoices() {
+    if (!dom.frameChoices) return;
+    const pid = localSeat();
+    const targets = frameTargets(pid);
+    const waiting = isGuestOnline() && online.guestPending;
+    const skill = (state.players[pid] && state.players[pid].skills || []).find((s) => s && s.type === 'frame');
+    if (!targets.length || waiting || !skill) {
+      dom.frameChoices.hidden = true;
+      dom.frameChoices.innerHTML = '';
+      return;
+    }
+    dom.frameChoices.innerHTML = `<span class="cine-dare-label">嫁祸 · 选择替死鬼</span>`
+      + targets.map((id) => {
+        const p = state.players[id];
+        return `<button type="button" class="cine-frame-btn" data-frame-target="${id}" data-skill-id="${skill.id}">${p ? p.name : id}</button>`;
+      }).join('');
+    dom.frameChoices.hidden = false;
+  }
+
+  function syncAllShootChoices() {
+    if (!dom.allShootChoices) return;
+    const pid = localSeat();
+    const targets = allShootTargets(pid);
+    const waiting = isGuestOnline() && online.guestPending;
+    const skill = (state.players[pid] && state.players[pid].skills || []).find((s) => s && s.type === 'allShoot');
+    if (!targets.length || waiting || !skill) {
+      dom.allShootChoices.hidden = true;
+      dom.allShootChoices.innerHTML = '';
+      return;
+    }
+    dom.allShootChoices.innerHTML = `<button type="button" class="cine-allshoot-btn" data-allshoot-start="${skill.id}">要死都死 · 选择一起开枪的人</button>`;
+    dom.allShootChoices.hidden = false;
+  }
+
+  function onAllShootStartClick(e) {
+    const btn = e.target.closest ? e.target.closest('[data-allshoot-start]') : null;
+    if (!btn || btn.disabled) return;
+    e.stopPropagation();
+    const skillId = String(btn.dataset.allshootStart || '');
+    if (!skillId) return;
+    Sound.unlock();
+    Sound.play('click');
+    if (isGuestOnline()) {
+      if (online.guestPending) return;
+      sendGuestAction('allShootStart', { skillId });
+      return;
+    }
+    startAllShootSelection(localSeat(), skillId);
+  }
+
+  function onFrameChoiceClick(e) {
+    const btn = e.target.closest ? e.target.closest('[data-frame-target]') : null;
+    if (!btn || btn.disabled) return;
+    e.stopPropagation();
+    const targetId = Number(btn.dataset.frameTarget);
+    const skillId = String(btn.dataset.skillId || '');
+    if (!Number.isInteger(targetId) || !skillId) return;
+    Sound.unlock();
+    Sound.play('click');
+    if (isGuestOnline()) {
+      if (online.guestPending) return;
+      sendGuestAction('frame', { skillId, targetId });
+      return;
+    }
+    activateFrame(localSeat(), skillId, targetId);
+  }
+
+  function onDareChoiceClick(e) {
+    const btn = e.target.closest ? e.target.closest('[data-dare-shots]') : null;
+    if (!btn || btn.disabled) return;
+    e.stopPropagation();
+    const shots = Number(btn.dataset.dareShots);
+    const skillId = String(btn.dataset.skillId || '');
+    if (!Number.isInteger(shots) || !skillId) return;
+    Sound.unlock();
+    Sound.play('click');
+    if (isGuestOnline()) {
+      if (online.guestPending) return;
+      sendGuestAction('dare', { skillId, shots });
+      return;
+    }
+    activateDare(localSeat(), skillId, shots);
   }
 
   function onShootTriggerClick() {
@@ -7141,7 +8605,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     state.phase = 'reveal';
     state.finalPending = false;
     renderAll();
-    resolveChallenge(cid);
+    resolveChallenge(cid, { final: true });
   }
 
   function finalAllowClick() {
@@ -7152,7 +8616,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     localFinalDecision('challenge');
   }
 
-  async function resolveChallenge(challengerId) {
+  async function resolveChallenge(challengerId, opts = {}) {
     const epoch = state.epoch;
     const gameId = state.gameId;
     const lp = lastPlay();
@@ -7168,6 +8632,53 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       ? lp.hiddenSkill : null;
     let devilPlay = lp.cards.some(isDevilCard);
     let truth = !devilPlay && lp.cards.every((c) => isTrueCard(c, lp.claimRank));
+    let challengePenalty = !!opts.doublePenalty;
+    if (!opts.skipDoubt) {
+      const doubtCard = (accused.skills || []).find((s) => s && s.type === 'doubt');
+      if (doubtCard) {
+        const useDoubt = await askChoiceHost(accusedId, {
+          kicker: '被质疑时 · 你确定要开我',
+          title: '是否发动「你确定要开我」？',
+          text: '在你的牌被翻开前，再问开牌者一次：确定要开牌吗？如果开到真牌，对方这次要开两枪；如果开到假牌，你只开一枪。发动后这张技能卡消耗。',
+          cardType: 'doubt',
+          options: [
+            { value: 'use', label: '发动「你确定要开我」', primary: true },
+            { value: 'no', label: '不发动' },
+          ],
+          aiValue: 'use',
+        });
+        if (epoch !== state.epoch || gameId !== state.gameId) return;
+        if (useDoubt === 'use') {
+          accused.skills = (accused.skills || []).filter((s) => s.id !== doubtCard.id);
+          toast(`${accused.name} 发动了「你确定要开我」`, 'skill');
+          Sound.play('skill');
+          renderAll();
+          const keepGoing = await askChoiceHost(challengerId, {
+            kicker: '你确定要开我',
+            title: `确定要开 ${accused.name} 的牌吗？`,
+            text: '开牌者可以坚持开牌，也可以选“算了”。如果坚持开牌并开到真牌，这次要开两枪；如果开到假牌，由对方开一枪。',
+            options: [
+              { value: 'continue', label: '坚定所信，继续开', primary: true },
+              { value: 'cancel', label: '算了' },
+            ],
+            aiValue: 'continue',
+          });
+          if (epoch !== state.epoch || gameId !== state.gameId) return;
+          if (keepGoing !== 'continue') {
+            if (opts.final) {
+              awardWin(accusedId, '最后手牌质疑撤回');
+              return;
+            }
+            state.doubtBlock = { challengerId: Number(challengerId), pileLength: state.pile.length };
+            toast(`${challenger.name} 选择算了，没有开牌`, 'gold');
+            beginTurn(challengerId);
+            return;
+          }
+          challengePenalty = true;
+          renderAll();
+        }
+      }
+    }
     if (hidden && !hidden.maskRemoved) {
       accused.skillMask = Math.max(0, (Number(accused.skillMask) || 0) - 1);
       hidden.maskRemoved = true;
@@ -7255,12 +8766,51 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         await sleep(HIDDEN_RESULT_HOLD_MS);
         if (epoch !== state.epoch || gameId !== state.gameId) return;
       }
+      recordLastPlay(accusedId, lp.cards, lp.claimRank);
+    }
+
+    if (!devilPlay && !truth && accused && accused.alive) {
+      const silenceCard = (accused.skills || []).find((s) => s && s.type === 'silence');
+      if (silenceCard && loanShotBudget(accusedId) > 0) {
+        const useSilence = await askChoiceHost(accusedId, {
+          kicker: '被动技能 · 嘘，别说话',
+          title: '是否发动「嘘，别说话」？',
+          text: '这次质疑会让你开枪。发动后花费 1 次开枪机会（左轮空膛数 +1，实弹重新落位），使这次质疑无效并取消开枪；也可以不发动，保留技能卡。',
+          cardType: 'silence',
+          options: [
+            { value: 'use', label: '发动「嘘，别说话」', primary: true },
+            { value: 'no', label: '不发动' },
+          ],
+          aiValue: 'use',
+        });
+        if (epoch !== state.epoch || gameId !== state.gameId) return;
+        if (useSilence === 'use') {
+          const spent = spendShotOpportunities(accusedId, 1);
+          if (spent > 0) {
+            accused.skills = (accused.skills || []).filter((s) => s.id !== silenceCard.id);
+            setSkillBanner(`${accused.name} 发动了「嘘，别说话」 · 质疑无效，消耗 1 次开枪机会`, 'skill');
+            Sound.play('skill');
+            announceSkillCast(accusedId, 'silence');
+            await sleep(650);
+            if (epoch !== state.epoch || gameId !== state.gameId) return;
+            if (opts.final) {
+              awardWin(accusedId, '质疑无效 · 最后手牌成立');
+              return;
+            }
+            state.doubtBlock = { challengerId: Number(challengerId), pileLength: state.pile.length };
+            state.reveal = null;
+            renderAll();
+            beginTurn(challengerId);
+            return;
+          }
+        }
+      }
     }
 
     if (devilPlay) {
       say(accusedId, pick(['恶魔牌……该你们了。', '翻开它，就得付代价。', '看清楚，这是恶魔。']));
       say(challengerId, pick(['……糟了，是恶魔牌！', '这下可不是只开一枪了。', '该死，翻到恶魔了！']));
-      toast(`恶魔牌现形！除 ${accused.name} 以外，所有仍有手牌的人从质疑者开始按顺时针依次开枪`, 'warn');
+      toast(`恶魔牌现形！除 ${accused.name} 以外，所有仍有手牌的人从质疑者开始按当前方向依次开枪`, 'warn');
       await sleep(REVEAL_HOLD_MS);
       if (epoch !== state.epoch || gameId !== state.gameId) return;
       for (const play of state.pile) state.discard.push(...play.cards);
@@ -7294,33 +8844,367 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     clearSkillBannerSoon(800);
 
     const shooterId = truth ? challengerId : accusedId;
-    beginMustShoot(shooterId, challengerId);
+    if (truth && challengePenalty) {
+      beginMustShoot(challengerId, challengerId, { burstTotal: 2 });
+    } else {
+      beginMustShoot(shooterId, challengerId);
+    }
+  }
+
+  async function resolveBorrowedBeforeShooting(shooterId, challengerId) {
+    const epoch = state.epoch;
+    const gameId = state.gameId;
+    const p = state.players[shooterId];
+    if (!p || !isBorrowRoundActive(p)) return;
+    state.pendingShot = null;
+    state.shotBurst = null;
+    state.reveal = null;
+    state.selected.clear();
+    state.phase = 'reveal';
+    setSkillBanner(`${p.name} · 向天再借一回合状态中`, 'warn');
+    announceSkillCast(shooterId, 'borrowTurn');
+    Sound.play('skill');
+    renderAll();
+    await sleep(1900);
+    if (epoch !== state.epoch || gameId !== state.gameId || !p.alive || p.id !== shooterId) return;
+    const died = eliminatePlayersByIds([shooterId]);
+    if (died.length > 1) {
+      const names = died.map((id) => (state.players[id] ? state.players[id].name : id)).join('、');
+      toast(`同生共死：${names} 一同出局`, 'warn');
+    }
+    if (state.framedShot && state.framedShot.targetPid === Number(shooterId)) settleFramedShot();
+    const allShootVolley = state.allShootVolley;
+    if (allShootVolley) {
+      allShootVolley.queue = allShootVolley.queue.filter((id) => Number(id) !== Number(shooterId));
+      allShootVolley.fired = (allShootVolley.fired || 0) + 1;
+      const alive = state.players.filter((q) => q.alive);
+      if (alive.length <= 1) {
+        state.allShootVolley = null;
+        state.pendingShot = null;
+        finalizeRound(allShootVolley.challengerId);
+        return;
+      }
+      if (allShootVolley.queue.length > 0) beginAllShootNext();
+      else finishAllShootVolley();
+      return;
+    }
+    const dareVolley = state.dareVolley;
+    if (dareVolley) {
+      dareVolley.queue = dareVolley.queue.filter((id) => Number(id) !== Number(shooterId));
+      const alive = state.players.filter((q) => q.alive);
+      if (alive.length <= 1) {
+        state.dareVolley = null;
+        state.pendingShot = null;
+        finalizeRound(dareVolley.challengerId);
+        return;
+      }
+      if (dareVolley.queue.length > 0) beginDareNextShot();
+      else finishDareVolley();
+      return;
+    }
+    const volley = state.devilVolley;
+    if (volley) {
+      const idx = volley.queue.indexOf(shooterId);
+      if (idx >= 0) volley.queue.splice(idx, 1);
+      const alive = state.players.filter((q) => q.alive);
+      if (alive.length <= 1) {
+        state.devilVolley = null;
+        state.pendingShot = null;
+        finalizeRound(volley.challengerId);
+        return;
+      }
+      if (volley.queue.length > 0) beginDevilNextShot();
+      else finishDevilVolley();
+      return;
+    }
+    finalizeRound(challengerId);
+  }
+
+  function frameTargets(pid) {
+    const p = state.players[pid];
+    if (!p || !p.alive || state.phase !== 'mustShoot' || !state.pendingShot) return [];
+    if (state.pendingShot.shooterId !== Number(pid) || state.pendingShot.dare || state.pendingShot.framed || state.pendingShot.allShoot) return [];
+    if ((Number(state.pendingShot.shotNo) || 1) !== 1) return [];
+    if (state.dareVolley || state.devilVolley || state.allShootPlan || state.allShootVolley) return [];
+    if (!(p.skills || []).some((s) => s && s.type === 'frame')) return [];
+    const lastBorrowTarget = state.lastBorrowTargetId == null ? null : Number(state.lastBorrowTargetId);
+    return state.players
+      .filter((q) => q && q.alive && q.id !== Number(pid)
+        && (lastBorrowTarget == null || q.id !== lastBorrowTarget))
+      .map((q) => q.id);
+  }
+
+  function allShootTargets(pid) {
+    const p = state.players[pid];
+    if (!p || !p.alive || state.phase !== 'mustShoot' || !state.pendingShot) return [];
+    if (state.pendingShot.shooterId !== Number(pid)) return [];
+    if (state.pendingShot.dare || state.pendingShot.framed || state.pendingShot.allShoot) return [];
+    if (state.pendingShot.shotNo !== 1) return [];
+    if (state.dareVolley || state.devilVolley || state.allShootPlan || state.allShootVolley) return [];
+    if (!(p.skills || []).some((s) => s && s.type === 'allShoot')) return [];
+    const total = state.players.length;
+    const targets = [];
+    for (let step = 1; step <= total; step += 1) {
+      const id = ((Number(pid) + orderStep(step)) % total + total) % total;
+      const q = state.players[id];
+      if (q && q.alive && id !== Number(pid) && !targets.includes(id)) targets.push(id);
+    }
+    return targets;
+  }
+
+  function activateAllShoot(pid, skillId, targetIds) {
+    const p = state.players[pid];
+    const skill = findSkill(pid, skillId);
+    const options = allShootTargets(pid);
+    if (!p || !p.alive || !skill || skill.type !== 'allShoot') return false;
+    const chosen = [...new Set((Array.isArray(targetIds) ? targetIds : []).map((id) => Number(id)))]
+      .filter((id) => options.includes(id));
+    if (!chosen.length) return false;
+    p.skills = (p.skills || []).filter((s) => s.id !== skill.id);
+    state.allShootPlan = {
+      sourcePid: Number(pid),
+      challengerId: Number(state.pendingShot.challengerId),
+      targets: chosen,
+    };
+    state.pendingShot.allShoot = true;
+    toast(`${p.name} 发动了「要死都死」 · ${chosen.length} 人会一起开枪`, 'warn');
+    Sound.play('skill');
+    renderAll();
+    return true;
+  }
+
+  async function startAllShootSelection(pid, skillId) {
+    const p = state.players[pid];
+    const skill = findSkill(pid, skillId);
+    const targets = allShootTargets(pid);
+    if (!p || !p.alive || !skill || skill.type !== 'allShoot' || !targets.length) return;
+    if (controllerOf(pid) === 'ai') {
+      const count = 1 + randInt(Math.min(2, targets.length));
+      activateAllShoot(pid, skillId, shuffle(targets).slice(0, count));
+      return;
+    }
+    const epoch = state.epoch;
+    const gameId = state.gameId;
+    const chosen = [];
+    for (let i = 0; i < targets.length; i += 1) {
+      const tid = targets[i];
+      const q = state.players[tid];
+      const pickResult = await askChoiceHost(pid, {
+        kicker: '要死都死 · 选择同伴',
+        title: `让 ${q ? q.name : tid} 也一起开枪？`,
+        text: '本人这次射击结束后，所有被选择的人各用自己的左轮开一枪；可以选择任意数量。没有选择任何目标时技能保留。',
+        cardType: i === 0 ? 'allShoot' : null,
+        options: [
+          { value: 'use', label: '让他一起开枪', primary: true },
+          { value: 'no', label: '不选他' },
+        ],
+        aiValue: 'no',
+      });
+      if (epoch !== state.epoch || gameId !== state.gameId) return;
+      if (pickResult === 'use') chosen.push(tid);
+    }
+    if (!findSkill(pid, skillId) || !state.pendingShot || state.pendingShot.shooterId !== Number(pid)) return;
+    if (chosen.length) activateAllShoot(pid, skillId, chosen);
+    else toast('没有选择一起开枪的人，技能保留。', 'warn');
+  }
+
+  function beginAllShootFromPlan() {
+    const plan = state.allShootPlan;
+    if (!plan) return;
+    state.allShootPlan = null;
+    state.shotBurst = null;
+    const alive = state.players.filter((p) => p && p.alive).length;
+    if (alive <= 1) {
+      state.pendingShot = null;
+      finalizeRound(plan.challengerId);
+      return;
+    }
+    const total = state.players.length;
+    const queue = [];
+    for (let step = 1; step <= total; step += 1) {
+      const id = ((Number(plan.sourcePid) + orderStep(step)) % total + total) % total;
+      const q = state.players[id];
+      if (q && q.alive && id !== Number(plan.sourcePid) && plan.targets.includes(id) && !queue.includes(id)) {
+        queue.push(id);
+      }
+    }
+    if (!queue.length) {
+      state.pendingShot = null;
+      finalizeRound(plan.challengerId);
+      return;
+    }
+    state.allShootVolley = {
+      sourcePid: Number(plan.sourcePid),
+      challengerId: Number(plan.challengerId),
+      queue,
+      total: queue.length,
+      fired: 0,
+    };
+    beginAllShootNext();
+  }
+
+  function beginAllShootNext() {
+    const volley = state.allShootVolley;
+    if (!volley) return;
+    while (volley.queue.length) {
+      const shooterId = volley.queue[0];
+      const p = state.players[shooterId];
+      if (p && p.alive) {
+        beginMustShoot(shooterId, volley.challengerId, { burstTotal: 1 });
+        return;
+      }
+      volley.queue.shift();
+    }
+    finishAllShootVolley();
+  }
+
+  function finishAllShootVolley() {
+    const volley = state.allShootVolley;
+    if (!volley) return;
+    state.allShootVolley = null;
+    state.pendingShot = null;
+    state.shotBurst = null;
+    finalizeRound(volley.challengerId);
+  }
+
+  function activateFrame(pid, skillId, targetId) {
+    const p = state.players[pid];
+    const skill = findSkill(pid, skillId);
+    const target = state.players[targetId];
+    const options = frameTargets(pid);
+    if (!p || !p.alive || !skill || skill.type !== 'frame' || !target) return false;
+    if (!options.includes(Number(targetId))) return false;
+    const pending = state.pendingShot;
+    const burst = state.shotBurst;
+    const total = burst && Number(burst.total) > 0 ? Number(burst.total) : 1;
+    p.skills = (p.skills || []).filter((s) => s.id !== skill.id);
+    state.lastBorrowTargetId = Number(targetId);
+    state.framedShot = { originalPid: Number(pid), targetPid: Number(targetId) };
+    const tmp = state.guns[pid];
+    state.guns[pid] = state.guns[targetId];
+    state.guns[targetId] = tmp;
+    toast(`${p.name} 把这一枪嫁祸给 ${target.name}`, 'warn');
+    beginMustShoot(Number(targetId), pending.challengerId, { burstTotal: total });
+    return true;
+  }
+
+  function settleFramedShot() {
+    const framed = state.framedShot;
+    if (!framed) return false;
+    state.framedShot = null;
+    const original = state.players[framed.originalPid];
+    const target = state.players[framed.targetPid];
+    if (!target) return false;
+    if (target.alive) {
+      const tmp = state.guns[framed.originalPid];
+      state.guns[framed.originalPid] = state.guns[framed.targetPid];
+      state.guns[framed.targetPid] = tmp;
+    } else if (original && original.alive) {
+      toast(`${original.name} 继承了 ${target.name} 的左轮`, 'skill');
+    }
+    return true;
+  }
+
+  function activateDare(pid, skillId, shots) {
+    const p = state.players[pid];
+    const skill = findSkill(pid, skillId);
+    const burst = state.shotBurst;
+    if (!p || !p.alive || !skill || skill.type !== 'dare') return false;
+    if (state.phase !== 'mustShoot' || !state.pendingShot || state.pendingShot.shooterId !== Number(pid)) return false;
+    if (state.pendingShot.framed || state.pendingShot.allShoot) return false;
+    if (!burst || burst.shooterId !== Number(pid) || (burst.fired || 0) !== 0 || burst.dareShots) return false;
+    if (state.dareVolley || state.allShootPlan || state.allShootVolley) return false;
+    const n = Number(shots);
+    const options = dareShotOptions(pid);
+    if (!Number.isInteger(n) || !options.includes(n)) return false;
+    p.skills = (p.skills || []).filter((s) => s.id !== skill.id);
+    burst.total = n;
+    burst.dareShots = n - 1;
+    state.pendingShot.shotNo = 1;
+    state.pendingShot.shotsTotal = n;
+    state.pendingShot.dare = true;
+    Sound.play('skill');
+    renderAll();
+    return true;
   }
 
   // 进入“本人点击开枪”阶段。不会自动开火：玩家必须点击，电脑座位由电脑自动开火。
-  function beginMustShoot(shooterId, challengerId) {
+  function beginMustShoot(shooterId, challengerId, opts = {}) {
     if (state.phase === 'over') return;
     clearTimeout(state.aiTimer);
     state.aiTimer = null;
     clearTimeout(state.shootTimer);
     state.shootTimer = null;
-    state.pendingShot = { shooterId, challengerId, devil: !!state.devilVolley };
+    let burst = state.shotBurst;
+    if (!opts.continueBurst || !burst || burst.shooterId !== Number(shooterId)) {
+      const forcedTotal = Number.isFinite(Number(opts.burstTotal))
+        ? Math.max(1, Number(opts.burstTotal)) : null;
+      burst = {
+        shooterId: Number(shooterId),
+        challengerId: Number(challengerId),
+        total: forcedTotal != null ? forcedTotal : (state.doubleShotRound ? 2 : 1),
+        fired: 0,
+      };
+      state.shotBurst = burst;
+    }
+    const borrowed = state.players[shooterId];
+    if (isBorrowRoundActive(borrowed)) {
+      state.shotBurst = null;
+      void resolveBorrowedBeforeShooting(shooterId, challengerId);
+      return;
+    }
+    state.pendingShot = {
+      shooterId,
+      challengerId,
+      devil: !!state.devilVolley,
+      dare: !!state.dareVolley || !!burst.dareShots,
+      framed: !!state.framedShot && state.framedShot.targetPid === Number(shooterId),
+      allShoot: !!state.allShootVolley || (!!state.allShootPlan && state.allShootPlan.sourcePid === Number(shooterId)),
+      shotNo: burst.fired + 1,
+      shotsTotal: burst.total,
+    };
     state.phase = 'mustShoot';
     state.turn = shooterId;
     state.reveal = null;
     state.selected.clear();
+    if (controllerOf(shooterId) === 'ai' && !state.dareVolley && !state.pendingShot.framed
+      && !state.pendingShot.allShoot && !state.allShootPlan && !state.allShootVolley) {
+      const allSkill = (state.players[shooterId].skills || []).find((s) => s && s.type === 'allShoot');
+      const allChoices = allShootTargets(shooterId);
+      if (allSkill && allChoices.length && Math.random() < 0.22) {
+        const count = 1 + randInt(Math.min(2, allChoices.length));
+        activateAllShoot(shooterId, allSkill.id, shuffle(allChoices).slice(0, count));
+      }
+    }
+    if (controllerOf(shooterId) === 'ai' && !state.dareVolley && !state.pendingShot.framed
+      && !state.pendingShot.allShoot) {
+      const frameSkill = (state.players[shooterId].skills || []).find((s) => s && s.type === 'frame');
+      const frameChoices = frameTargets(shooterId);
+      if (frameSkill && frameChoices.length && !state.pendingShot.dare && Math.random() < 0.28) {
+        activateFrame(shooterId, frameSkill.id, pick(frameChoices));
+        return;
+      }
+    }
+    if (controllerOf(shooterId) === 'ai' && !state.dareVolley) {
+      const options = dareShotOptions(shooterId);
+      const skill = (state.players[shooterId].skills || []).find((s) => s && s.type === 'dare');
+      if (skill && options.length && Math.random() < 0.4) {
+        const shots = Math.random() < 0.65 ? options[0] : pick(options);
+        activateDare(shooterId, skill.id, shots);
+      }
+    }
     renderAll();
     scheduleAIShotIfNeeded();
   }
 
   // 恶魔牌被下家质疑：除了出恶魔牌的人和已经跑完手牌的人，
-  // 其余仍有手牌、还活着的人从质疑者开始按顺时针依次开一枪。
+  // 其余仍有手牌、还活着的人从质疑者开始按当前方向依次开一枪。
   function beginDevilVolley(devilId, challengerId) {
     if (state.phase === 'over') return;
     const total = state.players.length;
     const queue = [];
     for (let step = 0; step < total; step += 1) {
-      const id = (challengerId + step) % total;
+      const id = ((challengerId + (state.direction === 'ccw' ? -step : step)) % total + total) % total;
       const p = state.players[id];
       if (p && p.alive && p.hand && p.hand.length > 0 && id !== devilId) queue.push(id);
     }
@@ -7352,23 +9236,59 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (!volley) return;
     state.devilVolley = null;
     state.pendingShot = null;
-    state.stats.rounds += 1;
-    const alive = state.players.filter((p) => p.alive);
-    if (alive.length === 0) {
-      awardWin(null, '同生共死 · 无人生还');
+    state.shotBurst = null;
+    finalizeRound(volley.challengerId);
+  }
+
+  function beginDareVolley(sourcePid, shotsPerOther, challengerId) {
+    if (state.phase === 'over') return;
+    const n = Math.max(0, Number(shotsPerOther) || 0);
+    const totalPlayers = state.players.length;
+    const queue = [];
+    for (let step = 1; step < totalPlayers; step += 1) {
+      const id = ((sourcePid + orderStep(step)) % totalPlayers + totalPlayers) % totalPlayers;
+      const p = state.players[id];
+      if (p && p.alive && id !== sourcePid && n > 0) {
+        for (let k = 0; k < n; k += 1) queue.push(id);
+      }
+    }
+    state.dareVolley = {
+      sourcePid: Number(sourcePid),
+      challengerId: challengerId == null ? null : Number(challengerId),
+      shotsPerOther: n,
+      queue,
+      total: queue.length,
+      fired: 0,
+    };
+    if (!queue.length) {
+      finishDareVolley();
       return;
     }
-    if (alive.length === 1) {
-      awardWin(alive[0].id, '牌桌上只剩最后一人');
-      return;
+    beginDareNextShot();
+  }
+
+  function beginDareNextShot() {
+    const volley = state.dareVolley;
+    if (!volley) return;
+    while (volley.queue.length) {
+      const shooterId = volley.queue[0];
+      const p = state.players[shooterId];
+      if (p && p.alive) {
+        beginMustShoot(shooterId, volley.challengerId, { burstTotal: 1 });
+        return;
+      }
+      volley.queue.shift();
     }
-    endRoundEffects();
-    reshuffleAndDeal();
-    advanceRank();
-    let starter = nextActiveAfter(volley.challengerId);
-    if (starter == null) starter = alive.length ? alive[0].id : null;
-    if (starter == null) return;
-    beginRound(starter, '新一轮');
+    finishDareVolley();
+  }
+
+  function finishDareVolley() {
+    const volley = state.dareVolley;
+    if (!volley) return;
+    state.dareVolley = null;
+    state.pendingShot = null;
+    state.shotBurst = null;
+    finalizeRound(volley.challengerId);
   }
 
   // 只有电脑座位才会自动扣扳机；真人（本地或联机访客）必须自己点击。
@@ -7402,41 +9322,103 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     Sound.play('click');
     (async () => {
       const volley = state.devilVolley;
+      const dareVolley = state.dareVolley;
+      const allShoot = state.allShootVolley;
+      const burst = state.shotBurst;
       const result = await runShooting(shooterId);
       if (result === null || epoch !== state.epoch) return;
-      if (!volley) state.stats.rounds += 1;
+
+      // 雪中送霜：同一名玩家被要求连开两枪；第一枪后仍在场就进入第二枪。
+      // 有何不敢：玩家已承诺的 N 枪即使只剩一人也要开完。
+      if (burst && state.shotBurst === burst) {
+        burst.fired += 1;
+        const shooterAfter = state.players[shooterId];
+        const aliveAfter = state.players.filter((p) => p && p.alive).length;
+        const mustFinishDare = !!burst.dareShots;
+        if (shooterAfter && shooterAfter.alive && burst.fired < burst.total
+          && (aliveAfter > 1 || mustFinishDare)) {
+          beginMustShoot(shooterId, burst.challengerId, { continueBurst: true });
+          return;
+        }
+      }
+
+      // 嫁祸：被嫁祸者完成本次射击（或中途出局）后结算左轮；活着换回，死了由原开枪者继承。
+      if (state.framedShot && state.framedShot.targetPid === Number(shooterId)) {
+        const shooterAfterFrame = state.players[shooterId];
+        const burstActive = burst && state.shotBurst === burst;
+        if (!burstActive || !shooterAfterFrame || !shooterAfterFrame.alive
+          || burst.fired >= burst.total) {
+          settleFramedShot();
+        }
+      }
+
+      // 有何不敢：本人开完承诺的枪数后仍活着，进入其他人的连枪队列。
+      if (burst && burst.dareShots && state.shotBurst === burst) {
+        const shooterAfter = state.players[shooterId];
+        const dareShots = Math.max(0, Number(burst.dareShots) || 0);
+        if (shooterAfter && shooterAfter.alive && dareShots > 0) {
+          state.shotBurst = null;
+          state.devilVolley = null;
+          beginDareVolley(shooterId, dareShots, pending.challengerId);
+          return;
+        }
+      }
+      if (state.allShootPlan && state.allShootPlan.sourcePid === Number(shooterId)) {
+        beginAllShootFromPlan();
+        return;
+      }
+      state.shotBurst = null;
+
+      if (allShoot && state.allShootVolley === allShoot) {
+        const idx = allShoot.queue.indexOf(shooterId);
+        if (idx >= 0) allShoot.queue.splice(idx, 1);
+        allShoot.fired = (allShoot.fired || 0) + 1;
+        const alive = state.players.filter((p) => p.alive);
+        if (alive.length <= 1) {
+          state.allShootVolley = null;
+          state.pendingShot = null;
+          finalizeRound(allShoot.challengerId);
+          return;
+        }
+        if (allShoot.queue.length > 0) beginAllShootNext();
+        else finishAllShootVolley();
+        return;
+      }
+
+      if (dareVolley && state.dareVolley === dareVolley) {
+        const idx = dareVolley.queue.indexOf(shooterId);
+        if (idx >= 0) dareVolley.queue.splice(idx, 1);
+        dareVolley.fired = (dareVolley.fired || 0) + 1;
+        const alive = state.players.filter((p) => p.alive);
+        if (alive.length <= 1) {
+          state.dareVolley = null;
+          state.pendingShot = null;
+          finalizeRound(dareVolley.challengerId);
+          return;
+        }
+        if (dareVolley.queue.length > 0) beginDareNextShot();
+        else finishDareVolley();
+        return;
+      }
 
       // 普通开枪：只要牌局还要继续，就收回全部牌重新洗牌，所有存活玩家重新发 5 张。
       // 恶魔牌惩罚：轮到队列中的下一位依次开枪，全部打完才结算并重新发牌。
-      const alive = state.players.filter((p) => p.alive);
-      if (alive.length === 0) {
-        if (volley) {
-          state.devilVolley = null;
-          state.stats.rounds += 1;
-        }
-        awardWin(null, '同生共死 · 无人生还');
-        return;
-      }
-      if (alive.length === 1) {
-        if (volley) {
-          state.devilVolley = null;
-          state.stats.rounds += 1;
-        }
-        awardWin(alive[0].id, '牌桌上只剩最后一人');
-        return;
-      }
       if (volley && state.devilVolley === volley) {
         const idx = volley.queue.indexOf(shooterId);
         if (idx >= 0) volley.queue.splice(idx, 1);
         volley.fired = (volley.fired || 0) + 1;
+        const alive = state.players.filter((p) => p.alive);
+        if (alive.length <= 1) {
+          state.devilVolley = null;
+          state.pendingShot = null;
+          finalizeRound(volley.challengerId);
+          return;
+        }
         if (volley.queue.length > 0) beginDevilNextShot();
         else finishDevilVolley();
         return;
       }
-      endRoundEffects();
-      reshuffleAndDeal();
-      advanceRank();
-      beginRound(nextActiveAfter(pending.challengerId), '新一轮');
+      finalizeRound(pending.challengerId);
     })();
     return true;
   }
@@ -7513,6 +9495,14 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     state.shootTimer = null;
     state.pendingShot = null;
     state.devilVolley = null;
+    state.dareVolley = null;
+    state.framedShot = null;
+    state.doubtBlock = null;
+    state.escapeRule = null;
+    state.allShootPlan = null;
+    state.allShootVolley = null;
+    state.doubleShotRound = false;
+    state.shotBurst = null;
     state.finalToken += 1;
     state.finalPending = false;
     state.phase = 'over';
@@ -7535,6 +9525,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (!n) n = preferredCount;
     if (!PLAYER_COUNTS.includes(n)) n = 4;
 
+    clearChoicePrompt();
     state.epoch += 1;
     state.gameId += 1;
     state.finalToken += 1;
@@ -7542,10 +9533,24 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     state.currentShot = null;
     state.pendingShot = null;
     state.devilVolley = null;
+    state.dareVolley = null;
     state.mode = GAME_MODES[preferredMode] ? preferredMode : 'classic';
+    state.bannedSkills = isHostOnline() && Array.isArray(online.bannedSkills)
+      ? online.bannedSkills.filter((t) => !!SKILL_DEFS[t])
+      : [];
     resetSkillFlowState();
     state.bonds = [];
     state.graveyard = [];
+    state.lastPlays = {};
+    state.lastBorrowTargetId = null;
+    state.framedShot = null;
+    state.doubtBlock = null;
+    state.escapeRule = null;
+    state.allShootPlan = null;
+    state.allShootVolley = null;
+    state.doubleShotRound = false;
+    state.shotBurst = null;
+    state.dareVolley = null;
     state.lastSkillActivation = null;
     state.initialSkillDrawDone = false;
     clearTimeout(state.aiTimer);
@@ -7581,13 +9586,15 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       goodCalls: 0,
       skills: [],
       skillMask: 0,
-      immortalRounds: 0,
+      immortalCharges: 0,
+      borrowRoundAt: null,
       blind: false,
       aiAnytimeRound: -1,
     }));
     state.players.forEach(sortHand);
 
     state.turn = 0;
+    state.direction = 'cw';
     state.currentRank = 'A';
     state.rankSuit = '♠';
     state.pile = [];
@@ -7623,6 +9630,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       mode: state.mode,
       phase: state.phase,
       turn: state.turn,
+      direction: state.direction,
+      lastBorrowTargetId: state.lastBorrowTargetId == null ? null : Number(state.lastBorrowTargetId),
+      escapeRule: state.escapeRule ? { ...state.escapeRule } : null,
       roundIntro: state.roundIntro
         ? {
           starterId: state.roundIntro.starterId,
@@ -7644,7 +9654,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         truths: p.truths,
         falseCalls: p.falseCalls,
         goodCalls: p.goodCalls,
-        immortalRounds: Number(p.immortalRounds) || 0,
+        immortalCharges: Number(p.immortalCharges) || 0,
+        borrowRoundAt: p.borrowRoundAt == null ? null : Number(p.borrowRoundAt),
+        hasLastPlay: !!lastPlayFor(p.id),
+        lastPlayClaimRank: (lastPlayFor(p.id) || {}).claimRank || null,
+        lastPlayCount: lastPlayFor(p.id) ? lastPlayFor(p.id).cards.length : 0,
         blind: !!p.blind,
         skillCount: visibleSkillCount(p),
         skills: p.id === viewerSeat && Array.isArray(p.skills)
@@ -7679,8 +9693,17 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       stats: { ...state.stats },
       winner: state.winner,
       winReason: state.winReason,
+      doubleShotRound: !!state.doubleShotRound,
       pendingShot: state.pendingShot
-        ? { shooterId: state.pendingShot.shooterId, challengerId: state.pendingShot.challengerId }
+        ? {
+          shooterId: state.pendingShot.shooterId,
+          challengerId: state.pendingShot.challengerId,
+          shotNo: Number(state.pendingShot.shotNo) || 1,
+          shotsTotal: Number(state.pendingShot.shotsTotal) || 1,
+          dare: !!state.pendingShot.dare,
+          framed: !!state.pendingShot.framed,
+          allShoot: !!state.pendingShot.allShoot,
+        }
         : null,
       devilVolley: state.devilVolley
         ? {
@@ -7736,10 +9759,19 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         ? {
           id: state.skillPeek.id,
           viewerId: state.skillPeek.viewerId,
-          targetId: state.skillPeek.targetId,
+          targetId: state.skillPeek.targetId == null ? null : state.skillPeek.targetId,
           kind: state.skillPeek.kind,
           cards: Array.isArray(state.skillPeek.cards) ? state.skillPeek.cards.map((c) => ({ ...c })) : [],
           skills: Array.isArray(state.skillPeek.skills) ? state.skillPeek.skills.map((s) => ({ ...s })) : [],
+          players: Array.isArray(state.skillPeek.players)
+            ? state.skillPeek.players.map((q) => ({
+              id: q.id,
+              name: q.name,
+              skills: Array.isArray(q.skills) ? q.skills.map((s) => ({ ...s })) : [],
+            }))
+            : [],
+          claimRank: state.skillPeek.claimRank == null ? null : state.skillPeek.claimRank,
+          roundNo: state.skillPeek.roundNo == null ? null : state.skillPeek.roundNo,
         }
         : null,
       wheel: state.wheel ? { ...state.wheel } : null,
@@ -7769,7 +9801,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (!s) return null;
     return {
       type: 'fx', fx: 'shoot', shooterId: s.shooterId, hit: !!s.hit, saved: !!s.saved,
-      emptyBefore: s.emptyBefore, gameId: s.gameId,
+      saveKind: s.saveKind || null, emptyBefore: s.emptyBefore, gameId: s.gameId,
+      passiveEvents: Array.isArray(s.passiveEvents) ? s.passiveEvents : [],
       bondEvents: Array.isArray(s.bondEvents) ? s.bondEvents : [],
     };
   }
@@ -7874,8 +9907,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       }
       const ids = Array.isArray(message.cardIds) ? message.cardIds : [];
       const unique = new Set(ids);
-      if (ids.length < 1 || ids.length > 3 || unique.size !== ids.length) {
-        rejectGuestAction(slot, '出牌数量不合法：每回合只能出 1–3 张');
+      if (ids.length < 1 || unique.size !== ids.length || ids.length > p.hand.length) {
+        rejectGuestAction(slot, '出牌数量不合法');
         return;
       }
       const cards = ids.map((id) => p.hand.find((c) => c.id === id));
@@ -7890,16 +9923,32 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       let playSkill = null;
       if (message.skillId) {
         playSkill = findSkill(slot, String(message.skillId));
-        if (!playSkill || !isHiddenPlaySkill(playSkill.type)) {
+        if (!playSkill || (!isHiddenPlaySkill(playSkill.type) && !isPublicPlaySkill(playSkill.type))) {
           rejectGuestAction(slot, '这张技能卡不能这样使用。');
           return;
         }
-        if (!hiddenPlaySkillUsable(p, cards, playSkill)) {
+        if (isPublicPlaySkill(playSkill.type)) {
+          if (!playSkillUsable(p, cards, playSkill)) {
+            rejectGuestAction(slot, playSkill.type === 'bigPlay'
+              ? '「我要出4张」要求本次出牌至少 4 张普通手牌。'
+              : '「别想逃」需要搭配 1–3 张普通手牌。');
+            return;
+          }
+        } else if (!hiddenPlaySkillUsable(p, cards, playSkill)) {
           rejectGuestAction(slot, playSkill.type === 'devilGuide'
             ? '恶魔引导只能搭配 1 张普通手牌。'
             : '赝品取代真货要搭配普通手牌，请把恶魔牌分开。');
           return;
         }
+      }
+      if (cards.length > 3 && !(playSkill && playSkill.type === 'bigPlay')) {
+        rejectGuestAction(slot, '出牌数量不合法：每回合只能出 1–3 张');
+        return;
+      }
+      const rule = escapeRuleFor(slot);
+      if (rule && cards.length !== 2 && cards.length !== 3) {
+        rejectGuestAction(slot, '别想逃：本次出牌必须出 2 张或 3 张。');
+        return;
       }
       const portrait = document.querySelector(`#seat-${slot} .portrait-frame`);
       let fly = null;
@@ -7964,10 +10013,48 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         rejectGuestAction(slot);
         return;
       }
+      if (isChallengeBlocked(slot)) {
+        rejectGuestAction(slot, '你已经放弃开这手牌了，先出牌吧。');
+        return;
+      }
       Sound.play('challenge');
       state.phase = 'reveal';
       renderAll();
       resolveChallenge(slot);
+      return;
+    }
+
+    if (message.action === 'choice') {
+      if (!resolveChoiceHost(message.id, String(message.value == null ? '' : message.value), slot)) {
+        rejectGuestAction(slot);
+        return;
+      }
+      hostSendTo(slot, { type: 'fx', fx: 'choiceAck' });
+      return;
+    }
+
+    if (message.action === 'dare') {
+      if (!activateDare(slot, String(message.skillId || ''), Number(message.shots))) {
+        rejectGuestAction(slot, '这次无法发动「有何不敢」。');
+      }
+      return;
+    }
+
+    if (message.action === 'frame') {
+      if (!activateFrame(slot, String(message.skillId || ''), Number(message.targetId))) {
+        rejectGuestAction(slot, '这次无法发动「嫁祸」。');
+      }
+      return;
+    }
+
+    if (message.action === 'allShootStart') {
+      if (state.phase !== 'mustShoot' || !state.pendingShot || state.pendingShot.shooterId !== slot
+        || !allShootTargets(slot).length) {
+        rejectGuestAction(slot);
+        return;
+      }
+      hostSendTo(slot, { type: 'fx', fx: 'choiceAck' });
+      startAllShootSelection(slot, String(message.skillId || ''));
       return;
     }
 
@@ -7997,7 +10084,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         state.phase = 'reveal';
         state.finalPending = false;
         renderAll();
-        resolveChallenge(slot);
+        resolveChallenge(slot, { final: true });
       } else {
         rejectGuestAction(slot);
       }
@@ -8033,7 +10120,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       Number.isFinite(Number(fx.emptyBefore)) ? Number(fx.emptyBefore) : (state.guns[fx.shooterId] ? state.guns[fx.shooterId].empty : 0),
       () => !isGuestOnline() || token !== online.cinemaToken || online.cinemaGameId !== fx.gameId,
       !!fx.saved,
-      Array.isArray(fx.bondEvents) ? fx.bondEvents : []
+      Array.isArray(fx.bondEvents) ? fx.bondEvents : [],
+      Array.isArray(fx.passiveEvents) ? fx.passiveEvents : [],
+      fx.saveKind || null
     ).then((completed) => {
       if (!completed) return;
       if (token !== online.cinemaToken) return;
@@ -8064,6 +10153,15 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       Sound.play('play');
     } else if (fx.fx === 'skillCast') {
       showSkillCastLocal(Number(fx.sourcePid), String(fx.skillType || ''));
+    } else if (fx.fx === 'choice') {
+      showChoiceModal(fx.request || {});
+    } else if (fx.fx === 'choiceAck') {
+      online.guestPending = false;
+      if (online.guestTimer) {
+        clearTimeout(online.guestTimer);
+        online.guestTimer = null;
+      }
+      renderAll();
     } else if (fx.fx === 'shoot') {
       clientPlayShooting(fx);
     }
@@ -8097,6 +10195,13 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     state.mode = GAME_MODES[view.mode] ? view.mode : 'classic';
     state.phase = view.phase;
     state.turn = view.turn;
+    state.direction = view.direction === 'ccw' ? 'ccw' : 'cw';
+    state.lastBorrowTargetId = view.lastBorrowTargetId == null ? null : Number(view.lastBorrowTargetId);
+    state.escapeRule = view.escapeRule ? { ...view.escapeRule } : null;
+    state.doubleShotRound = !!view.doubleShotRound;
+    state.shotBurst = null;
+    state.dareVolley = null;
+    state.lastPlays = {};
     state.currentRank = view.currentRank;
     state.rankSuit = view.rankSuit;
     state.players = view.players;
@@ -8117,6 +10222,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       ? {
         shooterId: Number(view.pendingShot.shooterId),
         challengerId: view.pendingShot.challengerId == null ? null : Number(view.pendingShot.challengerId),
+        shotNo: Number(view.pendingShot.shotNo) || 1,
+        shotsTotal: Number(view.pendingShot.shotsTotal) || 1,
+        dare: !!view.pendingShot.dare,
+        framed: !!view.pendingShot.framed,
+        allShoot: !!view.pendingShot.allShoot,
       }
       : null;
     state.devilVolley = view.devilVolley && view.devilVolley.devilId != null
@@ -8209,10 +10319,19 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       ? {
         id: Number(view.skillPeek.id) || 0,
         viewerId: Number(view.skillPeek.viewerId),
-        targetId: Number(view.skillPeek.targetId),
-        kind: view.skillPeek.kind === 'skills' ? 'skills' : 'cards',
+        targetId: view.skillPeek.targetId == null ? null : Number(view.skillPeek.targetId),
+        kind: ['allSkills', 'lastPlay', 'skills', 'cards'].includes(view.skillPeek.kind) ? view.skillPeek.kind : 'cards',
         cards: Array.isArray(view.skillPeek.cards) ? view.skillPeek.cards.map((c) => ({ ...c })) : [],
         skills: Array.isArray(view.skillPeek.skills) ? view.skillPeek.skills.map((s) => ({ ...s })) : [],
+        players: Array.isArray(view.skillPeek.players)
+          ? view.skillPeek.players.map((q) => ({
+            id: Number(q.id),
+            name: String(q.name || ''),
+            skills: Array.isArray(q.skills) ? q.skills.map((s) => ({ ...s })) : [],
+          }))
+          : [],
+        claimRank: view.skillPeek.claimRank == null ? null : String(view.skillPeek.claimRank),
+        roundNo: view.skillPeek.roundNo == null ? null : Number(view.skillPeek.roundNo),
       }
       : null;
     state.dealAnim = false;
@@ -8334,6 +10453,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   async function startHosting() {
     if (online.role || online.hostBusy) return;
+    ensureOnlineBansAllowDraw();
     if (!NET || !NET.available) {
       toast('联机模块没有加载成功，请刷新页面', 'warn', true);
       return;
@@ -8412,6 +10532,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     online.view = 'host';
     online.appliedSeat = null;
     online.appliedGameId = null;
+    online.bannedSkills = [];
+    online.banExpanded = false;
     try { host && host.close(); } catch (err) { /* ignore */ }
 
     let resumed = false;
@@ -8593,6 +10715,85 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   }
 
   /* ---------- 联机弹窗 ---------- */
+  function onlineBanPoolBase(cap) {
+    const n = PLAYER_COUNTS.includes(cap) ? cap : (online.chosenCapacity || preferredCount || 4);
+    return SKILL_TYPES.filter((t) => t !== 'gravekeeper' && !(t === 'redirect' && n <= 2));
+  }
+
+  function onlineBanNeed() {
+    return Math.max(0, modeMeta(preferredMode).skillCount);
+  }
+
+  function ensureOnlineBansAllowDraw() {
+    if (!Array.isArray(online.bannedSkills)) online.bannedSkills = [];
+    const need = onlineBanNeed();
+    if (!need) return;
+    const cap = online.role && online.capacity ? online.capacity : (online.chosenCapacity || preferredCount);
+    const base = onlineBanPoolBase(cap);
+    const baseSet = new Set(base);
+    online.bannedSkills = [...new Set(online.bannedSkills)]
+      .filter((t) => !!SKILL_DEFS[t]);
+    let banned = new Set(online.bannedSkills);
+    let allowed = base.filter((t) => !banned.has(t));
+    while (allowed.length < need) {
+      const candidates = online.bannedSkills.filter((t) => baseSet.has(t));
+      if (!candidates.length) break;
+      const restore = candidates[candidates.length - 1];
+      online.bannedSkills = online.bannedSkills.filter((t) => t !== restore);
+      banned.delete(restore);
+      allowed = base.filter((t) => !banned.has(t));
+    }
+  }
+
+  function toggleOnlineBan(type) {
+    if (online.role || online.hostBusy || online.joinBusy || !SKILL_DEFS[type]) return;
+    const need = onlineBanNeed();
+    if (!need) return;
+    const cap = online.role && online.capacity ? online.capacity : (online.chosenCapacity || preferredCount);
+    const base = onlineBanPoolBase(cap);
+    const banned = new Set(Array.isArray(online.bannedSkills) ? online.bannedSkills : []);
+    if (banned.has(type)) {
+      banned.delete(type);
+    } else {
+      banned.add(type);
+      if (base.filter((t) => !banned.has(t)).length < need) {
+        toast(`当前模式至少要保留 ${need} 张可抽技能牌。`, 'warn', true);
+        return;
+      }
+    }
+    online.bannedSkills = [...banned];
+    Sound.play('click');
+    refreshOnlineDialog();
+  }
+
+  function renderOnlineBanUI(hostVisible) {
+    if (!dom.onlineBanRow || !dom.onlineBanToggle || !dom.onlineBanPanel || !dom.onlineBanGrid) return;
+    const skillMode = modeMeta(preferredMode).skillCount > 0;
+    const visible = !!hostVisible && skillMode;
+    const locked = !!online.role || online.hostBusy || online.joinBusy;
+    const banned = new Set(Array.isArray(online.bannedSkills) ? online.bannedSkills : []);
+    dom.onlineBanRow.hidden = !visible;
+    if (!visible) {
+      dom.onlineBanPanel.hidden = true;
+      return;
+    }
+    if (dom.onlineBanClear) dom.onlineBanClear.hidden = !banned.size || locked;
+    dom.onlineBanToggle.disabled = false;
+    dom.onlineBanToggle.textContent = banned.size ? `禁牌：已禁 ${banned.size} 张` : '禁牌：不禁';
+    dom.onlineBanToggle.setAttribute('aria-expanded', online.banExpanded ? 'true' : 'false');
+    dom.onlineBanPanel.hidden = !online.banExpanded;
+    if (!online.banExpanded) return;
+    dom.onlineBanGrid.innerHTML = SKILL_TYPES.map((type) => {
+      const meta = SKILL_DEFS[type] || { name: type, short: type, mark: '?' };
+      const isBanned = banned.has(type);
+      return `<button type="button" class="online-ban-card${isBanned ? ' is-banned' : ''}" data-ban-type="${type}" aria-pressed="${isBanned ? 'true' : 'false'}" title="${meta.name} · ${isBanned ? '点击取消禁用' : '点击禁用'}" ${locked ? 'disabled' : ''}>`
+        + `<span class="online-ban-mark">${meta.mark}</span>`
+        + `<strong class="online-ban-name">${meta.short}</strong>`
+        + `<span class="online-ban-flag">禁</span>`
+        + `</button>`;
+    }).join('');
+  }
+
   function onlineSlotHtml() {
     const cap = isHostOnline() && online.capacity ? online.capacity : (online.chosenCapacity || preferredCount);
     const total = PLAYER_COUNTS.includes(cap) ? cap : 4;
@@ -8664,6 +10865,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       }
     }
     dom.onlineSlots.innerHTML = onlineSlotHtml();
+    renderOnlineBanUI(hostVisible);
 
     dom.onlineJoinCode.disabled = !!online.role || online.joinBusy;
     const joinStrong = dom.onlineJoinBtn.querySelector('strong');
@@ -8790,6 +10992,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         const n = Number(btn.dataset.count);
         if (!PLAYER_COUNTS.includes(n)) return;
         online.chosenCapacity = n;
+        ensureOnlineBansAllowDraw();
         Sound.play('click');
         refreshOnlineDialog();
       });
@@ -8802,9 +11005,33 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
           return;
         }
         preferredMode = mode;
+        ensureOnlineBansAllowDraw();
         Sound.play('click');
         refreshOnlineDialog();
         renderModeUI();
+      });
+    }
+    if (dom.onlineBanToggle) {
+      dom.onlineBanToggle.addEventListener('click', () => {
+        if (!dom.onlineBanRow || dom.onlineBanRow.hidden) return;
+        online.banExpanded = !online.banExpanded;
+        Sound.play('click');
+        refreshOnlineDialog();
+      });
+    }
+    if (dom.onlineBanClear) {
+      dom.onlineBanClear.addEventListener('click', () => {
+        if (online.role || online.hostBusy || online.joinBusy) return;
+        online.bannedSkills = [];
+        Sound.play('click');
+        refreshOnlineDialog();
+      });
+    }
+    if (dom.onlineBanGrid) {
+      dom.onlineBanGrid.addEventListener('click', (e) => {
+        const card = e.target.closest ? e.target.closest('.online-ban-card') : null;
+        if (!card) return;
+        toggleOnlineBan(String(card.dataset.banType || ''));
       });
     }
     dom.onlineCreateRoom.addEventListener('click', startHosting);
@@ -8839,6 +11066,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       'skillConfirmDesc', 'skillTargets', 'skillConfirmPick', 'skillConfirmPickCount', 'skillConfirmPickCards', 'skillConfirmHint', 'btnSkillUse', 'btnSkillCancel',
       'skillDraftModal', 'skillDraftCards', 'skillDraftConfirm', 'skillDraftSub', 'skillDraftHint',
       'skillPeekModal', 'skillPeekKicker', 'skillPeekTitle', 'skillPeekContent', 'skillPeekClose',
+      'choiceModal', 'choiceKicker', 'choiceTitle', 'choiceArt', 'choiceText', 'choiceOptions',
       'skillResponseModal', 'skillResponseTitle', 'skillResponseText', 'skillResponseArt', 'skillResponseClose', 'btnSkillResponseUse', 'btnSkillResponsePass',
       'cardDetailModal', 'cardDetailClose', 'cardDetailKicker', 'cardDetailTitle', 'cardDetailArt', 'cardDetailText',
       'wheelOverlay', 'wheelDisc', 'wheelTitle', 'wheelName', 'wheelProgress', 'wheelResult',
@@ -8847,10 +11075,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       'statRounds', 'btnAgain', 'cinema', 'cineScene', 'cineAvatarUse', 'cineName', 'cineRole',
       'bondCine', 'bondCineScene', 'bondCineActor', 'bondCineAvatar', 'bondCineName', 'bondCineRole',
       'bondCineCard', 'bondCineCaption', 'bondCineFlash', 'bondCineOut',
-      'cineRisk', 'cineCaption', 'cineResult', 'cineResultMain', 'cineResultSub', 'cineGun',
+      'cineRisk', 'cineCaption', 'dareChoices', 'frameChoices', 'allShootChoices', 'cineResult', 'cineResultMain', 'cineResultSub', 'cineGun',
       'cineArm', 'cineActor', 'cineImpact', 'cineCylinder', 'cineHammer', 'cineTrigger',
       'btnOnline', 'onlineModal', 'onlineModalClose', 'onlineTabHost', 'onlineTabJoin',
       'onlineHostPane', 'onlineJoinPane', 'onlineRoomCode', 'onlineHostState', 'onlineCreateRoom',
+      'onlineBanRow', 'onlineBanToggle', 'onlineBanClear', 'onlineBanPanel', 'onlineBanGrid',
       'onlineEndRoom', 'onlineShare', 'onlineRoomLink', 'onlineCopyLink', 'onlineCopyCode',
       'onlineSlots', 'onlineJoinCode', 'onlineJoinBtn', 'onlineLeaveGuest', 'onlineJoinStatus',
       'mobileHud', 'mobileHudBtn', 'mobileHudPanel', 'mobileHudOnline', 'mobileCountSelect',
@@ -8900,6 +11129,18 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     }
     if (dom.btnOpeningPromptPass) dom.btnOpeningPromptPass.addEventListener('click', localOpeningDecline);
     document.addEventListener('contextmenu', openCardDetailFromContextMenu);
+    document.addEventListener('click', (e) => {
+      const chip = e.target && e.target.closest ? e.target.closest('.effect-chip[data-effect-detail]') : null;
+      if (!chip) return;
+      e.preventDefault();
+      e.stopPropagation();
+      Sound.play('click');
+      openEffectDetail(
+        String(chip.dataset.effectDetail || ''),
+        Number(chip.dataset.effectPid),
+        chip.dataset.bondOther == null ? null : Number(chip.dataset.bondOther),
+      );
+    }, true);
     if (dom.cardDetailClose) dom.cardDetailClose.addEventListener('click', closeCardDetail);
     if (dom.cardDetailModal) {
       dom.cardDetailModal.addEventListener('click', (e) => {
@@ -8923,7 +11164,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         const btn = e.target.closest('[data-pick-id]');
         if (!btn || btn.disabled) return;
         const ctx = confirmSkillContext();
-        if (!ctx || !ctx.meta.handPick || pendingSkillTargetId == null) return;
+        if (!ctx || !ctx.meta.handPick || (ctx.meta.target === 'other' && pendingSkillTargetId == null)) return;
         const id = String(btn.dataset.pickId);
         if (pendingSkillCardIds.has(id)) {
           pendingSkillCardIds.delete(id);
@@ -8931,7 +11172,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
           const limit = swapPickLimit();
           if (limit <= 0) return;
           if (pendingSkillCardIds.size >= limit) {
-            dom.skillConfirmHint.textContent = `最多只能交换 ${limit} 张。`;
+            dom.skillConfirmHint.textContent = ctx.meta.id === 'loan'
+              ? `当前最多只能交换 ${limit} 张假牌。`
+              : `最多只能交换 ${limit} 张。`;
             return;
           }
           pendingSkillCardIds.add(id);
@@ -9041,6 +11284,17 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       if (isGuestOnline() && online.guestPending) return;
       onShootTriggerClick();
     });
+    if (dom.dareChoices) dom.dareChoices.addEventListener('click', onDareChoiceClick);
+    if (dom.frameChoices) dom.frameChoices.addEventListener('click', onFrameChoiceClick);
+    if (dom.allShootChoices) dom.allShootChoices.addEventListener('click', onAllShootStartClick);
+    if (dom.choiceOptions) {
+      dom.choiceOptions.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-choice-index]');
+        if (!btn) return;
+        Sound.play('click');
+        localChoicePick(Number(btn.dataset.choiceIndex));
+      });
+    }
 
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -9143,6 +11397,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     leaveGuest,
     handleHostMessage,
     performSkillActivation,
+    randomSkillType,
     resetSkillFlowState,
     validateSkillRequest,
     requestSkillUse,
@@ -9156,6 +11411,12 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     passNegate,
     beginRound,
     beginMustShoot,
+    activateDare,
+    dareShotOptions,
+    activateFrame,
+    frameTargets,
+    activateAllShoot,
+    allShootTargets,
     finishDevilVolley,
     setPreferredMode: (mode) => { if (GAME_MODES[mode]) preferredMode = mode; },
     getPreferredMode: () => preferredMode,
