@@ -174,7 +174,7 @@ comments: false
 <div class="game-list">
   <a class="game-card" href="liars-bar/" target="_blank" rel="noopener" aria-label="打开游戏：骗子酒馆">
     <div class="game-cover">
-      <img src="../img/game-liars-bar.jpg" alt="骗子酒馆的游戏画面">
+      <img src="../img/game-liars-bar.jpg?v=20270101" alt="骗子酒馆的游戏画面">
     </div>
     <div class="game-info">
       <span class="game-badge">2–6 人 · 单机 / 联机</span>
