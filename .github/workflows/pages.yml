@@ -40,6 +40,16 @@ jobs:
           npm run build
           touch public/.nojekyll
 
+      - name: Add IDE download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p public/downloads
+          gh release download devcraft-ide-v1.0.0 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "DevCraft-IDE-1.0.0-portable.exe" \
+            --dir public/downloads
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:

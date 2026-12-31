@@ -99,12 +99,12 @@ cover: /img/cover-notes.png
 
 首页「工具区」收录了 **DevCraft IDE 1.0.0**，一款 Windows x64 的 C/C++ 集成开发环境，支持代码高亮、项目管理、GCC/G++ 编译、诊断跳转和交互式运行输出。免安装便携版，使用前需要本机安装 MinGW/GCC。
 
-- 下载 Windows 版：<https://github.com/yuanjundeyuan/junyuan_blog/releases/download/devcraft-ide-v1.0.0/DevCraft-IDE-1.0.0-portable.exe>
-- 发布页：<https://github.com/yuanjundeyuan/junyuan_blog/releases/tag/devcraft-ide-v1.0.0>
+- 下载 Windows 版：<https://yuanjundeyuan.github.io/junyuan_blog/downloads/DevCraft-IDE-1.0.0-portable.exe>
+- Release 备用地址：<https://github.com/yuanjundeyuan/junyuan_blog/releases/tag/devcraft-ide-v1.0.0>
 - 工具源码：`G:\ide\DevCraft-IDE`
 - 工具卡片封面：`source/img/tool-devcraft-ide.jpg`
 
-安装包约 112 MB，作为 GitHub Release 附件发布，不放进 Git 仓库。
+安装包约 112 MB，先上传为 GitHub Release 附件；部署时由 GitHub Actions 取回并放进站点的 `downloads/` 目录，工具卡片直接下载站点内文件。下载文件不提交进 Git 仓库。
 
 ## 目录说明
 

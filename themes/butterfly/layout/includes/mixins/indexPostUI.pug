@@ -155,7 +155,7 @@ mixin indexPostUI()
     if !page.current || page.current === 1
       section.home-tools-section
         h2.home-section-title 工具区
-        a.home-game-card.home-tool-card(href="https://github.com/yuanjundeyuan/junyuan_blog/releases/download/devcraft-ide-v1.0.0/DevCraft-IDE-1.0.0-portable.exe" target="_blank" rel="noopener" aria-label="下载工具：DevCraft IDE")
+        a.home-game-card.home-tool-card(href=url_for('/downloads/DevCraft-IDE-1.0.0-portable.exe') download aria-label="下载工具：DevCraft IDE")
           .home-game-cover
             img(src=url_for('/img/tool-devcraft-ide.jpg') alt="DevCraft IDE 界面截图")
           .home-game-info
