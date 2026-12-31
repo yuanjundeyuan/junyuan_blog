@@ -4,9 +4,11 @@
 
 ## 已包含的功能
 
-- 首页（文章区 + 游戏区）、关于页、顶部搜索与 404 页面
+- 首页自上而下依次为：游戏区、文章区、工具区
+- 首页、关于页、顶部搜索与 404 页面
 - 游戏中心：可直接在线游玩《骗子酒馆》《飞行棋》与《女巫的毒药》，都支持单机或人机与联机
 - 首页游戏区同步展示这三款游戏
+- 工具区：提供 DevCraft IDE 下载
 - 浅色 / 深色模式、响应式布局
 - 原创头图、头像与站点图标
 - 图标、字体和脚本全部本地托管，不依赖公共 CDN
@@ -92,6 +94,17 @@ cover: /img/cover-notes.png
 - 游戏源码：《骗子酒馆》位于 `F:\richang\liars-bar`；《飞行棋》最新版位于 `D:\qq\flight34.html`；《女巫的毒药》位于 `F:\richang\witch-poison\witch-poison.html`
 
 三款游戏都是单文件静态网页，CSS、JS、PeerJS 等资源已内联。更新游戏时，把新的单文件版本复制覆盖到对应的 `index.html` 即可。《骗子酒馆》当前版本支持恶魔牌，以及经典、双技能、狂欢·单技能、狂欢·双技能四种模式。
+
+## 工具
+
+首页「工具区」收录了 **DevCraft IDE 1.0.0**，一款 Windows x64 的 C/C++ 集成开发环境，支持代码高亮、项目管理、GCC/G++ 编译、诊断跳转和交互式运行输出。免安装便携版，使用前需要本机安装 MinGW/GCC。
+
+- 下载 Windows 版：<https://github.com/yuanjundeyuan/junyuan_blog/releases/download/devcraft-ide-v1.0.0/DevCraft-IDE-1.0.0-portable.exe>
+- 发布页：<https://github.com/yuanjundeyuan/junyuan_blog/releases/tag/devcraft-ide-v1.0.0>
+- 工具源码：`G:\ide\DevCraft-IDE`
+- 工具卡片封面：`source/img/tool-devcraft-ide.jpg`
+
+安装包约 112 MB，作为 GitHub Release 附件发布，不放进 Git 仓库。
 
 ## 目录说明
 

@@ -2,6 +2,39 @@ mixin indexPostUI()
   - const indexLayout = theme.index_layout
   - const masonryLayoutClass = [6, 7].includes(indexLayout) ? 'masonry' : ''
   #recent-posts.recent-posts.nc(class=masonryLayoutClass)
+    if !page.current || page.current === 1
+      section.home-games-section
+        h2.home-section-title 游戏区
+        a.home-game-card(href=url_for('/games/liars-bar/') target="_blank" rel="noopener" aria-label="打开游戏：骗子酒馆")
+          .home-game-cover
+            img(src=url_for('/img/game-liars-bar.jpg') alt="骗子酒馆的游戏画面")
+          .home-game-info
+            span.home-game-badge 2–6 人 · 单机 / 联机
+            h3.home-game-title 骗子酒馆
+            p.home-game-desc 在酒馆里打一场胆量与演技的牌局：出牌、质疑、翻开真相，输的人要接受左轮手枪的考验。新版加入恶魔牌与经典、双技能、狂欢单 / 双技能模式，支持单机对战和 2–6 人建房联机。
+            span.home-game-play 开始游戏
+              i.fas.fa-arrow-right
+
+        a.home-game-card(href=url_for('/games/flight-chess/') target="_blank" rel="noopener" aria-label="打开游戏：飞行棋")
+          .home-game-cover
+            img(src=url_for('/img/game-flight-chess.jpg') alt="飞行棋的游戏画面")
+          .home-game-info
+            span.home-game-badge 3D 棋盘 · 4 队 · 单机 / 联机
+            h3.home-game-title 飞行棋
+            p.home-game-desc 指挥四色战机穿越星域棋盘，掷骰前进、使用战术卡牌，率先把四架飞机送入终点。支持单人挑战、四人同屏和房间联机。
+            span.home-game-play 开始游戏
+              i.fas.fa-arrow-right
+
+        a.home-game-card(href=url_for('/games/witch-poison/') target="_blank" rel="noopener" aria-label="打开游戏：女巫的毒药")
+          .home-game-cover
+            img(src=url_for('/img/game-witch-poison.jpg') alt="女巫的毒药的游戏画面")
+          .home-game-info
+            span.home-game-badge 1v1 · 人机 / 联机
+            h3.home-game-title 女巫的毒药
+            p.home-game-desc 25 杯清水里藏着女巫的毒药：夜晚下毒与暗中换位，清晨轮流举杯，先赢两局的人获胜。可以一键和电脑对战，也可以输入 4 位房号和朋友联机。
+            span.home-game-play 开始游戏
+              i.fas.fa-arrow-right
+
     h2.home-section-title 文章区
     .recent-post-items
       each article, index in page.posts.data
@@ -120,34 +153,14 @@ mixin indexPostUI()
     include ../pagination.pug
 
     if !page.current || page.current === 1
-      section.home-games-section
-        h2.home-section-title 游戏区
-        a.home-game-card(href=url_for('/games/liars-bar/') target="_blank" rel="noopener" aria-label="打开游戏：骗子酒馆")
+      section.home-tools-section
+        h2.home-section-title 工具区
+        a.home-game-card.home-tool-card(href="https://github.com/yuanjundeyuan/junyuan_blog/releases/download/devcraft-ide-v1.0.0/DevCraft-IDE-1.0.0-portable.exe" target="_blank" rel="noopener" aria-label="下载工具：DevCraft IDE")
           .home-game-cover
-            img(src=url_for('/img/game-liars-bar.jpg') alt="骗子酒馆的游戏画面")
+            img(src=url_for('/img/tool-devcraft-ide.jpg') alt="DevCraft IDE 界面截图")
           .home-game-info
-            span.home-game-badge 2–6 人 · 单机 / 联机
-            h3.home-game-title 骗子酒馆
-            p.home-game-desc 在酒馆里打一场胆量与演技的牌局：出牌、质疑、翻开真相，输的人要接受左轮手枪的考验。新版加入恶魔牌与经典、双技能、狂欢单 / 双技能模式，支持单机对战和 2–6 人建房联机。
-            span.home-game-play 开始游戏
-              i.fas.fa-arrow-right
-
-        a.home-game-card(href=url_for('/games/flight-chess/') target="_blank" rel="noopener" aria-label="打开游戏：飞行棋")
-          .home-game-cover
-            img(src=url_for('/img/game-flight-chess.jpg') alt="飞行棋的游戏画面")
-          .home-game-info
-            span.home-game-badge 3D 棋盘 · 4 队 · 单机 / 联机
-            h3.home-game-title 飞行棋
-            p.home-game-desc 指挥四色战机穿越星域棋盘，掷骰前进、使用战术卡牌，率先把四架飞机送入终点。支持单人挑战、四人同屏和房间联机。
-            span.home-game-play 开始游戏
-              i.fas.fa-arrow-right
-
-        a.home-game-card(href=url_for('/games/witch-poison/') target="_blank" rel="noopener" aria-label="打开游戏：女巫的毒药")
-          .home-game-cover
-            img(src=url_for('/img/game-witch-poison.jpg') alt="女巫的毒药的游戏画面")
-          .home-game-info
-            span.home-game-badge 1v1 · 人机 / 联机
-            h3.home-game-title 女巫的毒药
-            p.home-game-desc 25 杯清水里藏着女巫的毒药：夜晚下毒与暗中换位，清晨轮流举杯，先赢两局的人获胜。可以一键和电脑对战，也可以输入 4 位房号和朋友联机。
-            span.home-game-play 开始游戏
-              i.fas.fa-arrow-right
+            span.home-game-badge Windows x64 · C/C++ · 1.0.0
+            h3.home-game-title DevCraft IDE
+            p.home-game-desc 一款轻量的 C/C++ 集成开发环境：代码高亮、项目管理、GCC/G++ 编译和运行输出，免安装便携版。使用前需要本机安装 MinGW/GCC。
+            span.home-game-play 下载 Windows 版
+              i.fas.fa-download
