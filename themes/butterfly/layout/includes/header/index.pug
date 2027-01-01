@@ -32,15 +32,11 @@ header#page-header(class=`${headerClassName + isFixedClass}` style=bg_img)
     if globalPageType === 'post'
       include ./post-info.pug
     else if globalPageType === 'home'
-      #site-info
-        h1#site-title=config.title
-        if theme.subtitle.enable
-          - var loadSubJs = true
-          #site-subtitle
-            span#subtitle= (!theme.subtitle.effect && theme.subtitle.sub && theme.subtitle.sub.length) ? theme.subtitle.sub[0] : ''
-        if theme.social
-          #site_social_icons
-            !=partial('includes/header/social', {}, {cache: true})
+      #home-clock(data-shiguang-clock data-bg-base=url_for('/img/shiguang/'))
+        .home-clock-label NOW · 此刻
+        .home-clock-time(data-beijing-time) --:--:--
+        .home-clock-date(data-beijing-date) 北京时间
+        .home-clock-scene(data-beijing-scene)
       #scroll-down
         i.fas.fa-angle-down.scroll-down-effects
     else

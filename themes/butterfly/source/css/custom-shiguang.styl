@@ -1,0 +1,58 @@
+#page-header.full_page
+  background-attachment scroll
+  background-color #081426
+
+#home-clock
+  position absolute
+  top 50%
+  left 50%
+  z-index 2
+  width min(92%, 880px)
+  color #ffffff
+  text-align center
+  pointer-events none
+  transform translate(-50%, -50%)
+  text-shadow 0 2px 26px rgba(4, 12, 28, 0.58), 0 1px 4px rgba(4, 12, 28, 0.42)
+
+  .home-clock-label
+    margin-bottom 3px
+    font-family Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif
+    font-size 0.8rem
+    letter-spacing 0.32em
+    opacity 0.88
+
+  .home-clock-time
+    font-family Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif
+    font-size clamp(4.2rem, 11vw, 7.8rem)
+    font-weight 400
+    line-height 1
+    letter-spacing 0.02em
+    font-variant-numeric tabular-nums
+    white-space nowrap
+
+  .home-clock-date
+    margin-top 18px
+    font-size clamp(0.92rem, 2vw, 1.18rem)
+    letter-spacing 0.1em
+
+  .home-clock-scene
+    margin-top 8px
+    font-size 0.86rem
+    letter-spacing 0.18em
+    opacity 0.84
+
+@media (max-width: 768px)
+  #home-clock
+    top 48%
+
+    .home-clock-time
+      font-size clamp(3.6rem, 18vw, 5.2rem)
+
+    .home-clock-date
+      margin-top 14px
+      font-size 0.88rem
+      letter-spacing 0.06em
+
+    .home-clock-scene
+      font-size 0.78rem
+      letter-spacing 0.12em

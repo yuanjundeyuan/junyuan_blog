@@ -65,7 +65,7 @@ disable_top_img: false
 default_top_img: /img/banner.webp
 
 # The banner image of index page
-index_img: /img/banner.webp
+index_img: /img/shiguang/landscape/winter-day.webp
 
 # The banner image of archive page
 archive_img: /img/banner.webp
@@ -148,7 +148,7 @@ index_top_img_height:
 
 # The subtitle on homepage
 subtitle:
-  enable: true
+  enable: false
   # Typewriter Effect
   effect: false
   # Customize typed.js
@@ -164,7 +164,6 @@ subtitle:
   source: false
   # If you close the typewriter effect, the subtitle will only show the first line of sub
   sub:
-    - 谢谢你的到访
 
 # Article layout on the homepage
 # 1: Cover on the left, info on the right

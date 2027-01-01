@@ -5,7 +5,7 @@
 # url 在 GitHub Actions 中会根据仓库名自动覆盖；
 # 本地或使用自定义域名时，把这里改成你的正式地址即可。
 title: 君愿的博客
-subtitle: '谢谢你的到访'
+subtitle: ''
 description: '君愿的博客，里面有我的文章，我的游戏，欢迎你的到来'
 author: 君愿
 language: zh-CN
