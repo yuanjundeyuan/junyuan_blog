@@ -51,6 +51,10 @@ if (theme.pwa && theme.pwa.enable)
 if globalPageType === 'home' && theme.index_img
   link(rel='preload', as='image', href=url_for(theme.index_img), fetchpriority='high')
 
+//- 首页北京时间与四季背景脚本尽早开始加载
+if globalPageType === 'home'
+  script(defer src=url_for('/js/shiguang-home.js'))
+
 //- main css
 link(rel='stylesheet', href=url_for(theme.asset.main_css))
 link(rel='stylesheet', href=url_for(theme.asset.fontawesome))
