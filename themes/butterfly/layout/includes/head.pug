@@ -80,6 +80,10 @@ if globalPageType === 'home'
       document.head.appendChild(preload);
     })();
 
+//- 游戏、关于等页面：提前加载顶部背景图，避免先显示大片蓝色兜底
+if globalPageType !== 'home' && page.top_img && typeof page.top_img === 'string' && (page.top_img.startsWith('/') || page.top_img.startsWith('http'))
+  link(rel='preload', as='image', href=url_for(page.top_img), fetchpriority='high')
+
 //- main css
 link(rel='stylesheet', href=url_for(theme.asset.main_css))
 link(rel='stylesheet', href=url_for(theme.asset.fontawesome))
