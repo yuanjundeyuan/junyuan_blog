@@ -59,6 +59,16 @@ if globalPageType === 'home'
 link(rel='stylesheet', href=url_for(theme.asset.main_css))
 link(rel='stylesheet', href=url_for(theme.asset.fontawesome))
 
+if globalPageType === 'home'
+  style.
+    #home-clock .home-clock-time {
+      font-family: "Cascadia Mono", "SFMono-Regular", "Roboto Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+      letter-spacing: 0;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+      font-variant-ligatures: none;
+    }
+
 if (theme.snackbar && theme.snackbar.enable)
   link(rel='stylesheet', href=url_for(theme.asset.snackbar_css) media="print" onload="this.media='all'")
 
