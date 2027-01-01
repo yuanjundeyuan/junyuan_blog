@@ -155,12 +155,12 @@ mixin indexPostUI()
     if !page.current || page.current === 1
       section.home-tools-section
         h2.home-section-title 工具区
-        a.home-game-card.home-tool-card(href=url_for('/downloads/DevCraft-IDE-1.0.0-portable.exe') download aria-label="下载工具：DevCraft IDE")
+        a.home-game-card.home-tool-card(href=url_for('/downloads/DevCraft-IDE-1.1.0-portable.exe') download aria-label="下载工具：DevCraft IDE")
           .home-game-cover
             img(src=url_for('/img/tool-devcraft-ide.jpg') alt="DevCraft IDE 界面截图")
           .home-game-info
-            span.home-game-badge Windows x64 · C/C++ · 1.0.0
+            span.home-game-badge Windows x64 · C/C++ · 1.1.0
             h3.home-game-title DevCraft IDE
-            p.home-game-desc 一款轻量的 C/C++ 集成开发环境：代码高亮、项目管理、GCC/G++ 编译和运行输出，免安装便携版。使用前需要本机安装 MinGW/GCC。
+            p.home-game-desc 一款内置 GCC 14.2 工具链的 C/C++ 集成开发环境：代码高亮、项目管理、编译运行、问题定位，免安装便携版。下载后即可直接编译，无需另外安装编译器。
             span.home-game-play 下载 Windows 版
               i.fas.fa-download

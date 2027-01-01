@@ -45,9 +45,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p public/downloads
-          gh release download devcraft-ide-v1.0.0 \
+          gh release download devcraft-ide-v1.1.0 \
             --repo "$GITHUB_REPOSITORY" \
-            --pattern "DevCraft-IDE-1.0.0-portable.exe" \
+            --pattern "DevCraft-IDE-1.1.0-portable.exe" \
             --dir public/downloads
 
       - name: Configure Pages
