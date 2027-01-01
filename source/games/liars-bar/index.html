@@ -160,6 +160,18 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 0 22px rgba(240, 170, 60, .2), inset 0 0 12px rgba(240, 170, 60, .08);
 }
 .turn-pill.danger { border-color: rgba(255, 100, 72, .55); color: #ffcdbf; }
+.turn-pill.final-duel {
+  color: #ffe4a3; border-color: rgba(255, 184, 80, .78);
+  background: linear-gradient(180deg, rgba(68, 34, 14, .92), rgba(27, 12, 7, .92));
+  box-shadow: 0 0 26px rgba(255, 148, 48, .28), inset 0 0 14px rgba(255, 190, 84, .12);
+  letter-spacing: 1.5px;
+}
+.turn-pill.peak-duel {
+  color: #ffe2b0; border-color: rgba(244, 190, 98, .62);
+  background: linear-gradient(180deg, rgba(55, 37, 19, .92), rgba(22, 14, 8, .92));
+  box-shadow: 0 0 20px rgba(240, 168, 64, .18), inset 0 0 12px rgba(255, 190, 84, .08);
+  letter-spacing: 1.2px;
+}
 .gun-meter { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: #c0ab88; letter-spacing: .5px; white-space: nowrap; }
 .gun-word { color: #a78f6c; font-size: 10px; letter-spacing: 3px; }
 .chambers { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 99px; background: rgba(0, 0, 0, .32); border: 1px solid rgba(236, 190, 110, .12); }
@@ -375,6 +387,40 @@ button { font: inherit; color: inherit; }
 .round-intro-tip { display: block; margin-top: 10px; font-size: 11px; letter-spacing: 1px; color: #9f8a69; }
 @keyframes roundIntroSpin { to { transform: rotate(360deg); } }
 
+.peak-intro {
+  position: absolute; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 45%, rgba(36, 23, 12, .84) 0%, rgba(3, 2, 1, .92) 72%);
+  backdrop-filter: blur(2px); animation: fadeIn .22s ease both;
+}
+.peak-intro[hidden] { display: none; }
+.peak-intro-card {
+  position: relative; width: 700px; min-height: 318px; padding: 34px 42px 32px; border-radius: 20px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: radial-gradient(ellipse at 50% 0%, #3a2715 0%, #1e140d 58%, #120c08 100%);
+  border: 1px solid rgba(244, 190, 98, .58);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .8), inset 0 0 0 4px rgba(0, 0, 0, .24), inset 0 0 0 5px rgba(244, 190, 98, .12);
+  animation: modalIn .3s cubic-bezier(.2, .9, .25, 1.04) both;
+}
+.peak-intro-card::before { content: ""; position: absolute; inset: 11px; border: 1px solid rgba(244, 190, 98, .17); border-radius: 13px; pointer-events: none; }
+.peak-intro-kicker { position: relative; font-family: Georgia, "Times New Roman", serif; font-size: 12px; letter-spacing: 6px; color: #d4ad70; }
+.peak-intro-players { position: relative; display: flex; align-items: center; justify-content: center; gap: 58px; width: 100%; }
+.peak-player { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 150px; }
+.peak-player-avatar {
+  width: 126px; height: 126px; padding: 4px; border-radius: 50%;
+  background: conic-gradient(from 210deg, #6c4a22, #dcb069, #7d582d, #f7e0a8, #7d582d, #dcb069, #6c4a22);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .62), 0 0 30px rgba(255, 184, 80, .18);
+}
+.peak-player-avatar svg { display: block; width: 100%; height: 100%; border-radius: 50%; background: #1b1410; border: 2px solid #150d08; }
+.peak-player strong { font-family: "STKaiti", "KaiTi", "FangSong", serif; font-size: 30px; letter-spacing: 4px; color: #f4d28b; text-shadow: 0 2px 10px #000; }
+.peak-player span { font-size: 13px; letter-spacing: 1.5px; color: #d8bd91; }
+.peak-intro-title {
+  display: none; position: relative; font-family: "STKaiti", "KaiTi", "FangSong", serif; font-size: 64px; font-weight: 700;
+  letter-spacing: 12px; color: #ffe3a3; text-shadow: 0 4px 0 rgba(68, 30, 8, .9), 0 0 40px rgba(255, 156, 52, .42), 0 10px 30px #000;
+}
+.peak-intro[data-stage="title"] .peak-intro-kicker,
+.peak-intro[data-stage="title"] .peak-intro-players { display: none; }
+.peak-intro[data-stage="title"] .peak-intro-title { display: block; animation: modalIn .32s cubic-bezier(.2, .9, .25, 1.04) both; }
+
 /* 小提示条 */
 .toast {
   position: absolute; left: 50%; top: 468px; z-index: 42; pointer-events: none;
@@ -439,6 +485,23 @@ button { font: inherit; color: inherit; }
   color: #f5e2bf; text-shadow: 0 2px 6px rgba(0, 0, 0, .9), 0 0 16px rgba(0, 0, 0, .5);
 }
 .nameplate span { display: block; margin-top: 1px; font-size: 10px; letter-spacing: 1.8px; color: #ad9777; text-shadow: 0 1px 3px #000; }
+.seat-ready { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; min-height: 24px; pointer-events: auto; }
+.seat--human .seat-ready { position: absolute; left: 0; top: 102px; width: 96px; }
+.ready-toggle, .ready-state {
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  border-radius: 99px; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; letter-spacing: 1.5px;
+  text-shadow: 0 1px 2px #000; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.ready-toggle {
+  appearance: none; cursor: pointer; height: 25px; padding: 0 12px; font-size: 12px; font-weight: 700;
+  color: #ffecc1; background: linear-gradient(180deg, rgba(110, 76, 31, .95), rgba(49, 30, 13, .95));
+  border: 1px solid rgba(248, 205, 130, .58);
+}
+.ready-toggle:hover { filter: brightness(1.16); border-color: rgba(255, 230, 180, .9); }
+.ready-toggle.is-ready { color: #cfe9d6; background: linear-gradient(180deg, rgba(51, 92, 66, .92), rgba(21, 43, 31, .94)); border-color: rgba(149, 215, 167, .58); }
+.ready-toggle:disabled { cursor: not-allowed; opacity: .55; }
+.ready-state { height: 23px; padding: 0 10px; font-size: 10px; color: #b8a58a; background: rgba(9, 7, 6, .62); border: 1px solid rgba(224, 192, 135, .18); }
+.ready-state.is-ready { color: #cce7d1; border-color: rgba(147, 211, 165, .42); }
 .mini-hand { display: flex; justify-content: center; height: 28px; padding-left: 9px; margin-top: 1px; }
 .mini-hand .card.back { --w: 19px; --h: 27px; margin-left: -7px; box-shadow: 0 3px 5px rgba(0, 0, 0, .48); }
 .mini-hand .card.back .back-mark { font-size: 9px; line-height: 1; }
@@ -527,6 +590,16 @@ button { font: inherit; color: inherit; }
   margin: 26px auto 34px; padding: 18px 34px; border-radius: 14px;
   border: 1px dashed rgba(238, 208, 146, .24); background: rgba(8, 12, 9, .35);
   color: #cbb58e; font-size: 14px; letter-spacing: 2px; text-align: center; white-space: nowrap;
+}
+.prepare-hand {
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+.prepare-hand-title {
+  color: #dcc5a0; font-size: 13px; letter-spacing: 2px; text-shadow: 0 2px 5px #000;
+}
+.prepare-ready-btn {
+  height: 46px; min-width: 190px; padding: 0 30px; font-size: 18px; letter-spacing: 5px;
+  border-width: 1px; box-shadow: 0 8px 22px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .08);
 }
 .actions { position: absolute; right: 40px; bottom: 24px; width: 234px; pointer-events: auto; display: flex; flex-direction: column; gap: 10px; }
 .btn {
@@ -1175,6 +1248,24 @@ button { font: inherit; color: inherit; }
 .skill-badge[hidden] { display: none !important; }
 .skill-badge b { font: 700 12px Georgia, serif; color: #ffe6b1; }
 .skill-badge.is-empty { opacity: .48; }
+.peek-marks {
+  position: absolute; right: -16px; top: 30px; z-index: 6;
+  display: flex; flex-direction: column; gap: 5px; pointer-events: none;
+}
+.peek-marks[hidden] { display: none !important; }
+.peek-marker {
+  appearance: none; pointer-events: auto; cursor: pointer;
+  width: 27px; height: 27px; padding: 0; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; font-weight: 700;
+  color: #2a190d; background: linear-gradient(180deg, #f4d18a, #b7843e);
+  border: 1px solid rgba(255, 231, 174, .85);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .55), 0 0 12px rgba(240, 180, 80, .25);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+}
+.peek-marker:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.peek-marker-skills { color: #1d172e; background: linear-gradient(180deg, #c7b5ff, #7f68c4); border-color: rgba(226, 217, 255, .85); box-shadow: 0 4px 10px rgba(0, 0, 0, .55), 0 0 12px rgba(150, 125, 245, .28); }
+.seat--human .peek-marks { right: -13px; top: 26px; }
 .seat-effects {
   position: absolute; left: 50%; top: calc(100% + 2px); transform: translateX(-50%);
   display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; width: 172px;
@@ -1336,6 +1427,7 @@ button.skill-card { cursor: pointer; }
 .skill-peek-card .btn-allow, .skill-response-card .btn-allow { min-width: 0; }
 .skill-peek-card .btn-allow { margin: 0 auto; display: flex; min-width: 180px; }
 .skill-response-card { width: 520px; }
+.skill-response-target { margin: 0 0 8px; color: #f2d18f; font-size: 14px; font-weight: 700; line-height: 1.55; letter-spacing: .5px; }
 .skill-response-text { margin: 0 0 8px; color: #dcc5a0; font-size: 14px; line-height: 1.65; }
 
 /* 开局技能询问 */
@@ -1956,6 +2048,15 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       </div>
     </div>
 
+    <!-- 巅峰对决开场 -->
+    <div class="peak-intro" id="peakIntro" hidden data-stage="players">
+      <div class="peak-intro-card">
+        <span class="peak-intro-kicker">PEAK DUEL</span>
+        <div class="peak-intro-players" id="peakIntroPlayers"></div>
+        <div class="peak-intro-title" id="peakIntroTitle">巅峰对决</div>
+      </div>
+    </div>
+
     <!-- 飞牌层 -->
     <div class="fly-layer" id="flyLayer" aria-hidden="true"></div>
 
@@ -2340,6 +2441,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         <button type="button" class="modal-close" id="skillResponseClose" aria-label="关闭">×</button>
         <span class="modal-kicker">破万法 · 上一张技能</span>
         <h2 id="skillResponseTitle">要废除吗？</h2>
+        <p class="skill-response-target" id="skillResponseTarget"></p>
         <p class="skill-response-text" id="skillResponseText"></p>
         <div class="skill-response-art" id="skillResponseArt"></div>
         <div class="skill-modal-buttons">
@@ -2451,8 +2553,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 (function () {
   'use strict';
 
-  const PROTOCOL = 27;
-  const PEER_PREFIX = 'liars-bar-v27-';
+  const PROTOCOL = 31;
+  const PEER_PREFIX = 'liars-bar-v31-';
   const ROOM_LENGTH = 6;
   const IDENTITY_LIST_KEY = 'liars-bar-identity-tokens-v1';
   const IDENTITY_TAB_KEY = 'liars-bar-identity-tab-v1';
@@ -3269,6 +3371,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     6: { perRank: 9, jokers: 3 },
   };
   const ROUND_INTRO_MS = 2400;
+  const AIM_ARM_MS = 220;
+  const AIM_QUIET_MS = 260;
+  const PEAK_PLAYERS_MS = 2200;
+  const PEAK_TITLE_MS = 1600;
+  const PEAK_DUEL_BANNED = new Set(['redirect', 'reverseOrder']);
   const SKILL_REVEAL_MS = 3000;      // 私密展示新抽到的技能卡
   const SKILL_WINDOW_MS = 15000;     // 每回合开局技能询问阶段的最长等待（技能展示/结算期间暂停计时）
   const SKILL_WHEEL_SPIN_MS = 1100;
@@ -3344,7 +3451,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     },
     fake: {
       id: 'fake', name: '赝品取代真货', short: '赝品', mark: '赝', timing: 'play', timingLabel: '出牌时',
-      desc: '只能在自己的出牌回合搭配本次出牌使用，别人看不到你发动。本次出牌被质疑时，先展示原牌，再替换为真牌；本回合别人看到的你的技能卡数量保持不变。',
+      desc: '只能在自己的出牌回合搭配本次出牌使用，别人看不到你发动。本次出牌最多把两张假牌替换为真牌；出三张时至少需要一张原牌为真牌。被质疑时先展示原牌，再替换；本回合别人看到的你的技能卡数量保持不变。',
     },
     devilGuide: {
       id: 'devilGuide', name: '恶魔引导', short: '恶魔引导', mark: '魔', timing: 'play', timingLabel: '出牌时',
@@ -3360,7 +3467,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     },
     redeal: {
       id: 'redeal', name: '重发', short: '重发', mark: '发', timing: 'roundStart', timingLabel: '回合开局',
-      desc: '回合开局发动。所有存活玩家收回当前手牌，重新各发 5 张；本轮口令不变。',
+      desc: '回合开局发动。所有存活玩家收回当前手牌，重新各发 5 张（最终决斗中改为 6 张）；本轮口令不变。',
     },
     drawThree: {
       id: 'drawThree', name: '再来三张', short: '再来三张', mark: '三', timing: 'any', timingLabel: '随时',
@@ -3403,7 +3510,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     },
     frame: {
       id: 'frame', name: '嫁祸', short: '嫁祸', mark: '祸', timing: 'passive', timingLabel: '被动',
-      desc: '被动技。轮到自己开枪时可以选择一名其他存活玩家替你承担这一枪：子弹数量消耗的是你自己的左轮，目标使用你的左轮。被嫁祸的人如果出局，你继承他的左轮。被嫁祸过的人，在下一次嫁祸中不能再次成为目标，再下一次恢复可被选择。',
+      desc: '被动技。轮到自己开枪时可以选择一名其他存活玩家替你承担这一枪：子弹数量消耗的是你自己的左轮，目标使用你的左轮。嫁祸可以连续转嫁，也可以再嫁祸回上一位。被嫁祸的人如果出局，你继承他的左轮。被嫁祸过的人，在下一次嫁祸中不能再次成为目标，再下一次恢复可被选择。',
     },
     doubt: {
       id: 'doubt', name: '你确定要开我', short: '你确定要开我', mark: '？', timing: 'challenged', timingLabel: '被质疑时',
@@ -3431,6 +3538,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     },
   };
   const SKILL_TYPES = Object.keys(SKILL_DEFS);
+  const FINAL_DUEL_BANNED = new Set(['immortal', 'blind', 'doubleShot', 'fake', 'reverseOrder', 'redirect', 'bigPlay', 'silence', 'dare']);
   // 破万法只做小幅加权：相对其他技能约 1.4 倍，不改变其他技能的抽取规则。
   const SKILL_DRAW_WEIGHTS = { negate: 1.4 };
 
@@ -3475,6 +3583,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     phase: 'init',
     mode: 'double',
     aiDifficulty: 'enlightened',   // 当前房间/单机的人机难度：weak / strong / enlightened
+    finalDuel: false,
     players: [],
     playerCount: 4,
     turn: 0,
@@ -3500,6 +3609,10 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     shootTimer: null,      // 电脑座位自动开枪的计时器
     roundIntro: null,      // 新一轮开始时的先手 / 方向展示：{ starterId, direction, roundNo, label }
     roundIntroTimer: null,
+    peakDuel: false,
+    peakIntro: null,
+    peakIntroTimer: null,
+    peakIntroSeq: 0,
     dealAnim: false,
     aiTimer: null,
     // 技能系统
@@ -3515,10 +3628,14 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     lastSkillActivation: null, // 最近一次发动的技能：{ sourcePid, skillType, targetId }
     skillDraft: null,       // 牌来：{ playerId, cards: [8], token }
     skillPeek: null,        // 让我康康的结果：{ viewerId, targetId, kind, cards?, skills? }
+    peekMemory: {},         // 每名玩家私下保存的最近康康结果：{ viewerId: { targetId: { cards?, skills? } } }
     wheel: null,            // 引雷轮盘：{ spinnerId, activatorId, index, total, outcome, rotation, stage, seq }
     bonds: [],              // 同生共死：{ a, b, roundsLeft }
     graveyard: [],          // 技能模式：死亡玩家未使用的技能卡；守墓人可以一次性收走
     lastPlays: {},          // 每人最近一次出牌：{ [playerId]: { cards, claimRank, roundNo } }
+    aiRoundLedger: [],
+    aiInitialHands: {},
+    aiHandChanged: {},
     bannedSkills: [],       // 联机房主开房时禁用、不参与随机抽取的技能牌类型
     lastBorrowTargetId: null, // 嫁祸：上一次被选为目标的人；下一次嫁祸不能再选他
     framedShot: null,       // 嫁祸临时左轮交换：{ originalPid, targetPid }
@@ -3589,12 +3706,16 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   let pendingPlaySkillId = null;   // 赝品/恶魔引导：准备搭配下一次出牌
   let dismissedSkillRevealId = null;
   let dismissedPeekId = null;
+  let peekReview = null;
+  let peekReviewSeq = 0;
   let openingPromptMutedId = null; // 访客点过“不使用”后，等房主确认前先收起本阶段询问
   let draftSelection = new Set();
   let draftRenderedToken = null;
   let wheelRenderedSeq = 0;
   let wheelVisualSeq = 0;
   let aimStage = null;     // 当前显示的枪抵太阳穴等待截图：{ key, shooterId, emptyBefore }
+  let aimArmed = false;
+  let aimArmTimer = null;
   let mobileMode = null;   // 是否是手机尺寸页面（横屏游戏 + 悬浮菜单）
 
   /* ========================================================================
@@ -4127,7 +4248,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   function randomSkillType(exclude = []) {
     const banned = new Set(Array.isArray(state.bannedSkills) ? state.bannedSkills : []);
     const baseAllowed = SKILL_TYPES.filter((t) => !(t === 'gravekeeper' && !graveyardHasCards())
-      && !(t === 'redirect' && state.players.length <= 2));
+      && !(t === 'redirect' && state.players.length <= 2)
+      && !(state.peakDuel && PEAK_DUEL_BANNED.has(t))
+      && !(state.finalDuel && FINAL_DUEL_BANNED.has(t)));
     let allowed = baseAllowed.filter((t) => !banned.has(t));
     // 兜底：若外部输入把可用技能全部禁掉，至少仍保留一份合法抽取池。
     if (!allowed.length) allowed = baseAllowed;
@@ -4138,11 +4261,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   function giveRandomSkills(p, count) {
     p.skills = [];
     p.skillMask = 0;
-    const used = [];
-    while (p.skills.length < count) {
-      const type = randomSkillType(used);
-      used.push(type);
-      p.skills.push(makeSkillCard(type));
+    for (let i = 0; i < count; i += 1) {
+      p.skills.push(makeSkillCard(randomSkillType()));
     }
   }
 
@@ -4167,6 +4287,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const drawn = Array.from({ length: count }, () => ({ id: `c${++cardSeq}`, rank: pick(RANKS), suit: pick(SUITS) }));
     p.hand = (p.hand || []).concat(drawn);
     sortHand(p);
+    markAiHandChanged(p.id);
     return drawn;
   }
 
@@ -4432,6 +4553,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     state.negateWindow = null;
     state.skillDraft = null;
     state.skillPeek = null;
+    peekReview = null;
     state.wheel = null;
     state.skillBanner = null;
     skillNegateResolver = null;
@@ -4699,8 +4821,10 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         <div class="turn-badge"></div>
         <div class="out-stamp">OUT</div>
         <div class="skill-badge" id="skill-badge-${p.id}" title="剩余技能卡"></div>
+        <div class="peek-marks" id="peek-marks-${p.id}"></div>
       </div>
       <div class="nameplate"><strong>${p.name}</strong><span>${displayTag(p)}</span></div>
+      <div class="seat-ready" id="ready-${p.id}" hidden></div>
       <div class="seat-effects" id="effects-${p.id}"></div>
       <div class="seat-hand-row">
         <div class="seat-gun" id="seat-gun-${p.id}"></div>
@@ -4717,8 +4841,10 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         <div class="turn-badge"></div>
         <div class="out-stamp">OUT</div>
         <div class="skill-badge" id="skill-badge-${p.id}" title="剩余技能卡"></div>
+        <div class="peek-marks" id="peek-marks-${p.id}"></div>
       </div>
       <div class="nameplate"><strong>${p.name}</strong><span>${displayTag(p)}</span></div>
+      <div class="seat-ready" id="ready-${p.id}" hidden></div>
       <div class="seat-effects" id="effects-${p.id}"></div>
       <div class="speech" id="speech-${p.id}" hidden></div>
     </div>`;
@@ -4821,7 +4947,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       el.classList.toggle('turn', highlight && p.alive && state.turn === p.id);
       const badge = document.getElementById(`skill-badge-${p.id}`);
       if (badge) {
-        const show = skillsEnabled() && p.alive && p.id !== localSeat();
+        const show = state.phase !== 'prepare' && skillsEnabled() && p.alive && p.id !== localSeat();
         badge.hidden = !show;
         if (show) {
           const count = Number.isFinite(Number(p.skillCount)) ? Number(p.skillCount) : visibleSkillCount(p);
@@ -4851,6 +4977,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       if (!mini) return;
       if (!p.alive) {
         mini.innerHTML = '';
+      } else if (state.phase === 'prepare' || state.phase === 'peakIntro') {
+        mini.innerHTML = '';
       } else if (!p.hand || p.hand.length === 0) {
         mini.innerHTML = '<span class="empty-tag">已安全</span>';
       } else if (p.hand.length > 8) {
@@ -4863,17 +4991,72 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     });
   }
 
+  function syncPeekMarks() {
+    const mine = state.peekMemory && state.peekMemory[localSeat()];
+    state.players.forEach((p) => {
+      const el = document.getElementById(`peek-marks-${p.id}`);
+      if (!el) return;
+      const item = mine && mine[p.id];
+      if (!item) {
+        el.hidden = true;
+        el.innerHTML = '';
+        return;
+      }
+      const buttons = [];
+      if (item.cards) {
+        buttons.push(`<button type="button" class="peek-marker peek-marker-cards" data-peek-review="1" data-peek-target="${p.id}" data-peek-kind="cards" title="再看上次看到的 ${p.name} 手牌" aria-label="再看 ${p.name} 的手牌">牌</button>`);
+      }
+      if (item.skills) {
+        buttons.push(`<button type="button" class="peek-marker peek-marker-skills" data-peek-review="1" data-peek-target="${p.id}" data-peek-kind="skills" title="再看上次看到的 ${p.name} 技能卡" aria-label="再看 ${p.name} 的技能卡">卡</button>`);
+      }
+      el.hidden = !buttons.length;
+      el.innerHTML = buttons.join('');
+    });
+  }
+
+  function syncReadyControls() {
+    const prepare = state.phase === 'prepare';
+    state.players.forEach((p) => {
+      const el = document.getElementById(`ready-${p.id}`);
+      if (!el) return;
+      if (!prepare) {
+        el.hidden = true;
+        el.innerHTML = '';
+        return;
+      }
+      if (p.id === localSeat()) {
+        el.hidden = true;
+        el.innerHTML = '';
+        return;
+      }
+      el.hidden = false;
+      el.innerHTML = `<span class="ready-state${p.ready ? ' is-ready' : ''}">${p.ready ? '已准备' : '未准备'}</span>`;
+    });
+  }
+
   function renderHand() {
     const p = localPlayer();
     if (!p) return;
     const myTurn = isMyTurn();
     dom.hand.classList.toggle('locked', !myTurn);
+    if (state.phase === 'prepare') {
+      const waiting = isGuestOnline() && online.guestPending;
+      dom.hand.innerHTML = `<div class="prepare-hand">
+        <div class="prepare-hand-title">准备阶段 · 所有玩家准备后发牌</div>
+        <button type="button" class="ready-toggle prepare-ready-btn${p.ready ? ' is-ready' : ''}" data-ready-toggle="${p.id}"${waiting ? ' disabled' : ''}>${p.ready ? '取消准备' : '准备'}</button>
+      </div>`;
+      return;
+    }
+    if (state.phase === 'peakIntro') {
+      dom.hand.innerHTML = '<div class="hand-empty">巅峰对决即将开始…</div>';
+      return;
+    }
     if (!p.alive) {
       dom.hand.innerHTML = '<div class="hand-empty">你已出局 · 坐在观战席上等结果</div>';
       return;
     }
     if (!p.hand || p.hand.length === 0) {
-      dom.hand.innerHTML = '<div class="hand-empty">你已打光手牌 · 本轮安全，不再出牌或质疑<br><small>等下一次开枪并重新洗牌后，再拿 5 张新牌</small></div>';
+      dom.hand.innerHTML = `<div class="hand-empty">你已打光手牌 · 本轮安全，不再出牌或质疑<br><small>等下一次开枪并重新洗牌后，再拿 ${state.finalDuel ? 6 : 5} 张新牌</small></div>`;
       return;
     }
     const n = p.hand.length;
@@ -5020,6 +5203,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       text = '牌局结束';
     } else if (state.phase === 'waiting') {
       text = '正在连接房间…';
+    } else if (state.phase === 'prepare') {
+      text = '准备阶段 · 等待所有玩家准备';
     } else if (state.phase === 'cinema') {
       text = '左轮已上膛 · 屏住呼吸';
       danger = true;
@@ -5077,9 +5262,17 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     } else if (cur) {
       text = state.phase === 'ai' ? `${cur.name} 正在想…` : `${cur.name} 正在行动…`;
     }
+    const duelLabels = [];
+    if (state.finalDuel) duelLabels.push('最终决斗');
+    if (state.peakDuel) duelLabels.push('巅峰对决');
+    if (duelLabels.length && state.phase !== 'over') {
+      text = `${duelLabels.join(' · ')}${text ? ` · ${text}` : ''}`;
+    }
     dom.turnText.textContent = text;
     dom.turnPill.classList.toggle('active', active);
     dom.turnPill.classList.toggle('danger', danger);
+    dom.turnPill.classList.toggle('final-duel', !!state.finalDuel && state.phase !== 'over');
+    dom.turnPill.classList.toggle('peak-duel', !!state.peakDuel && !state.finalDuel && state.phase !== 'over');
   }
 
   function renderActions() {
@@ -5098,8 +5291,10 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const hiddenPlayMeta = hiddenPlaySkill ? SKILL_DEFS[hiddenPlaySkill.type] : null;
     const publicPlaySkill = armedSkill && isPublicPlaySkill(armedSkill.type) ? armedSkill : null;
     const publicPlayMeta = publicPlaySkill ? SKILL_DEFS[publicPlaySkill.type] : null;
+    const fakeTooMany = !!hiddenPlaySkill && hiddenPlaySkill.type === 'fake'
+      && selectedCards.filter((c) => !isTrueCard(c, state.currentRank)).length > 2;
     const invalidPlaySkillMix = !!hiddenPlaySkill
-      && (devilSelected || (hiddenPlaySkill.type === 'devilGuide' && n !== 1));
+      && (devilSelected || (hiddenPlaySkill.type === 'devilGuide' && n !== 1) || fakeTooMany);
     const escapeRule = escapeRuleFor(localSeat());
     const invalidEscapeRule = !!escapeRule && n > 0 && n !== 2 && n !== 3;
     const bigPlayArmed = !!publicPlaySkill && publicPlaySkill.type === 'bigPlay';
@@ -5108,7 +5303,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const devilVolley = !!state.devilVolley;
     const lp = lastPlay();
     const finalPhase = state.phase === 'finalDecision' || state.phase === 'finalRemote';
-    const safe = !!(me && me.alive && me.hand && me.hand.length === 0);
+    const safe = !!(me && me.alive && state.phase !== 'prepare' && me.hand && me.hand.length === 0);
     const mustShoot = state.phase === 'mustShoot' ? state.pendingShot : null;
     const localMust = !!mustShoot && mustShoot.shooterId === localSeat();
     const mustShooter = mustShoot ? state.players[mustShoot.shooterId] : null;
@@ -5130,18 +5325,21 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
                 : (devilSelected ? '打出恶魔牌'
                   : (n ? `出 ${n} 张 · 声明 ${state.currentRank}` : '选择手牌')))))))
       : (mustShoot ? (localMust ? (pending ? '等待房主确认…' : '必须开枪') : '等待开枪')
-        : (safe ? '本轮已安全' : (pending && rawTurn ? '等待房主确认…' : '等待其他玩家')));
+        : (state.phase === 'prepare' ? '等待所有人准备'
+          : (safe ? '本轮已安全' : (pending && rawTurn ? '等待房主确认…' : '等待其他玩家'))));
     const challengeStrong = dom.btnChallenge.querySelector('strong');
     if (challengeStrong) {
-      challengeStrong.textContent = safe ? '不再参与质疑'
-        : (mustShoot ? (localMust ? '扣下扳机' : '等待开枪')
-          : (challengeBlocked ? '只能出牌' : (lp ? `质疑 ${state.players[lp.playerId].name}` : '开他！')));
+      challengeStrong.textContent = state.phase === 'prepare' ? '等待准备'
+        : (safe ? '不再参与质疑'
+          : (mustShoot ? (localMust ? '扣下扳机' : '等待开枪')
+            : (challengeBlocked ? '只能出牌' : (lp ? `质疑 ${state.players[lp.playerId].name}` : '开他！'))));
     }
 
     let hint = '';
     if (!me) hint = '';
     else if (state.phase === 'over') hint = '本局结束';
     else if (state.phase === 'waiting') hint = '正在连接房间…';
+    else if (state.phase === 'prepare') hint = '准备阶段：点击下方中央的“准备”按钮；所有玩家准备后才会发牌。';
     else if (state.phase === 'passiveOffer') {
       hint = (state.pendingShot && state.pendingShot.shooterId === localSeat())
         ? '被动技能触发：先看中央卡牌，再选择是否发动以及怎么用。'
@@ -5176,11 +5374,13 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       else if (hiddenPlaySkill && invalidPlaySkillMix) {
         hint = hiddenPlaySkill.type === 'devilGuide'
           ? '恶魔引导只能搭配 1 张手牌使用；请只选一张。'
-          : '赝品取代真货要搭配普通手牌使用；请把恶魔牌和赝品分开。';
+          : (fakeTooMany
+            ? '赝品每手最多替换两张假牌；出三张时至少留一张真牌。'
+            : '赝品取代真货要搭配普通手牌使用；请把恶魔牌和赝品分开。');
       } else if (hiddenPlaySkill) {
         hint = hiddenPlaySkill.type === 'devilGuide'
           ? '已搭配 恶魔引导：选择 1 张牌出牌；被质疑时先展示原牌，再变成恶魔牌。'
-          : '已搭配 赝品取代真货：选择 1–3 张牌出牌；被质疑时先展示原牌，再变成真牌。';
+          : '已搭配 赝品取代真货：选择 1–3 张牌出牌；最多替换两张假牌，出三张时至少留一张真牌。';
       } else if (publicPlaySkill) {
         hint = publicPlaySkill.type === 'bigPlay'
           ? '已搭配「我说我要出4张，你二龙吗」：本次出牌可以超过 3 张。'
@@ -5209,6 +5409,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     let top = '';
     if (!me) top = '';
     else if (state.phase === 'waiting') top = '正在连接房间…';
+    else if (state.phase === 'prepare') top = '准备阶段 · 等待全员准备';
     else if (!me.alive) top = '你已出局 · 观战中';
     else if (mustShoot) {
       top = localMust
@@ -5334,10 +5535,15 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     }, SKILL_CAST_MS);
   }
 
-  function announceSkillCast(sourcePid, skillType) {
+  function announceSkillCast(sourcePid, skillType, captionText = '') {
     if (isGuestOnline()) return;
-    if (isHostOnline()) hostFx({ fx: 'skillCast', sourcePid: Number(sourcePid), skillType: String(skillType) });
-    showSkillCastLocal(sourcePid, skillType);
+    if (isHostOnline()) {
+      hostFx({
+        fx: 'skillCast', sourcePid: Number(sourcePid), skillType: String(skillType),
+        caption: String(captionText || ''),
+      });
+    }
+    showSkillCastLocal(sourcePid, skillType, captionText);
   }
 
   function announcePassiveOffer(sourcePid, skillType, captionText = '') {
@@ -5367,7 +5573,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   function renderSkillDock() {
     if (!dom.skillDock) return;
-    if (!skillsEnabled()) {
+    if (!skillsEnabled() || state.phase === 'prepare') {
       dom.skillDock.hidden = true;
       dom.skillDock.classList.remove('is-multi');
       dom.skillDock.innerHTML = '';
@@ -5460,8 +5666,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   function syncSkillPeek() {
     if (!dom.skillPeekModal) return;
-    const p = state.skillPeek;
-    const mine = !!(p && p.viewerId === localSeat() && dismissedPeekId !== p.id);
+    if (state.skillPeek && peekReview) peekReview = null;
+    const p = state.skillPeek || peekReview;
+    const mine = !!(p && p.viewerId === localSeat() && (p.localReview || dismissedPeekId !== p.id));
     if (!mine) {
       dom.skillPeekModal.hidden = true;
       return;
@@ -5470,6 +5677,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       dom.skillPeekModal.dataset.peekId = String(p.id);
       const target = state.players[p.targetId];
       const targetName = target ? target.name : '目标';
+      const prior = p.localReview ? '上次看到的 ' : '';
       if (p.kind === 'allSkills') {
         const roster = Array.isArray(p.players) ? p.players : [];
         dom.skillPeekKicker.textContent = '让我康康-卡';
@@ -5493,16 +5701,16 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
             : '<p class="peek-empty">没有找到上一次出的牌。</p>');
       } else if (p.kind === 'cards') {
         dom.skillPeekKicker.textContent = '让我康康—牌';
-        dom.skillPeekTitle.textContent = `${targetName} 的手牌`;
+        dom.skillPeekTitle.textContent = `${prior}${targetName} 的手牌`;
         dom.skillPeekContent.innerHTML = p.cards && p.cards.length
           ? `<div class="peek-cards">${p.cards.map((c) => `<div class="${faceClassList(c)} mini" style="--w:56px; --h:80px;">${cardInner(c)}</div>`).join('')}</div>`
-          : '<p class="peek-empty">他当前没有手牌。</p>';
+          : `<p class="peek-empty">${p.localReview ? '上次看到时没有手牌。' : '他当前没有手牌。'}</p>`;
       } else {
         dom.skillPeekKicker.textContent = '让我康康-卡';
-        dom.skillPeekTitle.textContent = `${targetName} 的技能卡`;
+        dom.skillPeekTitle.textContent = `${prior}${targetName} 的技能卡`;
         dom.skillPeekContent.innerHTML = p.skills && p.skills.length
           ? `<div class="peek-skills">${p.skills.map(skillShowcaseHTML).join('')}</div>`
-          : '<p class="peek-empty">他没有剩余技能卡。</p>';
+          : `<p class="peek-empty">${p.localReview ? '上次看到时没有剩余技能卡。' : '他没有剩余技能卡。'}</p>`;
       }
     }
     dom.skillPeekModal.hidden = false;
@@ -5546,6 +5754,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const passed = !!(w && Array.isArray(w.passed) && w.passed.map(Number).includes(localSeat()));
     if (!info) {
       dom.skillResponseTitle.textContent = '上一张技能';
+      if (dom.skillResponseTarget) dom.skillResponseTarget.textContent = '';
       dom.skillResponseText.textContent = '现在还没有技能发动。';
       dom.btnSkillResponseUse.hidden = true;
       dom.btnSkillResponseUse.disabled = true;
@@ -5558,7 +5767,14 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const source = state.players[info.sourcePid];
     const meta = SKILL_DEFS[info.skillType] || { name: '技能' };
     const target = info.targetId != null ? state.players[info.targetId] : null;
-    const line = `${source ? source.name : '对手'} 发动了「${meta.name}」${target ? `（目标：${target.name}）` : ''}`;
+    const line = target
+      ? `${source ? source.name : '对手'} 对 ${target.name} 发动了「${meta.name}」`
+      : `${source ? source.name : '对手'} 发动了「${meta.name}」`;
+    if (dom.skillResponseTarget) {
+      dom.skillResponseTarget.textContent = target
+        ? `发动人：${source ? source.name : '对手'} · 目标：${target.name}`
+        : `发动人：${source ? source.name : '对手'} · 目标：无`;
+    }
     dom.skillResponseArt.innerHTML = skillCardHTML({ id: 'negate-prompt', type: 'negate' }, { button: false, big: true });
     dom.btnSkillResponseUse.hidden = !(info.pending && eligible);
     dom.btnSkillResponseUse.disabled = !(info.pending && eligible);
@@ -6018,7 +6234,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       } else if (meta.target === 'other' && meta.id !== 'swapGun') {
         dom.skillConfirmHint.textContent = '先选择目标；发动后会等待破万法决定，被废除时卡牌同样消耗。';
       } else if (meta.id === 'redeal') {
-        dom.skillConfirmHint.textContent = '所有存活玩家收回当前手牌，重新各发 5 张；本轮口令不变。';
+        const handSize = state.finalDuel ? 6 : 5;
+        dom.skillConfirmHint.textContent = `所有存活玩家收回当前手牌，重新各发 ${handSize} 张；本轮口令不变。`;
       } else if (meta.id === 'drawThree') {
         dom.skillConfirmHint.textContent = '所有存活玩家各抽 3 张 A/K/Q；已经打光手牌的人也会重新拿到牌并回到牌局。';
       } else if (meta.id === 'escape') {
@@ -6209,6 +6426,56 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (!resolveDraftIds(localSeat(), [...draftSelection])) toast('选牌已经失效，请重新选择。', 'warn', true);
   }
 
+  function onPeekReviewClick(e) {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-peek-review]') : null;
+    if (!btn || state.skillPeek) return;
+    const targetId = Number(btn.dataset.peekTarget);
+    const kind = String(btn.dataset.peekKind || '');
+    const mine = state.peekMemory && state.peekMemory[localSeat()];
+    const item = mine && mine[targetId] && mine[targetId][kind];
+    if (!item) return;
+    e.preventDefault();
+    e.stopPropagation();
+    Sound.unlock();
+    Sound.play('click');
+    peekReview = {
+      id: `review-${++peekReviewSeq}`,
+      viewerId: localSeat(),
+      targetId,
+      kind,
+      cards: Array.isArray(item.cards) ? item.cards.map((c) => ({ ...c })) : [],
+      skills: Array.isArray(item.skills) ? item.skills.map((s) => ({ ...s })) : [],
+      players: [],
+      localReview: true,
+    };
+    renderAll();
+  }
+
+  function onReadyToggleClick(e) {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-ready-toggle]') : null;
+    if (!btn || btn.disabled || state.phase !== 'prepare') return;
+    e.preventDefault();
+    e.stopPropagation();
+    const pid = Number(btn.dataset.readyToggle);
+    if (pid !== localSeat()) return;
+    const p = state.players[pid];
+    if (!p) return;
+    Sound.unlock();
+    Sound.play('click');
+    if (isGuestOnline()) {
+      if (online.guestPending) return;
+      const next = !p.ready;
+      p.ready = next;
+      renderAll();
+      if (!sendGuestAction('ready', { ready: next })) {
+        p.ready = !next;
+        renderAll();
+      }
+      return;
+    }
+    togglePlayerReady(pid, !p.ready);
+  }
+
   function onSkillDockClick(event) {
     const btn = event.target.closest('[data-skill-id]');
     if (!btn) return;
@@ -6342,7 +6609,10 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
             if (!state.negateWindow || state.negateWindow.id !== id) return;
             if (controllerOf(aiId) !== 'ai') return;
             if (!eligible(aiId)) { scheduleAi(); return; }
-            if (Math.random() < 0.68) {
+            const useNegate = state.aiDifficulty === 'enlightened'
+              ? aiNegateDecision(aiId, state.negateWindow)
+              : Math.random() < 0.68;
+            if (useNegate) {
               skillNegateResolver(aiId);
             } else {
               skillNegatePassHandler(aiId);
@@ -6464,7 +6734,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       tone: 'skill',
     };
     Sound.play('skill');
-    announceSkillCast(pid, skill.type);
+    announceSkillCast(
+      pid,
+      skill.type,
+      target ? `${p.name} 对 ${target.name} 使用了「${meta.name}」` : ''
+    );
     renderAll();
     const stale = () => epoch !== state.epoch || gameId !== state.gameId
       || !state.skillTask || state.skillTask.id !== taskId;
@@ -6546,7 +6820,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       }
       case 'redeal':
         reshuffleAndDeal();
-        setSkillBanner(`${p.name} 发动了「重发」 · 所有人重新发 5 张牌`, 'skill');
+        setSkillBanner(`${p.name} 发动了「重发」 · 所有人重新发 ${state.finalDuel ? 6 : 5} 张牌`, 'skill');
         break;
       case 'drawThree': {
         state.players.forEach((q) => { if (q.alive) drawRandomFaces(q, 3); });
@@ -6636,6 +6910,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     tgt.hand = (tgt.hand || []).filter((c) => c && !tgtIdSet.has(String(c.id))).concat(srcCards);
     sortHand(src);
     sortHand(tgt);
+    markAiHandChanged(src.id);
+    markAiHandChanged(tgt.id);
     setSkillBanner(`${src.name} 与 ${tgt.name} 交换了 ${srcCards.length} 张牌`, 'skill');
     return true;
   }
@@ -6652,6 +6928,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (before + cards.length > 5) return 0;
     cards.forEach((c) => { c.rank = state.currentRank; });
     sortHand(p);
+    markAiHandChanged(p.id);
     const after = before + cards.length;
     gun.empty = after;
     // 用发射机会交换时不实际开枪：把左轮进度同步到消耗后的弹膛，并保证剩余弹膛里仍有一颗实弹。
@@ -6759,10 +7036,18 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (picked.length) {
       p.hand = (p.hand || []).concat(picked);
       sortHand(p);
+      markAiHandChanged(p.id);
     }
     if (state.skillTask) state.skillTask.kind = 'resolving';
     renderAll();
     await sleep(420);
+  }
+
+  function rememberPeek(viewerId, targetId, kind, data) {
+    if (!state.peekMemory || typeof state.peekMemory !== 'object') state.peekMemory = {};
+    const viewer = state.peekMemory[Number(viewerId)] || (state.peekMemory[Number(viewerId)] = {});
+    const target = viewer[Number(targetId)] || (viewer[Number(targetId)] = {});
+    target[kind] = { ...data, roundNo: state.stats.rounds };
   }
 
   async function runPeek(pid, targetId, skillType, taskId, epoch, gameId) {
@@ -6783,6 +7068,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         cards: [],
         skills: [],
       };
+      state.skillPeek.players.forEach((q) => {
+        rememberPeek(pid, q.id, 'skills', { skills: q.skills.map((s) => ({ ...s })) });
+      });
     } else if (skillType === 'regret') {
       const lp = lastPlayFor(targetId);
       if (!lp) {
@@ -6814,7 +7102,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         skills: (target.skills || []).map((s) => ({ ...s })),
         players: [],
       };
+      if (skillType === 'peekCards') {
+        rememberPeek(pid, Number(targetId), 'cards', { cards: target.hand.map((c) => ({ ...c })) });
+      }
     }
+    peekReview = null;
     if (state.skillTask) state.skillTask.kind = 'peek';
     renderAll();
     const hold = controllerOf(pid) === 'ai'
@@ -6856,6 +7148,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   function renderAll() {
     renderRank();
     renderSeats();
+    syncPeekMarks();
+    syncReadyControls();
     renderHand();
     renderPile();
     renderCounter();
@@ -6869,6 +7163,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     syncFrameChoices();
     syncAllShootChoices();
     syncRoundIntro();
+    syncPeakIntro();
     renderModeUI();
     renderSkillBanner();
     renderSkillDock();
@@ -6880,7 +7175,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     syncOpeningPrompt();
     syncWheel();
     const hideHud = state.phase === 'mustShoot' || state.phase === 'passiveOffer' || state.phase === 'cinema'
-      || state.phase === 'reveal' || state.phase === 'over';
+      || state.phase === 'reveal' || state.phase === 'peakIntro' || state.phase === 'over';
     document.body.classList.toggle('mobile-hud-hidden', hideHud);
     if (hideHud && dom.mobileHudPanel) {
       dom.mobileHudPanel.hidden = true;
@@ -7044,6 +7339,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   function aiBluffRate(p) {
     if (!p) return 0.5;
+    if (state.aiDifficulty === 'enlightened') {
+      const seenLies = Number(p.observedLies) || 0;
+      const seenTruths = Number(p.observedTruths) || 0;
+      if (seenLies + seenTruths > 0) return (seenLies + 0.75) / (seenLies + seenTruths + 1.5);
+    }
     const lies = Number(p.lies) || 0;
     const truths = Number(p.truths) || 0;
     return (lies + 0.75) / (lies + truths + 1.5);
@@ -7057,6 +7357,48 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   function aiChallengeStats(p) {
     const calls = (Number(p && p.goodCalls) || 0) + (Number(p && p.falseCalls) || 0);
     return { calls, accuracy: calls > 0 ? (Number(p.goodCalls) || 0) / calls : 0 };
+  }
+
+  function aiPassRate(p) {
+    const passes = Number(p && p.challengePasses) || 0;
+    const calls = (Number(p && p.goodCalls) || 0) + (Number(p && p.falseCalls) || 0);
+    return (passes + 0.5) / (passes + calls + 1);
+  }
+
+  function aiDangerSkillCount(p) {
+    return (p && Array.isArray(p.skills) ? p.skills : [])
+      .filter((s) => s && ['immortal', 'blind', 'fake'].includes(s.type)).length;
+  }
+
+  function aiNegateDecision(aiId, w) {
+    if (!w) return false;
+    const ai = state.players[aiId];
+    if (!ai) return false;
+    const source = state.players[w.sourcePid];
+    const target = w.targetId == null ? null : state.players[Number(w.targetId)];
+    const type = String(w.sourceSkill || '');
+    const selfTarget = Number(w.targetId) === Number(aiId);
+    const sourceDanger = aiDangerSkillCount(source);
+    const targetDanger = aiDangerSkillCount(target);
+    const globalDanger = state.players.filter((p) => p && p.id !== Number(aiId) && aiDangerSkillCount(p) > 0).length;
+    let p = 0.08;
+    if (selfTarget) p = 0.55;
+    if (type === 'bond' && selfTarget) p = 0.84;
+    if (type === 'swapGun' && selfTarget) p = 0.78;
+    if (type === 'regret' && selfTarget) p = 0.64;
+    if (type === 'peekCards' && selfTarget) p = 0.58;
+    if (type === 'copy' && selfTarget) p = 0.55;
+    if (type === 'swap' && selfTarget) p = 0.62;
+    if (type === 'immortal' && w.sourcePid !== aiId) p = 0.76;
+    if (type === 'blind' && w.sourcePid !== aiId) p = 0.88;
+    if (type === 'fake') p = 0.62;
+    if (type === 'peekSkills') p = 0.34;
+    const copyThreat = type === 'copy' && targetDanger > 0;
+    if (copyThreat && !selfTarget) p = Math.max(p, 0.68);
+    if (sourceDanger > 0 && !selfTarget && !['immortal', 'blind', 'fake', 'peekSkills'].includes(type)) p += 0.06;
+    if (globalDanger > 0 && !selfTarget && !['immortal', 'blind', 'fake', 'copy', 'peekSkills'].includes(type)) p *= 0.65;
+    if (!selfTarget && !copyThreat && !['immortal', 'blind', 'fake', 'peekSkills'].includes(type)) p *= 0.42;
+    return Math.random() < clamp(p, 0.04, 0.94);
   }
 
   function aiChoosePlayBase(ai) {
@@ -7081,7 +7423,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         return good.concat(junk).slice(0, 4);
       }
     }
-    if (ai.blind) {
+    if (ai.blind && aiLevel() !== 'enlightened') {
       const count = Math.min(handSize, 1 + randInt(3));
       let picked = shuffle(hand).slice(0, count);
       const devil = picked.find(isDevilCard);
@@ -7139,43 +7481,145 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   function aiChoosePlay(ai) {
     const cards = aiChoosePlayBase(ai);
-    if (aiLevel() === 'weak' || !cards.length || ai.blind) return cards;
-    return aiAdjustPlayForLevel(ai, cards);
+    const level = aiLevel();
+    if (level === 'weak' || !cards.length || (ai.blind && level !== 'enlightened')) return cards;
+    const adjusted = aiAdjustPlayForLevel(ai, cards);
+    if (level !== 'enlightened') return adjusted;
+    return aiChoosePurePlay(ai, adjusted);
+  }
+
+  function aiNextChallengePressure(p) {
+    if (!p) return 0.5;
+    const calls = (Number(p.goodCalls) || 0) + (Number(p.falseCalls) || 0);
+    const passes = Number(p.challengePasses) || 0;
+    const total = calls + passes;
+    const rate = total > 0 ? calls / total : 0.5;
+    const accuracy = calls > 0 ? (Number(p.goodCalls) || 0) / calls : 0.5;
+    return clamp(rate * 0.72 + accuracy * 0.28, 0.05, 0.95);
+  }
+
+  function aiNextChallengeProbability(ai, next) {
+    if (!next) return 0.5;
+    const hand = Array.isArray(next.hand) ? next.hand : [];
+    const initial = state.aiInitialHands && state.aiInitialHands[next.id];
+    let falseShare = 0.5;
+    if (hand.length && Array.isArray(initial) && initial.length
+      && !(state.aiHandChanged && state.aiHandChanged[next.id])) {
+      const trueInitial = initial.filter((c) => isTrueCard(c, state.currentRank)).length;
+      falseShare = 1 - trueInitial / initial.length;
+    }
+    return clamp(0.06 + falseShare * 0.68 + aiNextChallengePressure(next) * 0.26, 0.03, 0.97);
+  }
+
+  function aiChoosePurePlay(ai, cards) {
+    if (!cards || !cards.length || !ai || cards.some(isDevilCard)) return cards || [];
+    const hand = Array.isArray(ai.hand) ? ai.hand : cards;
+    const truePool = hand.filter((c) => c && isTrueCard(c, state.currentRank));
+    const falsePool = hand.filter((c) => c && !isTrueCard(c, state.currentRank) && !isDevilCard(c));
+    const next = state.players[nextActiveAfter(ai.id)];
+    const challenge = aiNextChallengeProbability(ai, next);
+    const ownFalseShare = falsePool.length / Math.max(1, hand.length);
+    const bluffChance = clamp(1 - challenge + ownFalseShare * 0.08, 0.03, 0.97);
+    let useFalse = false;
+    if (!truePool.length) useFalse = true;
+    else if (falsePool.length) {
+      if (challenge <= 0.36) useFalse = true;
+      else if (challenge >= 0.72) useFalse = false;
+      else useFalse = Math.random() < bluffChance;
+    }
+    let pool = useFalse ? falsePool : truePool;
+    if (!pool.length) pool = useFalse ? truePool : falsePool;
+    if (!pool.length) return cards.slice(0, 1);
+    const escape = !!escapeRuleFor(ai.id);
+    let chosen = pool.slice(0, Math.min(2, pool.length));
+    if (escape && chosen.length < 2) {
+      const other = (pool === truePool ? falsePool : truePool)
+        .filter((c) => !chosen.some((x) => x.id === c.id));
+      while (chosen.length < 2 && other.length) chosen.push(other.shift());
+    }
+    if (!escape && chosen.length === 2 && (!useFalse || challenge > 0.65) && Math.random() < 0.18) {
+      chosen = chosen.slice(0, 1);
+    }
+    return chosen.length ? chosen : cards.slice(0, 1);
   }
 
   function aiAdjustPlayForLevel(ai, cards) {
-    if (!cards.length || ai.blind || cards.length > 3 || escapeRuleFor(ai.id)
-      || cards.some(isDevilCard)) return cards;
     const level = aiLevel();
-    if (level === 'weak') return cards;
+    if (level === 'weak' || !cards.length || (ai.blind && level !== 'enlightened')
+      || cards.length > 3 || escapeRuleFor(ai.id) || cards.some(isDevilCard)) return cards;
     const trueCards = cards.filter((c) => isTrueCard(c, state.currentRank));
     const falseCount = cards.length - trueCards.length;
-    if (!falseCount) return cards;
-    let reduceBluff = false;
     const remaining = aiRemainingHelpful(ai, state.currentRank, level);
     if (level === 'strong') {
-      reduceBluff = remaining < cards.length + 1;
-    } else {
-      const next = state.players[nextActiveAfter(ai.id)];
-      const stats = aiChallengeStats(next);
-      const dangerous = stats.calls >= 1
-        && (stats.accuracy >= 0.55 || (stats.calls >= 2 && stats.accuracy >= 0.45));
-      reduceBluff = dangerous || remaining < cards.length + 1;
+      if (!falseCount || remaining >= cards.length + 1) return cards;
+      return trueCards.length ? trueCards : cards.slice(0, 1);
     }
-    if (!reduceBluff) return cards;
-    return trueCards.length ? trueCards : cards.slice(0, 1);
+    const next = state.players[nextActiveAfter(ai.id)];
+    const stats = aiChallengeStats(next);
+    const passRate = aiPassRate(next);
+    const dangerous = (stats.calls >= 1
+      && (stats.accuracy >= 0.55 || (stats.calls >= 2 && stats.accuracy >= 0.45) || passRate < 0.42))
+      || remaining < cards.length + 1;
+    if (falseCount) {
+      if (!dangerous) return cards;
+      return trueCards.length ? trueCards : cards.slice(0, 1);
+    }
+    if (next && passRate >= 0.64 && !dangerous) {
+      const junk = (ai.hand || []).filter((c) => c && !isDevilCard(c)
+        && !isTrueCard(c, state.currentRank) && !cards.some((x) => x.id === c.id));
+      if (junk.length) {
+        if (cards.length < 3 && Math.random() < 0.65) return cards.concat(junk.slice(0, 1));
+        if (cards.length === 3 && Math.random() < 0.35) return cards.slice(0, 2).concat(junk[0]);
+      }
+    }
+    return cards;
+  }
+
+  function aiInitialClaimChance(last, claimRank, needed) {
+    if (aiLevel() !== 'enlightened' || !last) return null;
+    const initial = state.aiInitialHands && state.aiInitialHands[last.id];
+    if (!Array.isArray(initial) || !initial.length) return null;
+    if (state.aiHandChanged && state.aiHandChanged[last.id]) return null;
+    const handBefore = (Array.isArray(last.hand) ? last.hand.length : 0) + needed;
+    if (handBefore <= 0 || handBefore > initial.length) return null;
+    const trueInitial = initial.filter((c) => isTrueCard(c, claimRank)).length;
+    return {
+      pCan: aiHypergeomAtLeast(initial.length, trueInitial, handBefore, needed),
+      maxTrue: trueInitial,
+    };
+  }
+
+  function aiReadCurrentClaim(ai, last, claimRank, needed) {
+    const known = aiInitialClaimChance(last, claimRank, needed);
+    if (known) {
+      return { known: true, pFalse: 1 - known.pCan, impossible: known.maxTrue < needed };
+    }
+    const remaining = aiRemainingHelpful(ai, claimRank, 'enlightened');
+    if (remaining < needed) return { known: false, pFalse: 1, impossible: true };
+    const unknown = aiUnknownTotal(ai, 'enlightened');
+    const helpful = Math.min(remaining, unknown);
+    const handBefore = Math.min(unknown, (last.hand || []).length + needed);
+    const pCan = aiHypergeomAtLeast(unknown, helpful, handBefore, needed);
+    return { known: false, pFalse: 1 - pCan, impossible: false };
+  }
+
+  function aiReadHabitFalse(p, needed) {
+    let h = aiBluffRate(p);
+    const avg = aiClaimAverage(p);
+    if (avg != null) h += clamp((needed - avg) * 0.055, -0.10, 0.14);
+    return clamp(h, 0.04, 0.96);
   }
 
   function aiDecideChallenge(ai, play, isFinal) {
     if (!play) return false;
     const needed = play.cards.length;
     const last = state.players[play.playerId];
-    if (ai.blind) {
+    const level = aiLevel();
+    if (ai.blind && level !== 'enlightened') {
       const pBlind = 0.2 + 0.08 * Math.min(3, last.lies) - 0.035 * Math.min(3, last.truths)
         + 0.08 * (needed - 1) + (isFinal ? 0.3 : 0);
       return Math.random() < clamp(pBlind, 0.04, 0.86);
     }
-    const level = aiLevel();
     if (level === 'strong') {
       const remaining = aiRemainingHelpful(ai, play.claimRank, 'strong');
       if (remaining < needed) return true;
@@ -7191,15 +7635,12 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       return Math.random() < clamp(p, 0.04, 0.96);
     }
     if (level === 'enlightened') {
-      const remaining = aiRemainingHelpful(ai, play.claimRank, 'enlightened');
-      if (remaining < needed) return true;
-      const unknown = aiUnknownTotal(ai, 'enlightened');
-      const helpful = Math.min(remaining, unknown);
-      const originalHand = Math.min(unknown, (last.hand || []).length + needed);
-      const pCan = aiHypergeomAtLeast(unknown, helpful, originalHand, needed);
-      let pFalse = 1 - pCan * (1 - aiBluffRate(last));
-      const avgClaim = aiClaimAverage(last);
-      if (avgClaim != null) pFalse += clamp((needed - avgClaim) * 0.045, -0.08, 0.12);
+      const read = aiReadCurrentClaim(ai, last, play.claimRank, needed);
+      if (!read.known && read.impossible) return true;
+      const habit = aiReadHabitFalse(last, needed);
+      const cardWeight = read.known ? 0.62 : 0.54;
+      let pFalse = read.pFalse * cardWeight + habit * (1 - cardWeight);
+      if (read.known && read.impossible) pFalse = Math.max(pFalse, 0.96);
       const empty = Number(state.guns[ai.id] && state.guns[ai.id].empty) || 0;
       pFalse -= (empty / 5) * 0.12;
       if (isFinal) pFalse += 0.18;
@@ -7291,7 +7732,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   function aiSwapPlan(pid) {
     const ai = state.players[pid];
-    if (!ai || !ai.alive || ai.blind) return null;
+    if (!ai || !ai.alive || (ai.blind && aiLevel() !== 'enlightened')) return null;
     const targets = state.players.filter((q) => q.alive && q.id !== pid && (q.hand || []).length > 0);
     if (!targets.length) return null;
     const bad = (ai.hand || []).filter((c) => c && !isTrueCard(c, state.currentRank));
@@ -7306,7 +7747,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   function aiLoanPlan(pid) {
     const ai = state.players[pid];
-    if (!ai || !ai.alive || ai.blind) return null;
+    if (!ai || !ai.alive || (ai.blind && aiLevel() !== 'enlightened')) return null;
     const budget = loanShotBudget(pid);
     if (budget < 1) return null;
     const falseCards = (ai.hand || []).filter(loanCardEligible);
@@ -7379,12 +7820,12 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
 
   function aiChooseHiddenPlaySkill(ai, cards) {
     if (!skillsEnabled() || !ai || !Array.isArray(ai.skills) || !cards || !cards.length) return null;
-    if (ai.blind) return null;
+    if (ai.blind && aiLevel() !== 'enlightened') return null;
     if (cards.some(isDevilCard)) return null;
     const lies = cards.some((c) => !isTrueCard(c, state.currentRank));
     if (!lies) return null;
     const fake = ai.skills.find((s) => s.type === 'fake');
-    if (fake) return fake;
+    if (fake && hiddenPlaySkillUsable(ai, cards, fake)) return fake;
     if (cards.length === 1) {
       const dg = ai.skills.find((s) => s.type === 'devilGuide');
       if (dg) return dg;
@@ -7395,8 +7836,23 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   /* ========================================================================
      开枪过场
      ======================================================================== */
+  function disarmAim(delay = AIM_QUIET_MS) {
+    aimArmed = false;
+    if (aimArmTimer) clearTimeout(aimArmTimer);
+    aimArmTimer = setTimeout(() => {
+      aimArmTimer = null;
+      aimArmed = !!(state.phase === 'mustShoot' && state.pendingShot
+        && state.pendingShot.shooterId === localSeat());
+    }, delay);
+  }
+
   function closeCinemaImmediate() {
     aimStage = null;
+    aimArmed = false;
+    if (aimArmTimer) {
+      clearTimeout(aimArmTimer);
+      aimArmTimer = null;
+    }
     dom.cinema.hidden = true;
     dom.cinema.className = 'cinema';
     dom.cineScene.className = 'cine-scene';
@@ -7999,7 +8455,102 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   }
 
   // 普通开枪 / 恶魔连枪 / 借命到期共用：结算当前回合并进入下一轮。
+  function processAiRoundLedger() {
+    const ledger = Array.isArray(state.aiRoundLedger) ? state.aiRoundLedger : [];
+    if (!ledger.length) return;
+    ledger.forEach((item) => {
+      if (!item) return;
+      const p = state.players[Number(item.playerId)];
+      if (!p || !Array.isArray(item.cards) || !item.cards.length) return;
+      const truth = item.cards.every((c) => isTrueCard(c, item.claimRank));
+      p.observedPlays = (Number(p.observedPlays) || 0) + 1;
+      p.observedCards = (Number(p.observedCards) || 0) + item.cards.length;
+      if (truth) p.observedTruths = (Number(p.observedTruths) || 0) + 1;
+      else p.observedLies = (Number(p.observedLies) || 0) + 1;
+    });
+    state.aiRoundLedger = [];
+  }
+
+  function finishPeakDuelIntro(info) {
+    if (!info || state.phase !== 'peakIntro' || !state.peakIntro || state.peakIntro.id !== info.id) return;
+    state.peakIntro = null;
+    state.peakIntroTimer = null;
+    maybeEnterFinalDuel();
+    reshuffleAndDeal();
+    advanceRank();
+    const alive = state.players.filter((p) => p && p.alive);
+    let starter = info.nextAfterId == null ? null : nextActiveAfter(info.nextAfterId);
+    if (starter == null) starter = alive.length ? alive[0].id : null;
+    if (starter == null) return;
+    beginRound(starter, state.finalDuel ? '最终决斗' : '巅峰对决');
+  }
+
+  function startPeakDuelIntroIfNeeded(nextAfterId) {
+    if (state.peakDuel || state.playerCount < 3) return false;
+    const alive = state.players.filter((p) => p && p.alive);
+    if (alive.length !== 2) return false;
+    state.peakDuel = true;
+    state.pile = [];
+    state.discard = [];
+    state.reveal = null;
+    state.selected.clear();
+    state.players.forEach((p) => {
+      if (!p) return;
+      p.hand = [];
+      p.skills = (p.skills || []).filter((s) => s && !PEAK_DUEL_BANNED.has(s.type));
+    });
+    state.graveyard = (Array.isArray(state.graveyard) ? state.graveyard : [])
+      .filter((s) => s && !PEAK_DUEL_BANNED.has(s.type));
+    const id = ++state.peakIntroSeq;
+    state.peakIntro = {
+      id,
+      playerIds: alive.map((p) => p.id),
+      shots: alive.map((p) => chambersLeft(p.id)),
+      stage: 'players',
+      nextAfterId,
+    };
+    state.phase = 'peakIntro';
+    renderAll();
+    const epoch = state.epoch;
+    const gameId = state.gameId;
+    state.peakIntroTimer = setTimeout(() => {
+      state.peakIntroTimer = null;
+      if (epoch !== state.epoch || gameId !== state.gameId) return;
+      if (state.phase !== 'peakIntro' || !state.peakIntro || state.peakIntro.id !== id) return;
+      state.peakIntro.stage = 'title';
+      renderAll();
+      state.peakIntroTimer = setTimeout(() => {
+        state.peakIntroTimer = null;
+        if (epoch !== state.epoch || gameId !== state.gameId) return;
+        if (state.phase !== 'peakIntro' || !state.peakIntro || state.peakIntro.id !== id) return;
+        finishPeakDuelIntro(state.peakIntro);
+      }, PEAK_TITLE_MS);
+    }, PEAK_PLAYERS_MS);
+    return true;
+  }
+
+  function maybeEnterFinalDuel() {
+    if (state.finalDuel) return true;
+    const alive = state.players.filter((p) => p && p.alive);
+    if (alive.length !== 2 || !alive.every((p) => chambersLeft(p.id) === 1)) return false;
+    state.finalDuel = true;
+    state.initialSkillDrawDone = false;
+    state.doubleShotRound = false;
+    state.graveyard = (Array.isArray(state.graveyard) ? state.graveyard : [])
+      .filter((s) => s && !FINAL_DUEL_BANNED.has(s.type));
+    state.players.forEach((p) => {
+      if (!p) return;
+      p.blind = false;
+      p.immortalCharges = 0;
+      p.immortalUntilRound = null;
+      p.skills = [];
+      p.skillMask = 0;
+    });
+    return true;
+  }
+
   function finalizeRound(nextAfterId) {
+    processAiRoundLedger();
     clearTimeout(state.aiTimer);
     state.aiTimer = null;
     clearTimeout(state.shootTimer);
@@ -8034,6 +8585,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       return;
     }
     endRoundEffects();
+    if (startPeakDuelIntroIfNeeded(nextAfterId)) return;
+    maybeEnterFinalDuel();
     reshuffleAndDeal();
     advanceRank();
     let starter = nextAfterId == null ? null : nextActiveAfter(nextAfterId);
@@ -8058,6 +8611,19 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     }, delay);
   }
 
+  function aiDeferChallenge(ai, lp, preview) {
+    if (aiLevel() !== 'enlightened' || !lp || !preview || !preview.length || !ai) return false;
+    const hand = Array.isArray(ai.hand) ? ai.hand : [];
+    const trueCount = hand.filter((c) => c && isTrueCard(c, state.currentRank)).length;
+    let chance = 0.20 + Math.min(0.18, trueCount * 0.055);
+    if (hand.length >= 5) chance += 0.06;
+    if (lp.cards.length >= 3) chance -= 0.08;
+    if (state.pile.length <= 1) chance += 0.04;
+    const remaining = aiRemainingHelpful(ai, lp.claimRank, 'enlightened');
+    if (remaining < lp.cards.length) chance *= 0.35;
+    return Math.random() < clamp(chance, 0.08, 0.52);
+  }
+
   function aiTakeTurn(pid) {
     const ai = state.players[pid];
     if (!ai || !ai.alive || controllerOf(pid) !== 'ai' || state.finalPending) return;
@@ -8071,14 +8637,21 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     }
 
     const passSkill = (ai.skills || []).find((s) => s && s.type === 'passTurn');
-    if (passSkill && state.pile.length && !ai.blind
+    if (passSkill && state.pile.length && (!ai.blind || aiLevel() === 'enlightened')
       && !(ai.hand || []).some((c) => isTrueCard(c, state.currentRank))) {
       performSkillActivation(pid, passSkill, {});
       return;
     }
 
     const lp = lastPlay();
-    if (lp && !isChallengeBlocked(pid) && aiDecideChallenge(ai, lp, false)) {
+    const level = aiLevel();
+    let cards = null;
+    let challenge = !!(lp && !isChallengeBlocked(pid) && aiDecideChallenge(ai, lp, false));
+    if (level === 'enlightened' && lp && !isChallengeBlocked(pid)) {
+      cards = aiChoosePlay(ai);
+      if (challenge && aiDeferChallenge(ai, lp, cards)) challenge = false;
+    }
+    if (challenge) {
       Sound.play('challenge');
       say(pid, aiChallengeLine());
       toast(`${ai.name} 质疑 ${state.players[lp.playerId].name}！`, 'warn');
@@ -8088,7 +8661,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       return;
     }
 
-    const cards = aiChoosePlay(ai);
+    if (!cards) cards = aiChoosePlay(ai);
     if (!cards.length) {
       if (lp && !isChallengeBlocked(pid)) {
         Sound.play('challenge');
@@ -8126,6 +8699,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (!Array.isArray(p.skills) || !p.skills.some((s) => s.id === skill.id)) return false;
     if (!cards || !cards.length || cards.some(isDevilCard)) return false;
     if (skill.type === 'devilGuide' && cards.length !== 1) return false;
+    if (skill.type === 'fake' && cards.filter((c) => !isTrueCard(c, state.currentRank)).length > 2) return false;
     return true;
   }
 
@@ -8158,10 +8732,19 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       Sound.play('skill');
     }
     if (ruleNow) state.escapeRule = null;
+    if (lastPlay() && !isChallengeBlocked(pid)) {
+      p.challengePasses = (Number(p.challengePasses) || 0) + 1;
+    }
     p.claimCount = (Number(p.claimCount) || 0) + 1;
     p.claimCards = (Number(p.claimCards) || 0) + cards.length;
     p.hand = p.hand.filter((c) => !ids.has(c.id));
     const claimRank = state.currentRank;
+    if (!Array.isArray(state.aiRoundLedger)) state.aiRoundLedger = [];
+    state.aiRoundLedger.push({
+      playerId: Number(pid),
+      cards: cards.map((c) => ({ ...c })),
+      claimRank,
+    });
     state.pile.push({ playerId: pid, cards, claimRank, hiddenSkill });
     recordLastPlay(pid, cards, claimRank);
     state.reveal = null;
@@ -8430,21 +9013,37 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     }, ROUND_INTRO_MS);
   }
 
-  // 开枪之后重新洗牌：按本局人数的牌池全部收回重洗，所有存活玩家重新发 5 张
+  function snapshotAiInitialHands() {
+    state.aiInitialHands = {};
+    state.aiHandChanged = {};
+    state.players.forEach((p) => {
+      if (!p || !p.alive) return;
+      state.aiInitialHands[p.id] = (p.hand || []).map((c) => ({ ...c }));
+      state.aiHandChanged[p.id] = false;
+    });
+  }
+
+  function markAiHandChanged(pid) {
+    if (!state.aiHandChanged || typeof state.aiHandChanged !== 'object') state.aiHandChanged = {};
+    state.aiHandChanged[Number(pid)] = true;
+  }
+
   function reshuffleAndDeal() {
     const deck = shuffle(buildDeck(state.playerCount));
+    const handSize = state.finalDuel ? 6 : 5;
     state.pile = [];
     state.discard = [];
     state.reveal = null;
     state.selected.clear();
     state.players.forEach((p) => {
       if (p.alive) {
-        p.hand = deck.splice(0, 5);
+        p.hand = deck.splice(0, handSize);
         sortHand(p);
       } else {
         p.hand = [];
       }
     });
+    snapshotAiInitialHands();
   }
 
   function handleFinalPlay(accusedId) {
@@ -8506,6 +9105,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       const challenge = !isChallengeBlocked(challengerId) && aiDecideChallenge(challenger, lp, true);
 
       if (!challenge) {
+        if (!isChallengeBlocked(challengerId)) challenger.challengePasses = (Number(challenger.challengePasses) || 0) + 1;
         say(challengerId, pick(['…放行。', '算了，算你走运。', '走好，不送。']));
         toast(`${challenger.name} 选择放行 · ${accused.name} 打光手牌`, 'gold');
         await sleep(820);
@@ -8523,6 +9123,32 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       renderAll();
       resolveChallenge(challengerId, { final: true });
     })();
+  }
+
+  function syncPeakIntro() {
+    if (!dom.peakIntro) return;
+    const info = state.peakIntro;
+    if (state.phase !== 'peakIntro' || !info) {
+      dom.peakIntro.hidden = true;
+      return;
+    }
+    dom.peakIntro.hidden = false;
+    dom.peakIntro.dataset.stage = info.stage === 'title' ? 'title' : 'players';
+    const token = String(info.id);
+    if (dom.peakIntro.dataset.token !== token) {
+      dom.peakIntro.dataset.token = token;
+      dom.peakIntroPlayers.innerHTML = (info.playerIds || []).map((pid, i) => {
+        const p = state.players[pid];
+        if (!p) return '';
+        const left = info.shots && info.shots[i] != null ? info.shots[i] : chambersLeft(pid);
+        return `<div class="peak-player">
+          <div class="peak-player-avatar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#av-${p.animal}"></use></svg></div>
+          <strong>${p.name}</strong>
+          <span>剩余开枪 ${left} 次</span>
+        </div>`;
+      }).join('');
+    }
+    if (dom.peakIntroTitle) dom.peakIntroTitle.textContent = '巅峰对决';
   }
 
   function syncRoundIntro() {
@@ -8596,6 +9222,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     dom.cineGun.classList.add('present');
     dom.cineArm.classList.add('present');
     aimStage = { key, shooterId, emptyBefore };
+    disarmAim(AIM_ARM_MS);
     return true;
   }
 
@@ -8771,6 +9398,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     }
     dom.finalModal.hidden = true;
     if (decision === 'allow') {
+      const cp = state.players[cid];
+      if (cp) cp.challengePasses = (Number(cp.challengePasses) || 0) + 1;
       Sound.play('click');
       awardWin(aid, '打光手牌，你选择放行');
       return;
@@ -8907,15 +9536,21 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         await sleep(HIDDEN_RESULT_HOLD_MS);
         if (epoch !== state.epoch || gameId !== state.gameId) return;
       } else if (hidden.type === 'fake') {
-        lp.cards.forEach((c) => { c.rank = lp.claimRank; });
-        truth = true;
+        let replaced = 0;
+        lp.cards.forEach((c) => {
+          if (!isTrueCard(c, lp.claimRank) && replaced < 2) {
+            c.rank = lp.claimRank;
+            replaced += 1;
+          }
+        });
+        truth = lp.cards.every((c) => isTrueCard(c, lp.claimRank));
         devilPlay = false;
         state.reveal.cards = lp.cards;
-        state.reveal.truth = true;
+        state.reveal.truth = truth;
         state.reveal.devil = false;
         state.reveal.hiddenPending = false;
         state.reveal.transformed = true;
-        setSkillBanner('赝品取代了真货', 'skill');
+        setSkillBanner(replaced ? '赝品取代了真货' : '赝品没有可替换的假牌', 'skill');
         Sound.play('skill');
         await sleep(HIDDEN_RESULT_HOLD_MS);
         if (epoch !== state.epoch || gameId !== state.gameId) return;
@@ -8965,7 +9600,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
           const spent = spendShotOpportunities(accusedId, 1);
           if (spent > 0) {
             accused.skills = (accused.skills || []).filter((s) => s.id !== silenceCard.id);
-            setSkillBanner(`${accused.name} 发动了「嘘，别说话」 · 质疑无效，对方本手牌只能出牌`, 'skill');
+            setSkillBanner(`${accused.name} 发动了「嘘，别说话」 · 质疑无效，对方本手牌只能出牌`, 'skill', 2200);
             Sound.play('skill');
             await sleep(650);
             if (epoch !== state.epoch || gameId !== state.gameId) return;
@@ -9101,7 +9736,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const p = state.players[pid];
     if (!p || !p.alive || !['mustShoot', 'passiveOffer'].includes(state.phase) || !state.pendingShot) return [];
     if (state.pendingShot.passiveOfferDone) return [];
-    if (state.pendingShot.shooterId !== Number(pid) || state.pendingShot.dare || state.pendingShot.framed || state.pendingShot.allShoot) return [];
+    if (state.pendingShot.shooterId !== Number(pid) || state.pendingShot.dare || state.pendingShot.allShoot) return [];
     if ((Number(state.pendingShot.shotNo) || 1) !== 1) return [];
     if (state.dareVolley || state.devilVolley || state.allShootPlan || state.allShootVolley) return [];
     if (!(p.skills || []).some((s) => s && s.type === 'frame')) return [];
@@ -9256,9 +9891,16 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const pending = state.pendingShot;
     const burst = state.shotBurst;
     const total = burst && Number(burst.total) > 0 ? Number(burst.total) : 1;
+    const previous = state.framedShot;
+    const nested = !!(previous && Number(previous.targetPid) === Number(pid));
+    const chain = nested && Array.isArray(previous.chain) ? previous.chain.map((step) => ({ ...step })) : [];
     p.skills = (p.skills || []).filter((s) => s.id !== skill.id);
     state.lastBorrowTargetId = Number(targetId);
-    state.framedShot = { originalPid: Number(pid), targetPid: Number(targetId) };
+    state.framedShot = {
+      originalPid: nested ? Number(previous.originalPid) : Number(pid),
+      targetPid: Number(targetId),
+      chain: chain.concat([{ from: Number(pid), to: Number(targetId) }]),
+    };
     const tmp = state.guns[pid];
     state.guns[pid] = state.guns[targetId];
     state.guns[targetId] = tmp;
@@ -9271,15 +9913,21 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     const framed = state.framedShot;
     if (!framed) return false;
     state.framedShot = null;
-    const original = state.players[framed.originalPid];
-    const target = state.players[framed.targetPid];
-    if (!target) return false;
-    if (target.alive) {
-      const tmp = state.guns[framed.originalPid];
-      state.guns[framed.originalPid] = state.guns[framed.targetPid];
-      state.guns[framed.targetPid] = tmp;
-    } else if (original && original.alive) {
-      toast(`${original.name} 继承了 ${target.name} 的左轮`, 'skill');
+    const chain = Array.isArray(framed.chain) && framed.chain.length
+      ? framed.chain
+      : [{ from: framed.originalPid, to: framed.targetPid }];
+    for (let i = chain.length - 1; i >= 0; i -= 1) {
+      const step = chain[i];
+      const original = state.players[Number(step.from)];
+      const target = state.players[Number(step.to)];
+      if (!target) continue;
+      if (target.alive) {
+        const tmp = state.guns[Number(step.from)];
+        state.guns[Number(step.from)] = state.guns[Number(step.to)];
+        state.guns[Number(step.to)] = tmp;
+      } else if (original && original.alive) {
+        toast(`${original.name} 继承了 ${target.name} 的左轮`, 'skill');
+      }
     }
     return true;
   }
@@ -9789,6 +10437,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   function awardWin(winnerId, reason) {
     if (state.phase === 'over') return;
     resetSkillFlowState();
+    clearTimeout(state.peakIntroTimer);
+    state.peakIntroTimer = null;
+    state.peakIntro = null;
     clearTimeout(state.aiTimer);
     state.aiTimer = null;
     clearTimeout(state.shootTimer);
@@ -9839,10 +10490,15 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     state.bannedSkills = isHostOnline() && Array.isArray(online.bannedSkills)
       ? online.bannedSkills.filter((t) => !!SKILL_DEFS[t])
       : [];
+    state.peekMemory = {};
+    peekReview = null;
     resetSkillFlowState();
     state.bonds = [];
     state.graveyard = [];
     state.lastPlays = {};
+    state.aiRoundLedger = [];
+    state.aiInitialHands = {};
+    state.aiHandChanged = {};
     state.lastBorrowTargetId = null;
     state.framedShot = null;
     state.doubtBlock = null;
@@ -9852,6 +10508,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     state.doubleShotRound = false;
     state.shotBurst = null;
     state.dareVolley = null;
+    state.finalDuel = false;
+    state.peakDuel = false;
+    state.peakIntro = null;
+    clearTimeout(state.peakIntroTimer);
+    state.peakIntroTimer = null;
     state.lastSkillActivation = null;
     state.initialSkillDrawDone = false;
     clearTimeout(state.aiTimer);
@@ -9875,18 +10536,24 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     dom.finalModal.dataset.key = '';
 
     // 每人 5 张：基础牌池 2–4 人 20 张，5 人 26 张，6 人 30 张；另可能随机多带 1 张恶魔牌，未发出的牌本局不参与
-    const deck = shuffle(buildDeck(n));
     state.playerCount = n;
+    const local = localSeat();
     state.players = PLAYER_DEFS.slice(0, n).map((def, i) => ({
       ...def,
-      hand: deck.slice(i * 5, i * 5 + 5),
+      hand: [],
       alive: true,
+      ready: !(i === local || (isHostOnline() && online.hostSeats.has(i))),
       lies: 0,
       truths: 0,
       falseCalls: 0,
       goodCalls: 0,
+      challengePasses: 0,
       claimCount: 0,
       claimCards: 0,
+      observedPlays: 0,
+      observedCards: 0,
+      observedLies: 0,
+      observedTruths: 0,
       skills: [],
       skillMask: 0,
       immortalCharges: 0,
@@ -9895,7 +10562,6 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       blind: false,
       aiAnytimeRound: -1,
     }));
-    state.players.forEach(sortHand);
 
     state.turn = 0;
     state.direction = 'cw';
@@ -9911,18 +10577,50 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     state.winReason = '';
     state.finalAccused = null;
     state.finalChallenger = null;
-    state.dealAnim = true;
+    state.dealAnim = false;
+    state.phase = 'prepare';
+    state.roundIntro = null;
 
     buildSeats();
-    Sound.play('deal');
     refreshOnlineDialog();
-    beginRound(0, '新一局');
+    renderAll();
+  }
 
+  function allPlayersReady() {
+    return !!state.players.length && state.players.every((p) => p && p.ready);
+  }
+
+  function beginPreparedGame() {
+    if (state.phase !== 'prepare' || !allPlayersReady()) return false;
+    const deck = shuffle(buildDeck(state.playerCount));
+    const handSize = state.finalDuel ? 6 : 5;
+    state.players.forEach((p, i) => {
+      p.hand = deck.slice(i * handSize, i * handSize + handSize);
+      sortHand(p);
+    });
+    snapshotAiInitialHands();
+    state.guns = state.players.map(() => freshGun());
+    state.stats = { shots: 0, bangs: 0, rounds: 0 };
+    state.dealAnim = true;
+    Sound.play('deal');
+    beginRound(0, '新一局');
     const epoch = state.epoch;
     setTimeout(() => {
       if (epoch !== state.epoch) return;
       state.dealAnim = false;
+      renderAll();
     }, 1600);
+    return true;
+  }
+
+  function togglePlayerReady(pid, ready) {
+    if (state.phase !== 'prepare') return false;
+    const p = state.players[Number(pid)];
+    if (!p) return false;
+    p.ready = ready == null ? !p.ready : !!ready;
+    if (allPlayersReady()) return beginPreparedGame();
+    renderAll();
+    return true;
   }
 
   /* ========================================================================
@@ -9934,6 +10632,15 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       mode: state.mode,
       aiDifficulty: AI_DIFFICULTIES[state.aiDifficulty] ? state.aiDifficulty : 'weak',
       phase: state.phase,
+      peakDuel: !!state.peakDuel,
+      peakIntro: state.peakIntro
+        ? {
+          id: state.peakIntro.id,
+          playerIds: Array.isArray(state.peakIntro.playerIds) ? state.peakIntro.playerIds.map(Number) : [],
+          shots: Array.isArray(state.peakIntro.shots) ? state.peakIntro.shots.map(Number) : [],
+          stage: state.peakIntro.stage === 'title' ? 'title' : 'players',
+        }
+        : null,
       turn: state.turn,
       direction: state.direction,
       lastBorrowTargetId: state.lastBorrowTargetId == null ? null : Number(state.lastBorrowTargetId),
@@ -9955,6 +10662,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         animal: p.animal,
         role: p.role,
         alive: p.alive,
+        ready: !!p.ready,
         lies: p.lies,
         truths: p.truths,
         falseCalls: p.falseCalls,
@@ -9997,6 +10705,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         : null,
       guns: state.guns.map((g) => ({ empty: g ? g.empty : 0 })),
       stats: { ...state.stats },
+      finalDuel: !!state.finalDuel,
       winner: state.winner,
       winReason: state.winReason,
       doubleShotRound: !!state.doubleShotRound,
@@ -10061,6 +10770,9 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
           cards: state.skillDraft.cards.map((c) => ({ ...c })),
         }
         : null,
+      peekMemory: state.peekMemory && state.peekMemory[viewerSeat]
+        ? JSON.parse(JSON.stringify(state.peekMemory[viewerSeat]))
+        : {},
       skillPeek: state.skillPeek && state.skillPeek.viewerId === viewerSeat
         ? {
           id: state.skillPeek.id,
@@ -10118,6 +10830,10 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     if (!isHostOnline()) return;
     online.hostSeats.add(slot);
     let changed = false;
+    if (state.phase === 'prepare' && state.players[slot]) {
+      state.players[slot].ready = false;
+      changed = true;
+    }
 
     if (state.phase === 'mustShoot' && state.pendingShot && state.pendingShot.shooterId === slot) {
       // 原本由电脑拿枪的座位被真人接管：停下电脑的自动开枪，等玩家自己点
@@ -10158,7 +10874,10 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       finishDraft(aiPickDraftCards(state.skillDraft.cards));
     }
     const p = state.players[slot];
-    if (state.phase === 'mustShoot' && state.pendingShot && state.pendingShot.shooterId === slot) {
+    if (state.phase === 'prepare') {
+      if (p) p.ready = true;
+      if (!allPlayersReady() || !beginPreparedGame()) renderAll();
+    } else if (state.phase === 'mustShoot' && state.pendingShot && state.pendingShot.shooterId === slot) {
       // 拿枪的联机玩家掉线：改由电脑自动扣扳机
       scheduleAIShotIfNeeded();
       renderAll();
@@ -10207,6 +10926,15 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       return;
     }
 
+    if (message.action === 'ready') {
+      if (state.phase !== 'prepare' || !state.players[slot]) {
+        rejectGuestAction(slot);
+        return;
+      }
+      togglePlayerReady(slot, !!message.ready);
+      return;
+    }
+
     if (message.action === 'play') {
       if (!(state.phase === 'remote' && state.turn === slot)) {
         rejectGuestAction(slot);
@@ -10249,7 +10977,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         } else if (!hiddenPlaySkillUsable(p, cards, playSkill)) {
           rejectGuestAction(slot, playSkill.type === 'devilGuide'
             ? '恶魔引导只能搭配 1 张普通手牌。'
-            : '赝品取代真货要搭配普通手牌，请把恶魔牌分开。');
+            : '赝品取代真货最多替换两张假牌；出三张时至少需要一张真牌。');
           return;
         }
       }
@@ -10388,6 +11116,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       const ai = state.finalAccused;
       const accusedName = state.players[ai] ? state.players[ai].name : '下家';
       if (message.decision === 'allow') {
+        const cp = state.players[slot];
+        if (cp) cp.challengePasses = (Number(cp.challengePasses) || 0) + 1;
         Sound.play('click');
         awardWin(ai, `打光手牌，${state.players[slot].name} 选择放行`);
       } else if (message.decision === 'challenge') {
@@ -10464,7 +11194,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     } else if (fx.fx === 'play') {
       Sound.play('play');
     } else if (fx.fx === 'skillCast') {
-      showSkillCastLocal(Number(fx.sourcePid), String(fx.skillType || ''));
+      showSkillCastLocal(Number(fx.sourcePid), String(fx.skillType || ''), String(fx.caption || ''));
     } else if (fx.fx === 'passiveOffer') {
       showSkillCastLocal(Number(fx.sourcePid), String(fx.skillType || ''), String(fx.caption || ''));
     } else if (fx.fx === 'choice') {
@@ -10509,6 +11239,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     state.mode = GAME_MODES[view.mode] ? view.mode : 'classic';
     state.aiDifficulty = AI_DIFFICULTIES[view.aiDifficulty] ? view.aiDifficulty : 'weak';
     state.phase = view.phase;
+    state.finalDuel = !!view.finalDuel;
     state.turn = view.turn;
     state.direction = view.direction === 'ccw' ? 'ccw' : 'cw';
     state.lastBorrowTargetId = view.lastBorrowTargetId == null ? null : Number(view.lastBorrowTargetId);
@@ -10552,6 +11283,15 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         queue: Array.isArray(view.devilVolley.queue) ? view.devilVolley.queue.map(Number) : [],
         total: Number(view.devilVolley.total) || 0,
         fired: Number(view.devilVolley.fired) || 0,
+      }
+      : null;
+    state.peakDuel = !!view.peakDuel;
+    state.peakIntro = state.phase === 'peakIntro' && view.peakIntro
+      ? {
+        id: Number(view.peakIntro.id) || 0,
+        playerIds: Array.isArray(view.peakIntro.playerIds) ? view.peakIntro.playerIds.map(Number) : [],
+        shots: Array.isArray(view.peakIntro.shots) ? view.peakIntro.shots.map(Number) : [],
+        stage: view.peakIntro.stage === 'title' ? 'title' : 'players',
       }
       : null;
     state.roundIntro = state.phase === 'roundIntro' && view.roundIntro && view.roundIntro.starterId != null
@@ -10631,6 +11371,11 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         cards: view.skillDraft.cards.map((c) => ({ ...c })),
       }
       : null;
+    state.peekMemory = {
+      [localSeat()]: view.peekMemory && typeof view.peekMemory === 'object'
+        ? JSON.parse(JSON.stringify(view.peekMemory))
+        : {},
+    };
     state.skillPeek = view.skillPeek && view.skillPeek.viewerId === online.seat
       ? {
         id: Number(view.skillPeek.id) || 0,
@@ -10853,7 +11598,13 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     try { host && host.close(); } catch (err) { /* ignore */ }
 
     let resumed = false;
-    if (state.phase === 'passiveOffer') {
+    if (state.phase === 'prepare') {
+      state.players.forEach((p) => {
+        if (p && p.id !== localSeat()) p.ready = true;
+      });
+      if (!allPlayersReady() || !beginPreparedGame()) renderAll();
+      resumed = true;
+    } else if (state.phase === 'passiveOffer') {
       clearChoicePrompt();
       renderAll();
       resumed = true;
@@ -11042,7 +11793,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
   }
 
   function onlineBanNeed() {
-    return Math.max(0, modeMeta(preferredMode).skillCount);
+    return modeMeta(preferredMode).skillCount > 0 ? 1 : 0;
   }
 
   function ensureOnlineBansAllowDraw() {
@@ -11394,7 +12145,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       'viewport', 'stage', 'seats', 'humanSeat', 'hand', 'rankSign', 'rankLetter', 'rankSuit', 'feltRank',
       'pile', 'revealRow', 'pileLabel', 'cardCounter', 'graveyardPanel', 'graveyardCount', 'cntA', 'cntK', 'cntQ', 'toast', 'roundFlash',
       'roundIntro', 'roundIntroKicker', 'roundStarterAvatar', 'roundStarterName', 'roundStarterRole',
-      'roundDirection', 'roundOrder',
+      'roundDirection', 'roundOrder', 'peakIntro', 'peakIntroPlayers', 'peakIntroTitle',
       'btnPlay', 'btnPlayLabel', 'btnChallenge', 'actionHint', 'turnHint', 'selectInfo', 'turnPill',
       'turnText', 'gunMeter', 'chambers', 'gunText', 'btnRules', 'btnSound', 'btnRestart', 'countSelect',
       'modeSelect', 'mobileModeSelect', 'onlineModeSelect', 'aiSelect', 'mobileAiSelect', 'onlineAiSelect', 'skillDock', 'skillBanner', 'skillCastLayer', 'skillCastCard', 'skillCastCaption', 'skillGuideList',
@@ -11405,7 +12156,7 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
       'skillDraftModal', 'skillDraftCards', 'skillDraftConfirm', 'skillDraftSub', 'skillDraftHint',
       'skillPeekModal', 'skillPeekKicker', 'skillPeekTitle', 'skillPeekContent', 'skillPeekClose',
       'choiceModal', 'choiceKicker', 'choiceTitle', 'choiceArt', 'choiceText', 'choiceOptions',
-      'skillResponseModal', 'skillResponseTitle', 'skillResponseText', 'skillResponseArt', 'skillResponseClose', 'btnSkillResponseUse', 'btnSkillResponsePass',
+      'skillResponseModal', 'skillResponseTitle', 'skillResponseTarget', 'skillResponseText', 'skillResponseArt', 'skillResponseClose', 'btnSkillResponseUse', 'btnSkillResponsePass',
       'cardDetailModal', 'cardDetailClose', 'cardDetailKicker', 'cardDetailTitle', 'cardDetailArt', 'cardDetailText',
       'wheelOverlay', 'wheelDisc', 'wheelTitle', 'wheelName', 'wheelProgress', 'wheelResult',
       'rulesModal', 'finalModal', 'finalHand', 'finalText', 'btnFinalAllow', 'btnFinalChallenge',
@@ -11494,6 +12245,8 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
         chip.dataset.bondOther == null ? null : Number(chip.dataset.bondOther),
       );
     }, true);
+    document.addEventListener('click', onReadyToggleClick);
+    document.addEventListener('click', onPeekReviewClick);
     if (dom.cardDetailClose) dom.cardDetailClose.addEventListener('click', closeCardDetail);
     if (dom.cardDetailModal) {
       dom.cardDetailModal.addEventListener('click', (e) => {
@@ -11545,6 +12298,12 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     }
     if (dom.skillPeekClose) {
       dom.skillPeekClose.addEventListener('click', () => {
+        if (peekReview) {
+          peekReview = null;
+          Sound.play('click');
+          renderAll();
+          return;
+        }
         if (state.skillPeek) dismissedPeekId = state.skillPeek.id;
         Sound.play('click');
         renderAll();
@@ -11632,8 +12391,10 @@ body.is-mobile .skill-peek-card .btn-allow, body.is-mobile .skill-reveal-card .b
     dom.btnFinalChallenge.addEventListener('click', finalChallengeClick);
     dom.btnFinalAllow.addEventListener('click', finalAllowClick);
     dom.cinema.addEventListener('click', () => {
-      // 只有正把枪抵在太阳穴旁、等待本人开枪的玩家，点击画面（枪）才会扣扳机
+      const armed = aimArmed;
+      disarmAim();
       if (state.phase !== 'mustShoot' || !isLocalMustShoot()) return;
+      if (!armed) return;
       if (isGuestOnline() && online.guestPending) return;
       onShootTriggerClick();
     });
