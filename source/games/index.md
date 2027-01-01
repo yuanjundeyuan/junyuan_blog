@@ -174,7 +174,7 @@ comments: false
 <div class="game-list">
   <a class="game-card" href="liars-bar/" target="_blank" rel="noopener" aria-label="打开游戏：骗子酒馆">
     <div class="game-cover">
-      <img src="../img/game-liars-bar.jpg?v=20270101" alt="骗子酒馆的游戏画面">
+      <img src="../img/game-liars-bar.jpg?v=20270101" alt="骗子酒馆的游戏画面" loading="lazy" decoding="async" fetchpriority="low">
     </div>
     <div class="game-info">
       <span class="game-badge">2–6 人 · 单机 / 联机</span>
@@ -186,7 +186,7 @@ comments: false
 
   <a class="game-card" href="flight-chess/" target="_blank" rel="noopener" aria-label="打开游戏：飞行棋">
     <div class="game-cover">
-      <img src="../img/game-flight-chess.jpg" alt="飞行棋的游戏画面">
+      <img src="../img/game-flight-chess.jpg" alt="飞行棋的游戏画面" loading="lazy" decoding="async" fetchpriority="low">
     </div>
     <div class="game-info">
       <span class="game-badge">3D 棋盘 · 4 队 · 单机 / 联机</span>
@@ -198,7 +198,7 @@ comments: false
 
   <a class="game-card" href="witch-poison/" target="_blank" rel="noopener" aria-label="打开游戏：女巫的毒药">
     <div class="game-cover">
-      <img src="../img/game-witch-poison.jpg" alt="女巫的毒药的游戏画面">
+      <img src="../img/game-witch-poison.jpg" alt="女巫的毒药的游戏画面" loading="lazy" decoding="async" fetchpriority="low">
     </div>
     <div class="game-info">
       <span class="game-badge">1v1 · 人机 / 联机</span>

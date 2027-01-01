@@ -47,13 +47,38 @@ link(rel="canonical" href=urlNoIndex(null,config.pretty_urls.trailing_index,conf
 if (theme.pwa && theme.pwa.enable)
   !=partial('includes/head/pwa', {}, {cache: true})
 
-//- 首页头图尽早开始加载，减少首屏等待
-if globalPageType === 'home' && theme.index_img
-  link(rel='preload', as='image', href=url_for(theme.index_img), fetchpriority='high')
-
-//- 首页北京时间与四季背景脚本尽早开始加载
 if globalPageType === 'home'
-  script(defer src=url_for('/js/shiguang-home.js'))
+  meta(name='shiguang-bg-base' content=url_for('/img/shiguang/'))
+  script.
+    (function () {
+      var meta = document.querySelector('meta[name="shiguang-bg-base"]');
+      var base = meta ? meta.content : '/img/shiguang/';
+      if (base.charAt(base.length - 1) !== '/') base += '/';
+      var fmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Shanghai',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      });
+      var parts = {};
+      fmt.formatToParts(new Date()).forEach(function (part) { parts[part.type] = part.value; });
+      var month = Number(parts.month);
+      var minutes = Number(parts.hour) * 60 + Number(parts.minute);
+      var season = (month >= 3 && month <= 5) ? 'spring' : (month >= 6 && month <= 8) ? 'summer' : (month >= 9 && month <= 11) ? 'autumn' : 'winter';
+      var phase = (minutes >= 360 && minutes < 990) ? 'day' : (minutes >= 990 && minutes < 1170) ? 'dusk' : 'night';
+      var portrait = window.matchMedia && window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
+      var url = base + (portrait ? 'portrait/' : 'landscape/') + season + '-' + phase + '.webp';
+      document.documentElement.style.setProperty('--home-bg-image', 'url("' + url + '")');
+      var preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.href = url;
+      preload.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(preload);
+    })();
 
 //- main css
 link(rel='stylesheet', href=url_for(theme.asset.main_css))

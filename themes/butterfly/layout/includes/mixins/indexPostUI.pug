@@ -7,7 +7,7 @@ mixin indexPostUI()
         h2.home-section-title 游戏区
         a.home-game-card(href=url_for('/games/liars-bar/') target="_blank" rel="noopener" aria-label="打开游戏：骗子酒馆")
           .home-game-cover
-            img(src=url_for('/img/game-liars-bar.jpg') + '?v=20270101' alt="骗子酒馆的游戏画面")
+            img(src=url_for('/img/game-liars-bar.jpg') + '?v=20270101' alt="骗子酒馆的游戏画面" loading="lazy" decoding="async" fetchpriority="low")
           .home-game-info
             span.home-game-badge 2–6 人 · 单机 / 联机
             h3.home-game-title 骗子酒馆
@@ -17,7 +17,7 @@ mixin indexPostUI()
 
         a.home-game-card(href=url_for('/games/flight-chess/') target="_blank" rel="noopener" aria-label="打开游戏：飞行棋")
           .home-game-cover
-            img(src=url_for('/img/game-flight-chess.jpg') alt="飞行棋的游戏画面")
+            img(src=url_for('/img/game-flight-chess.jpg') alt="飞行棋的游戏画面" loading="lazy" decoding="async" fetchpriority="low")
           .home-game-info
             span.home-game-badge 3D 棋盘 · 4 队 · 单机 / 联机
             h3.home-game-title 飞行棋
@@ -27,7 +27,7 @@ mixin indexPostUI()
 
         a.home-game-card(href=url_for('/games/witch-poison/') target="_blank" rel="noopener" aria-label="打开游戏：女巫的毒药")
           .home-game-cover
-            img(src=url_for('/img/game-witch-poison.jpg') alt="女巫的毒药的游戏画面")
+            img(src=url_for('/img/game-witch-poison.jpg') alt="女巫的毒药的游戏画面" loading="lazy" decoding="async" fetchpriority="low")
           .home-game-info
             span.home-game-badge 1v1 · 人机 / 联机
             h3.home-game-title 女巫的毒药
@@ -157,7 +157,7 @@ mixin indexPostUI()
         h2.home-section-title 工具区
         a.home-game-card.home-tool-card(href=url_for('/downloads/DevCraft-IDE-1.1.0-portable.exe') download aria-label="下载工具：DevCraft IDE")
           .home-game-cover
-            img(src=url_for('/img/tool-devcraft-ide.jpg') alt="DevCraft IDE 界面截图")
+            img(src=url_for('/img/tool-devcraft-ide.jpg') alt="DevCraft IDE 界面截图" loading="lazy" decoding="async" fetchpriority="low")
           .home-game-info
             span.home-game-badge Windows x64 · C/C++ · 1.1.0
             h3.home-game-title DevCraft IDE
